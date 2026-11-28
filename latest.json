@@ -1,13 +1,13 @@
 {
-  "version": "1.64.0",
-  "notes": "Steuerpult-Extras am Handy (Soundboard, Punkte, Chat, Probespiel), Handy-App 1.3, lange Titel und Fragen werden nicht mehr abgeschnitten",
+  "version": "1.64.1",
+  "notes": "Spielbrett: Doppelte ersetzen nimmt nur passende Fragen zur Kategorie, nichts doppelt im Brett",
   "date": "2026-11-28",
-  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.64.0.exe",
+  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.64.1.exe",
   "whole": true,
   "parts": [
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.64.0.exe.part1",
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.64.0.exe.part2"
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.64.1.exe.part1",
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.64.1.exe.part2"
   ],
-  "size": 98431479,
-  "sha256": "369a5998f15d9051b06925ab7b7bf13dd306808f76262c05d6177bb4ac10780f"
+  "size": 98414801,
+  "sha256": "73355e9044829c4ae0cd135bd62ed3dbc364082788f92e9ff30547c8e59ffc74"
 }
