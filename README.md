@@ -4,7 +4,7 @@ Quiz-Abende im Stil von Jeopardy und Factile: Du bist der Gamemaster, deine Freu
 
 ## ⬇ Herunterladen (Windows)
 
-**[Quiz Party herunterladen (QuizParty-Setup-1.63.2.exe)](https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.63.2.exe)**
+**[Quiz Party herunterladen](https://yugito-11.github.io/quiz-party-download/download.html)** – lädt immer die neueste Version (setzt den Installer aus seinen Teilen zusammen und prüft ihn).
 
 1. Die Datei herunterladen und doppelklicken – der Installer richtet Quiz Party ein und legt eine Verknüpfung an.
 2. Quiz Party startet danach in einem eigenen App-Fenster. Schließt du das Fenster, wird Quiz Party beendet.

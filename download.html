@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz Party – Herunterladen</title>
+<meta name="description" content="Quiz Party für Windows herunterladen – immer die neueste Version.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 22'%3E%3Cpath d='M6 0h10l-6 22H0z' fill='%23ffd23f'/%3E%3Cpath d='M19 0h11l-6 22H13z' fill='%233346f0'/%3E%3C/svg%3E">
+<style>
+  @font-face { font-family: 'GameDisplay'; src: url('fonts/game-display-900.woff2') format('woff2'); font-weight: 900; font-display: swap; }
+  @font-face { font-family: 'GameLabel'; src: url('fonts/game-label-700.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+  @font-face { font-family: 'GameText'; src: url('fonts/game-text-600.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+  :root { --bg: #13112e; --field: #0e0c26; --line: #2c2874; --accent: #ffd23f; --accent-ink: #1b1500; --accent-edge: #b8901a; --ok: #2fd27a; --bad: #ff4f6d; --text-2: #bcb8ec; --text-3: #8b86c8; color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html { background: var(--bg); }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px 18px; color: #fff; font-family: 'GameText', system-ui, sans-serif; font-weight: 600;
+    background: var(--bg) repeating-linear-gradient(-45deg, rgba(255,255,255,.018) 0 2px, transparent 2px 14px); }
+  main { width: 100%; max-width: 460px; text-align: center; }
+  .mark { width: 66px; height: 48px; }
+  h1 { font-family: 'GameDisplay', sans-serif; font-weight: 900; text-transform: uppercase; font-size: 3.2rem; line-height: .95; margin: 14px 0 6px; }
+  h1 span { color: var(--accent); }
+  p { color: var(--text-2); margin: 0 0 22px; line-height: 1.45; }
+  .ver { font-family: 'GameLabel', sans-serif; letter-spacing: .06em; text-transform: uppercase; color: var(--text-3); font-size: .9rem; margin-bottom: 18px; }
+  .ver b { color: var(--accent); }
+  button { width: 100%; height: 64px; border: 0; cursor: pointer; font-family: 'GameDisplay', sans-serif; font-weight: 900; font-size: 1.7rem; text-transform: uppercase;
+    background: var(--accent); color: var(--accent-ink); box-shadow: inset 0 -5px 0 var(--accent-edge); clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%); }
+  button:active { transform: translateY(2px); }
+  button:disabled { opacity: .6; cursor: wait; }
+  .bar { height: 12px; margin-top: 18px; background: var(--field); border: 2px solid var(--line); overflow: hidden; display: none; }
+  .bar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+  .msg { min-height: 2.6em; margin-top: 14px; color: var(--text-2); }
+  .msg.err { color: var(--bad); } .msg.ok { color: var(--ok); }
+  ol { text-align: left; color: var(--text-2); margin: 26px 0 0; padding-left: 22px; line-height: 1.5; }
+  ol li { margin-bottom: 6px; } ol b { color: #fff; }
+  footer { margin-top: 26px; font-family: 'GameLabel', sans-serif; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--text-3); font-size: .85rem; }
+  footer a { color: var(--text-2); }
+</style>
+</head>
+<body>
+<main>
+  <svg class="mark" viewBox="0 0 30 22" aria-hidden="true"><path d="M6 0h10l-6 22H0z" fill="#ffd23f"/><path d="M19 0h11l-6 22H13z" fill="#3346f0"/></svg>
+  <h1>Quiz<span>/</span>Party</h1>
+  <p>Quiz-Abende hosten – du bist der Gamemaster, deine Freunde spielen im Browser mit.</p>
+  <div class="ver" id="ver">Neueste Version wird gesucht …</div>
+  <button id="go" disabled>Für Windows herunterladen</button>
+  <div class="bar" id="bar"><i id="fill"></i></div>
+  <div class="msg" id="msg" role="status"></div>
+  <ol>
+    <li>Die heruntergeladene Datei <b>doppelklicken</b> – der Installer richtet Quiz Party ein.</li>
+    <li>Kommt „Der Computer wurde durch Windows geschützt“: <b>Weitere Informationen</b> → <b>Trotzdem ausführen</b>.</li>
+    <li>Fragt die Windows-Firewall: <b>Zulassen</b> (private Netzwerke reichen).</li>
+  </ol>
+  <footer>Mitspielen ohne Download: <a href="./">PIN eingeben</a></footer>
+</main>
+<script>
+// Der Installer liegt in Teilen (GitHub erlaubt höchstens 100 MB je Datei). Diese Seite lädt die Teile, setzt sie zusammen,
+// prüft die Prüfsumme und speichert die fertige Datei – genau wie der eingebaute Updater.
+const $ = (id) => document.getElementById(id);
+const say = (t, cls = '') => { $('msg').textContent = t; $('msg').className = 'msg ' + cls; };
+let info = null;
+const fname = (u) => decodeURIComponent(String(u).split('/').pop().split('?')[0]);
+fetch('latest.json?t=' + Date.now(), { cache: 'no-store' }).then((r) => r.json()).then((j) => {
+  info = j;
+  $('ver').innerHTML = `Version <b>${j.version}</b> · ${(j.size / 1048576).toFixed(0)} MB${j.date ? ' · ' + new Date(j.date).toLocaleDateString('de-AT') : ''}`;
+  $('go').disabled = false;
+}).catch(() => { $('ver').textContent = ''; say('Die Versionsliste lädt gerade nicht – bitte gleich nochmal versuchen.', 'err'); });
+$('go').onclick = async () => {
+  if (!info) return;
+  $('go').disabled = true; $('bar').style.display = 'block'; say('Lade herunter …');
+  try {
+    const parts = (info.parts?.length ? info.parts : [info.download]).map(fname);
+    const chunks = []; let got = 0;
+    for (const [i, p] of parts.entries()) {
+      const r = await fetch(p, { cache: 'no-store' });
+      if (!r.ok) throw new Error(`Teil ${i + 1} fehlt (${r.status})`);
+      const rd = r.body.getReader();
+      for (;;) {
+        const { done, value } = await rd.read(); if (done) break;
+        chunks.push(value); got += value.length;
+        $('fill').style.width = Math.min(100, (got / info.size) * 100).toFixed(1) + '%';
+        say(`Lade herunter … ${(got / 1048576).toFixed(0)} von ${(info.size / 1048576).toFixed(0)} MB`);
+      }
+    }
+    const blob = new Blob(chunks, { type: 'application/vnd.microsoft.portable-executable' });
+    if (info.size && blob.size !== info.size) throw new Error('Die Datei ist unvollständig – bitte nochmal versuchen.');
+    if (info.sha256 && crypto.subtle) {
+      say('Prüfe die Datei …');
+      const h = [...new Uint8Array(await crypto.subtle.digest('SHA-256', await blob.arrayBuffer()))].map((b) => b.toString(16).padStart(2, '0')).join('');
+      if (h !== info.sha256) throw new Error('Die Datei ist beschädigt angekommen – bitte nochmal versuchen.');
+    }
+    const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: `QuizParty-Setup-${info.version}.exe` });
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+    say('Fertig! Die Datei liegt in deinen Downloads – jetzt doppelklicken.', 'ok');
+  } catch (e) { say(e.message || 'Das hat nicht geklappt – bitte nochmal versuchen.', 'err'); }
+  finally { $('go').disabled = false; }
+};
+</script>
+</body>
+</html>
