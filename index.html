@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <title>Quiz Party – Beitreten</title>
-<meta name="description" content="Gib den PIN ein, den dein Gamemaster zeigt, und spiel mit.">
+<meta name="description" content="Gib die PIN ein, die dein Gamemaster zeigt, und spiel mit.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 22'%3E%3Cpath d='M6 0h10l-6 22H0z' fill='%23ffd23f'/%3E%3Cpath d='M19 0h11l-6 22H13z' fill='%233346f0'/%3E%3C/svg%3E">
 <style>
   @font-face { font-family: 'GameDisplay'; src: url('fonts/game-display-900.woff2') format('woff2'); font-weight: 900; font-display: swap; }
@@ -37,7 +37,7 @@
 <main>
   <svg class="mark" viewBox="0 0 30 22" aria-hidden="true"><path d="M6 0h10l-6 22H0z" fill="#ffd23f"/><path d="M19 0h11l-6 22H13z" fill="#3346f0"/></svg>
   <h1>Quiz<span>/</span>Party</h1>
-  <p>Gib den PIN ein, den dein Gamemaster zeigt.</p>
+  <p>Gib die PIN ein, die dein Gamemaster zeigt.</p>
   <form id="f"><input id="pin" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="0000" aria-label="Spiel-PIN" required><button id="go">Beitreten</button></form>
   <div class="msg" id="msg" role="status"></div>
   <footer>Kein Download nötig</footer>
@@ -70,7 +70,7 @@ async function join(pin) {
   $('go').disabled = true; say('Suche das Spiel …');
   try {
     let url = await lookup(pin);
-    if (!url) return say('Kein Spiel mit diesem PIN gefunden. Stimmt der PIN?', true);
+    if (!url) return say('Kein Spiel mit dieser PIN gefunden. Stimmt die PIN?', true);
     // frisch verbundene Spiele brauchen manchmal ein paar Sekunden – bis zu ~30 s geduldig bleiben, Adresse dabei neu nachschlagen
     let ok = await reachable(url);
     for (let i = 0; !ok && i < 5; i++) { say(`Verbinde mit dem Spiel … (${i + 2}. Versuch)`); await new Promise((r) => setTimeout(r, 2500)); url = (await lookup(pin)) || url; ok = await reachable(url); }

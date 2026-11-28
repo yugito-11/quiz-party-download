@@ -1,13 +1,13 @@
 {
-  "version": "1.64.1",
-  "notes": "Spielbrett: Doppelte ersetzen nimmt nur passende Fragen zur Kategorie, nichts doppelt im Brett",
+  "version": "1.64.2",
+  "notes": "Inhaltsprüfung: doppelte und ungenaue Fragen korrigiert, 4-Hints-Hauptstädte auf Deutsch, Texte verbessert",
   "date": "2026-11-28",
-  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.64.1.exe",
+  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.64.2.exe",
   "whole": true,
   "parts": [
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.64.1.exe.part1",
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.64.1.exe.part2"
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.64.2.exe.part1",
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.64.2.exe.part2"
   ],
-  "size": 98414801,
-  "sha256": "73355e9044829c4ae0cd135bd62ed3dbc364082788f92e9ff30547c8e59ffc74"
+  "size": 98424623,
+  "sha256": "29887b86fc794c17f6ae20b6922dbb39a9b819bd4ea6eeeb1517b9b0af42f3f7"
 }
