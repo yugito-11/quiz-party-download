@@ -1,13 +1,13 @@
 {
-  "version": "1.63.1",
-  "notes": "Durchgang: Spieler-Seite am PC scrollt nicht mehr, Dümmste-Endstand nach Leben, Jahreszahlen richtig, Gleichstand bei Top 100, kleinere Korrekturen",
+  "version": "1.63.2",
+  "notes": "Spielablauf: kein Absturz bei Fehlern, Entfernen mitten im Zug oder Duell, mit gleichem Namen zurückkommen",
   "date": "2026-11-28",
-  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.63.1.exe",
+  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.63.2.exe",
   "whole": true,
   "parts": [
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.63.1.exe.part1",
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.63.1.exe.part2"
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.63.2.exe.part1",
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.63.2.exe.part2"
   ],
-  "size": 98425806,
-  "sha256": "ad2c5eb27918a9868ef301786a78da722bd8fbde5297303943a3d17321724fa8"
+  "size": 98394890,
+  "sha256": "bf2f79712e1f739c6391a0d9b4a9db79c1aaa83842b11eccbefae52831518fa6"
 }
