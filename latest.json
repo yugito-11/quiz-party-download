@@ -1,13 +1,13 @@
 {
-  "version": "1.64.3",
-  "notes": "Bilder geprüft: Logos ohne Schriftzug, falsche Bilder ersetzt",
+  "version": "1.64.4",
+  "notes": "Logos: Name aus dem Bild gelöscht, bekannte Marken wieder dabei",
   "date": "2026-11-29",
-  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.64.3.exe",
-  "whole": true,
+  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.64.4.exe",
+  "whole": false,
   "parts": [
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.64.3.exe.part1",
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.64.3.exe.part2"
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.64.4.exe.part1",
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.64.4.exe.part2"
   ],
-  "size": 98435905,
-  "sha256": "91d334314cbb39cc15f77a7a675dd46eff9a258b0d7dff7d39aa29d2bc5a7024"
+  "size": 99479202,
+  "sha256": "adc63f4e9a3f1dca745375f7973a1da8589f7bccc1fd1320b8851de263112eef"
 }
