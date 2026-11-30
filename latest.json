@@ -1,13 +1,13 @@
 {
-  "version": "1.65.0",
-  "notes": "Wetten, Abstimmung und Spieler des Abends in der Quiznacht, Pause-Bildschirm, Momente, Soundboard, Rivalen und Jahresrückblick, Fragen mit Claude, OBS-Szenenwechsel, Discord-Bot und Erinnerung, eigener Look, Antwort-Chat in allen Spielarten",
+  "version": "1.65.1",
+  "notes": "Filmplakate und Spielhüllen bei Wer checkt's: ganzes Bild, Titel unter schwarzem Balken",
   "date": "2026-11-30",
-  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.65.0.exe",
+  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.65.1.exe",
   "whole": false,
   "parts": [
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.65.0.exe.part1",
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.65.0.exe.part2"
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.65.1.exe.part1",
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.65.1.exe.part2"
   ],
-  "size": 100605958,
-  "sha256": "6022a4b5f33d2ed505ddc493f8d5010071ab9482e3cea1b00ec6c0578ebf1f3f"
+  "size": 100461143,
+  "sha256": "50b0803d3616cba2a043cd27d50d612d853a21dae54c993b42ca1862fbad496e"
 }
