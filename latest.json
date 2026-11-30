@@ -1,13 +1,13 @@
 {
-  "version": "1.64.4",
-  "notes": "Logos: Name aus dem Bild gelöscht, bekannte Marken wieder dabei",
-  "date": "2026-11-29",
-  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.64.4.exe",
+  "version": "1.64.5",
+  "notes": "Wer checkt's: Filmplakate und Spielhüllen ohne Titel",
+  "date": "2026-11-30",
+  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.64.5.exe",
   "whole": false,
   "parts": [
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.64.4.exe.part1",
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.64.4.exe.part2"
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.64.5.exe.part1",
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.64.5.exe.part2"
   ],
-  "size": 99479202,
-  "sha256": "adc63f4e9a3f1dca745375f7973a1da8589f7bccc1fd1320b8851de263112eef"
+  "size": 100599535,
+  "sha256": "8c48c80087a7754e381b1a831d89942f5465e582707bf7ffe5a29f0a12eb9f78"
 }
