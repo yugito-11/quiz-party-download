@@ -1,13 +1,13 @@
 {
-  "version": "1.67.0",
-  "notes": "4 Hints mit Text-Runden in 10 Themen, Pokal-Vitrine mit Sammler-Rang, Einlauf auf der Anzeige",
+  "version": "1.68.0",
+  "notes": "Freischaltungen durch Pokale (Buzzer-Looks, Avatar-Extras, Konfetti, Namensschild, Einlauf), Extras-Übersicht in der Vitrine, Profil ohne Spiel-PIN, Richtige/Falsche auch in Einzelspielen",
   "date": "2026-12-03",
-  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.67.0.exe",
+  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.68.0.exe",
   "whole": false,
   "parts": [
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.67.0.exe.part1",
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.67.0.exe.part2"
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.68.0.exe.part1",
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.68.0.exe.part2"
   ],
-  "size": 100555876,
-  "sha256": "f136f1a3af4e6a0969e96586a51a092a8a9ace4256f835d675e933eb4679ee37"
+  "size": 100546108,
+  "sha256": "84a9668a8882779a6647d602c3a33edbdbf08c02079b8c33101776cb8370eac8"
 }

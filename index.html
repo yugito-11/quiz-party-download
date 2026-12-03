@@ -30,6 +30,7 @@
   button:disabled { opacity: .6; cursor: wait; }
   .msg { min-height: 2.6em; margin-top: 16px; color: var(--text-2); }
   .msg.err { color: var(--bad); }
+  .prof { margin-top: 18px; background: none; color: var(--text-2); font-size: 1rem; text-decoration: underline; padding: 6px; height: auto; clip-path: none; box-shadow: none; }
   footer { margin-top: 30px; font-family: 'GameLabel', sans-serif; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--text-3); font-size: .85rem; }
 </style>
 </head>
@@ -40,6 +41,7 @@
   <p>Gib die PIN ein, die dein Gamemaster zeigt.</p>
   <form id="f"><input id="pin" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="0000" aria-label="Spiel-PIN" required><button id="go">Beitreten</button></form>
   <div class="msg" id="msg" role="status"></div>
+  <button type="button" class="prof" id="prof">Ohne PIN: Mein Profil ansehen</button>
   <footer>Kein Download nötig</footer>
 </main>
 <script>
@@ -64,6 +66,23 @@ async function lookup(pin) {
 async function reachable(url) {
   try { await fetch(url + '/api/info', { mode: 'no-cors', cache: 'no-store', signal: AbortSignal.timeout(6000) }); return true; } catch { return false; }
 }
+function devId() {
+  let dev = null; try { dev = localStorage.getItem('qp-dev'); if (!/^[a-f0-9]{32}$/.test(dev || '')) { dev = [...crypto.getRandomValues(new Uint8Array(16))].map((x) => x.toString(16).padStart(2, '0')).join(''); localStorage.setItem('qp-dev', dev); } } catch {}
+  return dev;
+}
+// Profil ohne laufendes Spiel: die App trägt ihre Online-Adresse zusätzlich unter „profil“ ein
+async function profile() {
+  $('prof').disabled = true; say('Suche die Quiz-Party-App …');
+  try {
+    let url = await lookup('profil');
+    if (!url || !(await reachable(url))) { await new Promise((r) => setTimeout(r, 2500)); url = (await lookup('profil')) || url; }
+    if (!url || !(await reachable(url))) return say('Die Quiz-Party-App ist gerade nicht online. Der Gamemaster muss die App offen und „Online spielen“ eingeschaltet haben.', true);
+    const dev = devId();
+    location.href = url.replace(/\/$/, '') + '/?profil=1' + (dev ? '#dev=' + dev : '');
+  } catch (e) { say(e.message || 'Etwas ist schiefgelaufen.', true); }
+  finally { $('prof').disabled = false; }
+}
+$('prof').onclick = profile;
 async function join(pin) {
   pin = String(pin).replace(/\D/g, '');
   if (pin.length !== 4) return say('Der PIN hat 4 Ziffern.', true);
@@ -78,14 +97,14 @@ async function join(pin) {
     say('Gefunden – einen Moment …');
     // Geräte-Kennung mitgeben: Die Online-Adresse ändert sich bei jedem Start, diese Seite bleibt gleich →
     // der PC erkennt das Gerät wieder (Name, Avatar, Account-Anmeldung)
-    let dev = null; try { dev = localStorage.getItem('qp-dev'); if (!/^[a-f0-9]{32}$/.test(dev || '')) { dev = [...crypto.getRandomValues(new Uint8Array(16))].map((x) => x.toString(16).padStart(2, '0')).join(''); localStorage.setItem('qp-dev', dev); } } catch {}
+    const dev = devId();
     location.href = url.replace(/\/$/, '') + '/?pin=' + pin + (dev ? '#dev=' + dev : '');
   } catch (e) { say(e.message || 'Etwas ist schiefgelaufen.', true); }
   finally { $('go').disabled = false; }
 }
 $('f').onsubmit = (e) => { e.preventDefault(); join($('pin').value); };
 const p = params.get('pin');
-if (p) { $('pin').value = p; join(p); } else $('pin').focus();
+if (p) { $('pin').value = p; join(p); } else if (params.get('profil')) profile(); else $('pin').focus();
 </script>
 </body>
 </html>
