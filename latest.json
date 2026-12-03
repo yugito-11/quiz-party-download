@@ -1,13 +1,13 @@
 {
-  "version": "1.68.0",
-  "notes": "Freischaltungen durch Pokale (Buzzer-Looks, Avatar-Extras, Konfetti, Namensschild, Einlauf), Extras-Übersicht in der Vitrine, Profil ohne Spiel-PIN, Richtige/Falsche auch in Einzelspielen",
+  "version": "1.68.1",
+  "notes": "Startseite „Pokale“ zeigt die Vitrinen aller Spieler",
   "date": "2026-12-03",
-  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.68.0.exe",
+  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.68.1.exe",
   "whole": false,
   "parts": [
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.68.0.exe.part1",
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.68.0.exe.part2"
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.68.1.exe.part1",
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.68.1.exe.part2"
   ],
-  "size": 100546108,
-  "sha256": "84a9668a8882779a6647d602c3a33edbdbf08c02079b8c33101776cb8370eac8"
+  "size": 100524950,
+  "sha256": "0e169d36fa58939669e8039c57faba15411d4c10ce0f4d15e54a6702775135f2"
 }
