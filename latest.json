@@ -1,13 +1,13 @@
 {
-  "version": "1.66.1",
-  "notes": "Neue Startseite, Hall of Fame überarbeitet, 23 neue Titel, eigene Profilbilder, Treppchen ohne Neuladen, Siege wiederhergestellt",
-  "date": "2026-12-01",
-  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.66.1.exe",
+  "version": "1.66.2",
+  "notes": "Alle verdienten Titel ein-/ausschaltbar, Titel vergeben, 12 lustige Titel, Startseite verbessert, Bild-Knopf für Profilbilder",
+  "date": "2026-12-03",
+  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.66.2.exe",
   "whole": false,
   "parts": [
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.66.1.exe.part1",
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.66.1.exe.part2"
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.66.2.exe.part1",
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.66.2.exe.part2"
   ],
-  "size": 100506030,
-  "sha256": "b428fc2110a2d659f2d420412efba5f8d3cd0010afa0bfef2b5a56559409274a"
+  "size": 100515546,
+  "sha256": "f5aa76814bfec5e5cdee846e929b4dccc9f8441c2992710b8802c07769ae8307"
 }
