@@ -1,13 +1,13 @@
 {
-  "version": "1.66.2",
-  "notes": "Alle verdienten Titel ein-/ausschaltbar, Titel vergeben, 12 lustige Titel, Startseite verbessert, Bild-Knopf für Profilbilder",
+  "version": "1.66.3",
+  "notes": "Titel bleiben dauerhaft, negative Titel, Quiznacht-Lobby aufgeräumt, neues Quiz aus der Lobby, Wer bin ich auflösen, Aufnahme-Hinweis",
   "date": "2026-12-03",
-  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.66.2.exe",
+  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.66.3.exe",
   "whole": false,
   "parts": [
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.66.2.exe.part1",
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.66.2.exe.part2"
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.66.3.exe.part1",
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.66.3.exe.part2"
   ],
-  "size": 100515546,
-  "sha256": "f5aa76814bfec5e5cdee846e929b4dccc9f8441c2992710b8802c07769ae8307"
+  "size": 100487630,
+  "sha256": "072b42789121d409c17dad4aa9a8bcd41b271026838d680289511e0ba051ec7e"
 }
