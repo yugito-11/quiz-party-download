@@ -1,13 +1,13 @@
 {
-  "version": "1.66.3",
-  "notes": "Titel bleiben dauerhaft, negative Titel, Quiznacht-Lobby aufgeräumt, neues Quiz aus der Lobby, Wer bin ich auflösen, Aufnahme-Hinweis",
+  "version": "1.67.0",
+  "notes": "4 Hints mit Text-Runden in 10 Themen, Pokal-Vitrine mit Sammler-Rang, Einlauf auf der Anzeige",
   "date": "2026-12-03",
-  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.66.3.exe",
+  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.67.0.exe",
   "whole": false,
   "parts": [
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.66.3.exe.part1",
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.66.3.exe.part2"
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.67.0.exe.part1",
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.67.0.exe.part2"
   ],
-  "size": 100487630,
-  "sha256": "072b42789121d409c17dad4aa9a8bcd41b271026838d680289511e0ba051ec7e"
+  "size": 100555876,
+  "sha256": "f136f1a3af4e6a0969e96586a51a092a8a9ace4256f835d675e933eb4679ee37"
 }
