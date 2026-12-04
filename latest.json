@@ -1,13 +1,13 @@
 {
-  "version": "1.69.1",
-  "notes": "3D-Pokale glatter; Show-Design: Fenster nicht mehr durchsichtig.",
+  "version": "1.70.0",
+  "notes": "Geheime Pokale und Titel; Fortschritt bei Pokalen und Titeln.",
   "date": "2026-12-04",
-  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.69.1.exe",
+  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.70.0.exe",
   "whole": false,
   "parts": [
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.69.1.exe.part1",
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.69.1.exe.part2"
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.70.0.exe.part1",
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.70.0.exe.part2"
   ],
-  "size": 100629273,
-  "sha256": "a5c14dd2cb9fb6336033483c8b7524fec91e058d556a85a4d3c9f6be8c7a8b78"
+  "size": 100637576,
+  "sha256": "0ae58e9016e7a1b04a527f7fb71143667b74436b3220c5fdff7e7908c6a9d27b"
 }
