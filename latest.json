@@ -1,13 +1,13 @@
 {
-  "version": "1.72.1",
-  "notes": "Pokal-Vitrine: Fenster mittig und ganz sichtbar, Pokale auf einer Linie",
+  "version": "1.72.2",
+  "notes": "Sticker-Avatar überall sichtbar",
   "date": "2026-12-04",
-  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.72.1.exe",
+  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.72.2.exe",
   "whole": false,
   "parts": [
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.72.1.exe.part1",
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.72.1.exe.part2"
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.72.2.exe.part1",
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.72.2.exe.part2"
   ],
-  "size": 100658137,
-  "sha256": "efca4cf46482e47856111f243c30814df29c5d819b7832ce2288bdd531aad129"
+  "size": 100634632,
+  "sha256": "d3353a279e802874d4be8adb209c7f600652e1627cf47490c3561adf03e7174b"
 }
