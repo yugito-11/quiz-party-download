@@ -1,13 +1,13 @@
 {
-  "version": "1.71.0",
-  "notes": "Easter Eggs mit Belohnungen, Ansagen im Stream, Geburtstag, 4-Hints-Schrift",
+  "version": "1.72.0",
+  "notes": "23 Ingame-Geheimnisse + Übersicht „Geheimnisse“ in der Hall of Fame, Ansagen je Spieler zusammengefasst, 4-Hints-Text passt sich an",
   "date": "2026-12-04",
-  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.71.0.exe",
+  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.72.0.exe",
   "whole": false,
   "parts": [
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.71.0.exe.part1",
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.71.0.exe.part2"
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.72.0.exe.part1",
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.72.0.exe.part2"
   ],
-  "size": 100717490,
-  "sha256": "458f4b86c05c33a6872536c6ee70d834e8c8ca5132b236286a57286cc2f058f1"
+  "size": 100705988,
+  "sha256": "47dfb96bf0dea9b796d42fbbe2acc80f84ccf361b710dc28c91951d57fdd13cf"
 }
