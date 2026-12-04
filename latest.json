@@ -1,13 +1,13 @@
 {
-  "version": "1.69.0",
-  "notes": "3D-Pokale in der Vitrine – in der Großansicht drehbar.",
+  "version": "1.69.1",
+  "notes": "3D-Pokale glatter; Show-Design: Fenster nicht mehr durchsichtig.",
   "date": "2026-12-04",
-  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.69.0.exe",
+  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.69.1.exe",
   "whole": false,
   "parts": [
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.69.0.exe.part1",
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.69.0.exe.part2"
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.69.1.exe.part1",
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.69.1.exe.part2"
   ],
-  "size": 100653615,
-  "sha256": "7fe65da0e4b8eb08b2de8c0cd5c51fec817d2bdfe443505168a84d47cfcba2b5"
+  "size": 100629273,
+  "sha256": "a5c14dd2cb9fb6336033483c8b7524fec91e058d556a85a4d3c9f6be8c7a8b78"
 }
