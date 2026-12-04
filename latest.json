@@ -1,13 +1,13 @@
 {
-  "version": "1.68.3",
-  "notes": "Online-Zugang: Bricht der Tunnel ab, steht jetzt der Grund da (z. B. Cloudflare-Sperre → wartet 5 Minuten).",
+  "version": "1.69.0",
+  "notes": "3D-Pokale in der Vitrine – in der Großansicht drehbar.",
   "date": "2026-12-04",
-  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.68.3.exe",
+  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.69.0.exe",
   "whole": false,
   "parts": [
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.68.3.exe.part1",
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.68.3.exe.part2"
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.69.0.exe.part1",
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.69.0.exe.part2"
   ],
-  "size": 100531765,
-  "sha256": "bf2af10a9620541f69348bc949c3708508a4645293e62a114d4ebb980651fb3d"
+  "size": 100653615,
+  "sha256": "7fe65da0e4b8eb08b2de8c0cd5c51fec817d2bdfe443505168a84d47cfcba2b5"
 }
