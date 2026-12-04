@@ -1,13 +1,13 @@
 {
-  "version": "1.72.0",
-  "notes": "23 Ingame-Geheimnisse + Übersicht „Geheimnisse“ in der Hall of Fame, Ansagen je Spieler zusammengefasst, 4-Hints-Text passt sich an",
+  "version": "1.72.1",
+  "notes": "Pokal-Vitrine: Fenster mittig und ganz sichtbar, Pokale auf einer Linie",
   "date": "2026-12-04",
-  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.72.0.exe",
+  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.72.1.exe",
   "whole": false,
   "parts": [
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.72.0.exe.part1",
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.72.0.exe.part2"
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.72.1.exe.part1",
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.72.1.exe.part2"
   ],
-  "size": 100705988,
-  "sha256": "47dfb96bf0dea9b796d42fbbe2acc80f84ccf361b710dc28c91951d57fdd13cf"
+  "size": 100658137,
+  "sha256": "efca4cf46482e47856111f243c30814df29c5d819b7832ce2288bdd531aad129"
 }
