@@ -1,13 +1,13 @@
 {
-  "version": "1.68.2",
-  "notes": "Online-Zugang repariert (Adressbuch wurde mit Anfragen überflutet)",
-  "date": "2026-12-03",
-  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.68.2.exe",
+  "version": "1.68.3",
+  "notes": "Online-Zugang: Bricht der Tunnel ab, steht jetzt der Grund da (z. B. Cloudflare-Sperre → wartet 5 Minuten).",
+  "date": "2026-12-04",
+  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.68.3.exe",
   "whole": false,
   "parts": [
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.68.2.exe.part1",
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.68.2.exe.part2"
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.68.3.exe.part1",
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.68.3.exe.part2"
   ],
-  "size": 100534106,
-  "sha256": "eec5953ab980ae2a1cb3c5ce0fba85e11719a729ac23317ee7aba0072a27579d"
+  "size": 100531765,
+  "sha256": "bf2af10a9620541f69348bc949c3708508a4645293e62a114d4ebb980651fb3d"
 }
