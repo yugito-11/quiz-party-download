@@ -1,13 +1,13 @@
 {
-  "version": "1.72.3",
-  "notes": "Stream-Seitenleiste (Rangliste, Live-Ticker, Chat, Hall of Fame), Song erraten schneller, Top-100-Suchfeld, Titel wählbar, Vitrine größer, Lesbarkeit",
+  "version": "1.72.4",
+  "notes": "Stream zeigt, was die Spieler nicht sehen; Wunsch des Letzten startet von selbst; Aufnahme ohne Bestätigung",
   "date": "2026-12-05",
-  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.72.3.exe",
+  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.72.4.exe",
   "whole": false,
   "parts": [
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.72.3.exe.part1",
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.72.3.exe.part2"
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.72.4.exe.part1",
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.72.4.exe.part2"
   ],
-  "size": 100669574,
-  "sha256": "95c61bef7eaec634a0bae00d198a7f9cc4e9a19f8c05f69523c0deb57a440f08"
+  "size": 100656759,
+  "sha256": "8ff21b32bf0ef19bd60aa3efda46740949035474fed1a3f159eabd61c4530019"
 }
