@@ -1,13 +1,13 @@
 {
-  "version": "1.72.4",
-  "notes": "Stream zeigt, was die Spieler nicht sehen; Wunsch des Letzten startet von selbst; Aufnahme ohne Bestätigung",
+  "version": "1.72.5",
+  "notes": "Stream Deck: eigene Quiznacht-Tasten (Glücksrad, Abstimmung, Pause …), Spielart-Symbole",
   "date": "2026-12-05",
-  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.72.4.exe",
+  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.72.5.exe",
   "whole": false,
   "parts": [
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.72.4.exe.part1",
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.72.4.exe.part2"
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.72.5.exe.part1",
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.72.5.exe.part2"
   ],
-  "size": 100656759,
-  "sha256": "8ff21b32bf0ef19bd60aa3efda46740949035474fed1a3f159eabd61c4530019"
+  "size": 100731639,
+  "sha256": "8422dc6d741dcd2556ba1fbd5a61d1e414365237d8e0f9c248f4d76c61136218"
 }
