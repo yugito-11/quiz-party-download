@@ -1,13 +1,13 @@
 {
-  "version": "1.72.2",
-  "notes": "Sticker-Avatar überall sichtbar",
-  "date": "2026-12-04",
-  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.72.2.exe",
+  "version": "1.72.3",
+  "notes": "Stream-Seitenleiste (Rangliste, Live-Ticker, Chat, Hall of Fame), Song erraten schneller, Top-100-Suchfeld, Titel wählbar, Vitrine größer, Lesbarkeit",
+  "date": "2026-12-05",
+  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.72.3.exe",
   "whole": false,
   "parts": [
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.72.2.exe.part1",
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.72.2.exe.part2"
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.72.3.exe.part1",
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.72.3.exe.part2"
   ],
-  "size": 100634632,
-  "sha256": "d3353a279e802874d4be8adb209c7f600652e1627cf47490c3561adf03e7174b"
+  "size": 100669574,
+  "sha256": "95c61bef7eaec634a0bae00d198a7f9cc4e9a19f8c05f69523c0deb57a440f08"
 }
