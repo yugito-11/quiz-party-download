@@ -1,13 +1,13 @@
 {
-  "version": "1.72.5",
-  "notes": "Stream Deck: eigene Quiznacht-Tasten (Glücksrad, Abstimmung, Pause …), Spielart-Symbole",
+  "version": "1.72.6",
+  "notes": "Stream passt sich der OBS-Größe an, Dümmste-Hinweis",
   "date": "2026-12-05",
-  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.72.5.exe",
+  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.72.6.exe",
   "whole": false,
   "parts": [
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.72.5.exe.part1",
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.72.5.exe.part2"
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.72.6.exe.part1",
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.72.6.exe.part2"
   ],
-  "size": 100731639,
-  "sha256": "8422dc6d741dcd2556ba1fbd5a61d1e414365237d8e0f9c248f4d76c61136218"
+  "size": 100742499,
+  "sha256": "d7f32a368d060ce140bbf5299f8d523b99a6fc709e258216fdd0bd3ff1bf2b97"
 }
