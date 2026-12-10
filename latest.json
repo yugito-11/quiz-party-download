@@ -1,13 +1,13 @@
 {
-  "version": "1.73.0",
-  "notes": "Gamemaster-Fenster (Gnade & Strafe, Joker schenken, Spotlight, Chaos, eigener Look, Statistik) + Stream-Deck-Tasten dafür. Für gute Spieler: Champion-Gürtel, Ruhmeshalle, Sammel-Sets, Prestige, goldene Avatar-Teile, Siegesmusik, Legenden-Einlauf, Wunschrecht. PCs finden sich zum Abgleichen selbst, Updates laden im Hintergrund, PC schläft nicht ein, Online-Spieler ziehen bei neuer Adresse automatisch mit um. Chat-Nachrichten löschen, Chat-Eingabe am Laptop immer sichtbar.",
+  "version": "1.73.1",
+  "notes": "Gamemaster-Statistik zählt jetzt alle Spiele, Spieler, Quiznächte und Antworten (vorher fehlten ältere Spiele).",
   "date": "2026-12-10",
-  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.73.0.exe",
+  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.73.1.exe",
   "whole": false,
   "parts": [
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.73.0.exe.part1",
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.73.0.exe.part2"
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.73.1.exe.part1",
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.73.1.exe.part2"
   ],
-  "size": 101458523,
-  "sha256": "e152639415ac612035163e2b8efc9de8f7a4dfd69b77a44e1c77e43dd69061cf"
+  "size": 101452979,
+  "sha256": "9961837c04b8db03c74efff2e2065efba06e2f2e4f063a6c07ca63be5be464bc"
 }
