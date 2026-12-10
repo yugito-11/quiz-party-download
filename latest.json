@@ -1,13 +1,13 @@
 {
-  "version": "1.73.7",
-  "notes": "Schrott-Pokale: Henkel sitzen wieder am verbeulten Becher.",
+  "version": "1.73.8",
+  "notes": "Pokal-Vitrine: 3D-Pokal bleibt beim Drehen im Bild, Bühne mit weichem Rand.",
   "date": "2026-12-10",
-  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.73.7.exe",
+  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.73.8.exe",
   "whole": false,
   "parts": [
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.73.7.exe.part1",
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.73.7.exe.part2"
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.73.8.exe.part1",
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.73.8.exe.part2"
   ],
-  "size": 101440363,
-  "sha256": "cda06e68c68db5b05c6dbced2fc64cf5f4733f90f7e90763c2c6264f338115b6"
+  "size": 101465788,
+  "sha256": "2c3c3619fac1ccd11eb3ca7c77c7f0889a69c614341b3ced31dbef46b7d7b804"
 }
