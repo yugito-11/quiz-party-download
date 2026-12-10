@@ -1,13 +1,13 @@
 {
-  "version": "1.72.8",
-  "notes": "PC und Laptop gleichen sich automatisch ab, sobald beide im selben WLAN laufen (einmal von Hand koppeln, abschaltbar). Discord: mehrere Server/Channels, je Channel wählbar was gepostet wird (Einladung, Zwischenstand, Endstand). Desktop-App: Vitrine und Fenster nicht mehr unter den Windows-Fensterknöpfen.",
+  "version": "1.72.9",
+  "notes": "Titel-Fenster repariert, Fliegen nur wenn Schrott-Pokale überwiegen",
   "date": "2026-12-10",
-  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.72.8.exe",
+  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.72.9.exe",
   "whole": false,
   "parts": [
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.72.8.exe.part1",
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.72.8.exe.part2"
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.72.9.exe.part1",
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.72.9.exe.part2"
   ],
-  "size": 100835998,
-  "sha256": "b59572cf22eed98c993940745ea3f44449514f0928371ccefcaac842e09bb7fc"
+  "size": 100820416,
+  "sha256": "6afeb3f6550fde54442255a5b5b737cc1f08707cb9de60954cc04227ece2ca3c"
 }
