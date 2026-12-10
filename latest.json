@@ -1,13 +1,13 @@
 {
-  "version": "1.72.7",
-  "notes": "Fairer Buzzer beim Spielbrett (schnellste Reaktion gewinnt, nicht die schnellste Leitung). Top 100: Suchfeld wird nach dem Eintragen geleert, Cursor bleibt im Feld, Tippen landet immer dort, Namen in der Liste ganz, nichts springt. Fliegen am Avatar lassen sich im Spiel verscheuchen (Spieler oder Gamemaster).",
-  "date": "2026-12-09",
-  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.72.7.exe",
+  "version": "1.72.8",
+  "notes": "PC und Laptop gleichen sich automatisch ab, sobald beide im selben WLAN laufen (einmal von Hand koppeln, abschaltbar). Discord: mehrere Server/Channels, je Channel wählbar was gepostet wird (Einladung, Zwischenstand, Endstand). Desktop-App: Vitrine und Fenster nicht mehr unter den Windows-Fensterknöpfen.",
+  "date": "2026-12-10",
+  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.72.8.exe",
   "whole": false,
   "parts": [
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.72.7.exe.part1",
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.72.7.exe.part2"
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.72.8.exe.part1",
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.72.8.exe.part2"
   ],
-  "size": 100840534,
-  "sha256": "5383be037d847980258581b4de2bd60f906c8f51cae6fb4f1985f5fada48408c"
+  "size": 100835998,
+  "sha256": "b59572cf22eed98c993940745ea3f44449514f0928371ccefcaac842e09bb7fc"
 }
