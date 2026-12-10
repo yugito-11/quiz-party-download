@@ -1,13 +1,13 @@
 {
-  "version": "1.73.3",
-  "notes": "Gamemaster mit eigenem Spieler-Profil verbinden (Gamemaster-Fenster → Mein Look → Mein Spieler-Profil): Name, Avatar und Rang gleich, Änderungen gelten für beide, Titel „Gamemaster“. Offene Fenster: Seite dahinter scrollt nicht mehr mit.",
+  "version": "1.73.4",
+  "notes": "Geburtstag im Spieler-Profil speichert jetzt das ganze Datum inklusive Jahr.",
   "date": "2026-12-10",
-  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.73.3.exe",
+  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.73.4.exe",
   "whole": false,
   "parts": [
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.73.3.exe.part1",
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.73.3.exe.part2"
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.73.4.exe.part1",
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.73.4.exe.part2"
   ],
-  "size": 101484233,
-  "sha256": "732e55192fbb1d6e1f38d405e969b90ec1f73d1f57d025590c6e8068bb65f981"
+  "size": 101444010,
+  "sha256": "3cf84de30ff002130440292c6f67bde5c864471538e5b5214b2580915161b641"
 }
