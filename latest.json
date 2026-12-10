@@ -1,13 +1,13 @@
 {
-  "version": "1.73.4",
-  "notes": "Geburtstag im Spieler-Profil speichert jetzt das ganze Datum inklusive Jahr.",
+  "version": "1.73.5",
+  "notes": "Übersicht aller Avatar-Teile (Hall of Fame, Gamemaster-Look, Avatar-Baukasten der Spieler) mit Freischalt-Bedingungen. Lorbeerkranz, Diamant-Diadem und Goldgrinsen neu gezeichnet.",
   "date": "2026-12-10",
-  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.73.4.exe",
+  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.73.5.exe",
   "whole": false,
   "parts": [
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.73.4.exe.part1",
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.73.4.exe.part2"
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.73.5.exe.part1",
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.73.5.exe.part2"
   ],
-  "size": 101444010,
-  "sha256": "3cf84de30ff002130440292c6f67bde5c864471538e5b5214b2580915161b641"
+  "size": 101452931,
+  "sha256": "cbc5253ad17e165170756de1251a732f49c6f0d885155a0b5dc895d82a64ec96"
 }
