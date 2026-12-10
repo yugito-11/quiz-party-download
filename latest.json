@@ -1,13 +1,13 @@
 {
-  "version": "1.73.9",
-  "notes": "Pokale: Name eingraviert auf der Plakette.",
+  "version": "1.73.10",
+  "notes": "Schrott-Pokale stehen auf einem schöneren Pappkarton.",
   "date": "2026-12-10",
-  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.73.9.exe",
+  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.73.10.exe",
   "whole": false,
   "parts": [
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.73.9.exe.part1",
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.73.9.exe.part2"
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.73.10.exe.part1",
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.73.10.exe.part2"
   ],
-  "size": 101463895,
-  "sha256": "2f3248c741aa65c6314e7346de708fc000ff128d1e1ecf7a8497f7f4f8b3df22"
+  "size": 101475789,
+  "sha256": "fbcffc96932a37a3eaa934e7e461d5c711ff9f7810574ac5fbac8df4302760e5"
 }
