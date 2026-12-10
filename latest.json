@@ -1,13 +1,13 @@
 {
-  "version": "1.73.8",
-  "notes": "Pokal-Vitrine: 3D-Pokal bleibt beim Drehen im Bild, Bühne mit weichem Rand.",
+  "version": "1.73.9",
+  "notes": "Pokale: Name eingraviert auf der Plakette.",
   "date": "2026-12-10",
-  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.73.8.exe",
+  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.73.9.exe",
   "whole": false,
   "parts": [
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.73.8.exe.part1",
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.73.8.exe.part2"
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.73.9.exe.part1",
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.73.9.exe.part2"
   ],
-  "size": 101465788,
-  "sha256": "2c3c3619fac1ccd11eb3ca7c77c7f0889a69c614341b3ced31dbef46b7d7b804"
+  "size": 101463895,
+  "sha256": "2f3248c741aa65c6314e7346de708fc000ff128d1e1ecf7a8497f7f4f8b3df22"
 }
