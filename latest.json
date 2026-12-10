@@ -1,13 +1,13 @@
 {
-  "version": "1.73.1",
-  "notes": "Gamemaster-Statistik zählt jetzt alle Spiele, Spieler, Quiznächte und Antworten (vorher fehlten ältere Spiele).",
+  "version": "1.73.3",
+  "notes": "Gamemaster mit eigenem Spieler-Profil verbinden (Gamemaster-Fenster → Mein Look → Mein Spieler-Profil): Name, Avatar und Rang gleich, Änderungen gelten für beide, Titel „Gamemaster“. Offene Fenster: Seite dahinter scrollt nicht mehr mit.",
   "date": "2026-12-10",
-  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.73.1.exe",
+  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.73.3.exe",
   "whole": false,
   "parts": [
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.73.1.exe.part1",
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.73.1.exe.part2"
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.73.3.exe.part1",
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.73.3.exe.part2"
   ],
-  "size": 101452979,
-  "sha256": "9961837c04b8db03c74efff2e2065efba06e2f2e4f063a6c07ca63be5be464bc"
+  "size": 101484233,
+  "sha256": "732e55192fbb1d6e1f38d405e969b90ec1f73d1f57d025590c6e8068bb65f981"
 }
