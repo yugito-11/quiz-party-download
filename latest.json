@@ -1,13 +1,13 @@
 {
-  "version": "1.74.0",
-  "notes": "Anlässe automatisch: Weihnachten, Silvester, Fasching, Ostern, Sommer, Halloween, Geburtstag, Jubiläum und Saisonfinale mit eigener Deko. Discord-Bot und Webhooks bekommen passende Bilder. 10 neue Kopfbedeckungen. Stream einrichten kompakter.",
+  "version": "1.74.1",
+  "notes": "Anlass-Deko sitzt unter der Kopfleiste statt darauf.",
   "date": "2026-12-11",
-  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.74.0.exe",
+  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.74.1.exe",
   "whole": false,
   "parts": [
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.74.0.exe.part1",
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.74.0.exe.part2"
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.74.1.exe.part1",
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.74.1.exe.part2"
   ],
-  "size": 106437404,
-  "sha256": "4aedbf9d81618f2114b756a3ae20bc720e26b756f2ee6f6439c9e9c6c9cd1ea0"
+  "size": 106432713,
+  "sha256": "e07354f6f0baeb9b34f343a196682e556560fcef4e8d3810bdc67ab17f7414ef"
 }
