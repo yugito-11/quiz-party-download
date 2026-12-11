@@ -1,13 +1,13 @@
 {
-  "version": "1.74.9",
-  "notes": "Girlande und Deko liegen nicht mehr über Erfolgs-Ansagen.",
+  "version": "1.74.10",
+  "notes": "App-Symbol wechselt mit dem Anlass, Deko sitzt bei allen Anlässen unter der Kopfleiste.",
   "date": "2026-12-11",
-  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.74.9.exe",
+  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.74.10.exe",
   "whole": false,
   "parts": [
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.74.9.exe.part1",
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.74.9.exe.part2"
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.74.10.exe.part1",
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.74.10.exe.part2"
   ],
-  "size": 106449517,
-  "sha256": "c53d2b64603cb38a8d9025738fb53a36b4a8f4ae01cf835ab8e76c6fe95d18d8"
+  "size": 106652148,
+  "sha256": "77b8300d2453835e71537d2be1bb46ff066dd2bc909932e3d6127a843ccded6f"
 }
