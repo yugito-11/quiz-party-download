@@ -1,13 +1,13 @@
 {
-  "version": "1.74.1",
-  "notes": "Anlass-Deko sitzt unter der Kopfleiste statt darauf.",
+  "version": "1.74.2",
+  "notes": "Neuer Quiznacht-Pokal auf der Seite Pokale und als eigene Reihe in der Vitrine.",
   "date": "2026-12-11",
-  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.74.1.exe",
+  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.74.2.exe",
   "whole": false,
   "parts": [
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.74.1.exe.part1",
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.74.1.exe.part2"
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.74.2.exe.part1",
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.74.2.exe.part2"
   ],
-  "size": 106432713,
-  "sha256": "e07354f6f0baeb9b34f343a196682e556560fcef4e8d3810bdc67ab17f7414ef"
+  "size": 106423296,
+  "sha256": "6f6a980eaf9837f303e78249bffcae29324470c314f7b65e99920efa0d50f738"
 }
