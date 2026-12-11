@@ -1,13 +1,13 @@
 {
-  "version": "1.73.12",
-  "notes": "Weihnachts-Look mit Lichterkette und Schneefall (Look → Weihnachten). Kleine Layout-Verbesserungen für kleinere Bildschirme.",
+  "version": "1.73.13",
+  "notes": "Champion-Gürtel neu gezeichnet.",
   "date": "2026-12-11",
-  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.73.12.exe",
+  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.73.13.exe",
   "whole": false,
   "parts": [
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.73.12.exe.part1",
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.73.12.exe.part2"
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.73.13.exe.part1",
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.73.13.exe.part2"
   ],
-  "size": 102106519,
-  "sha256": "1291b918ec6bdff21ec2767b423bc4e6d0cc8efd9d45af5be16e87f1c2e7fd89"
+  "size": 102126875,
+  "sha256": "dc71c6e4f76d8ee7bd73de46e6bab74a91a22f676dc657aa2e279d09f003e776"
 }
