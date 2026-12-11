@@ -1,13 +1,13 @@
 {
-  "version": "1.73.11",
-  "notes": "Updates kommen jetzt von selbst, auch wenn Quiz Party zu ist (stündlich im Hintergrund). Beim Öffnen ist schon alles aktuell.",
+  "version": "1.73.12",
+  "notes": "Weihnachts-Look mit Lichterkette und Schneefall (Look → Weihnachten). Kleine Layout-Verbesserungen für kleinere Bildschirme.",
   "date": "2026-12-11",
-  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.73.11.exe",
+  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.73.12.exe",
   "whole": false,
   "parts": [
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.73.11.exe.part1",
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.73.11.exe.part2"
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.73.12.exe.part1",
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.73.12.exe.part2"
   ],
-  "size": 101475617,
-  "sha256": "f8d2853f7b3c3c14f575e2b0bdb0bd1a060f768f9ed5fb052956b293174e8c80"
+  "size": 102106519,
+  "sha256": "1291b918ec6bdff21ec2767b423bc4e6d0cc8efd9d45af5be16e87f1c2e7fd89"
 }
