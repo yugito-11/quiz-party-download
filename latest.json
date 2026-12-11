@@ -1,13 +1,13 @@
 {
-  "version": "1.74.5",
-  "notes": "Hall of Fame: Knöpfe oben brechen nicht mehr einzeln um.",
+  "version": "1.74.6",
+  "notes": "Liste Wofür verrät bei Geheimnissen nichts.",
   "date": "2026-12-11",
-  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.74.5.exe",
+  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.74.6.exe",
   "whole": false,
   "parts": [
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.74.5.exe.part1",
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.74.5.exe.part2"
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.74.6.exe.part1",
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.74.6.exe.part2"
   ],
-  "size": 106423864,
-  "sha256": "3e2d8365b9a7a3f0bbc0230bcd28a252d4e67f9a40a42077c9589ee648c85789"
+  "size": 106430554,
+  "sha256": "875f7ad424629689c72c5fb199e570afa18402d48b12d2cbfb189b0f7f5b0a91"
 }
