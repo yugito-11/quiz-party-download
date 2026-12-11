@@ -1,13 +1,13 @@
 {
-  "version": "1.74.3",
-  "notes": "Quiznacht-Pokal imposanter: Marmorsockel, Goldsäule, Krone, Strahlen.",
+  "version": "1.74.4",
+  "notes": "Vitrine zeigt, wofür es jeden Pokal gibt und wann welche Stufe verdient wurde.",
   "date": "2026-12-11",
-  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.74.3.exe",
+  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.74.4.exe",
   "whole": false,
   "parts": [
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.74.3.exe.part1",
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.74.3.exe.part2"
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.74.4.exe.part1",
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.74.4.exe.part2"
   ],
-  "size": 106421504,
-  "sha256": "d899765f686b288cfdf58b431f84972b0076c2ed037c2774abbb55222845000e"
+  "size": 106428040,
+  "sha256": "200c2f10da8fd608b8485e8d61f0efddcb4f0432ccf7b8adc3aed826960c645b"
 }
