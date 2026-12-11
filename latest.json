@@ -1,13 +1,13 @@
 {
-  "version": "1.74.2",
-  "notes": "Neuer Quiznacht-Pokal auf der Seite Pokale und als eigene Reihe in der Vitrine.",
+  "version": "1.74.3",
+  "notes": "Quiznacht-Pokal imposanter: Marmorsockel, Goldsäule, Krone, Strahlen.",
   "date": "2026-12-11",
-  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.74.2.exe",
+  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.74.3.exe",
   "whole": false,
   "parts": [
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.74.2.exe.part1",
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.74.2.exe.part2"
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.74.3.exe.part1",
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.74.3.exe.part2"
   ],
-  "size": 106423296,
-  "sha256": "6f6a980eaf9837f303e78249bffcae29324470c314f7b65e99920efa0d50f738"
+  "size": 106421504,
+  "sha256": "d899765f686b288cfdf58b431f84972b0076c2ed037c2774abbb55222845000e"
 }
