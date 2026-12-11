@@ -1,13 +1,13 @@
 {
-  "version": "1.74.6",
-  "notes": "Liste Wofür verrät bei Geheimnissen nichts.",
+  "version": "1.74.7",
+  "notes": "Vitrine: Schrift bleibt lesbar, der Rest scrollt im Fenster.",
   "date": "2026-12-11",
-  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.74.6.exe",
+  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.74.7.exe",
   "whole": false,
   "parts": [
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.74.6.exe.part1",
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.74.6.exe.part2"
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.74.7.exe.part1",
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.74.7.exe.part2"
   ],
-  "size": 106430554,
-  "sha256": "875f7ad424629689c72c5fb199e570afa18402d48b12d2cbfb189b0f7f5b0a91"
+  "size": 106438652,
+  "sha256": "7f3a3eec3866345b6e680f74f6c1004afe693a37729d74dd05b3135ae3678af0"
 }
