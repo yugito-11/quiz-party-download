@@ -1,13 +1,13 @@
 {
-  "version": "1.74.8",
-  "notes": "Beitreten nimmt den Avatar aus dem Profil, Spiele und Siege stimmen.",
+  "version": "1.74.9",
+  "notes": "Girlande und Deko liegen nicht mehr über Erfolgs-Ansagen.",
   "date": "2026-12-11",
-  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.74.8.exe",
+  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.74.9.exe",
   "whole": false,
   "parts": [
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.74.8.exe.part1",
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.74.8.exe.part2"
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.74.9.exe.part1",
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.74.9.exe.part2"
   ],
-  "size": 106409910,
-  "sha256": "4fa0cb7b3e0e4bc0ce064604f63a936b8c26d852ab3057e8ab4582e3128d00cd"
+  "size": 106449517,
+  "sha256": "c53d2b64603cb38a8d9025738fb53a36b4a8f4ae01cf835ab8e76c6fe95d18d8"
 }
