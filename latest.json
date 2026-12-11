@@ -1,13 +1,13 @@
 {
-  "version": "1.73.14",
-  "notes": "Kopfzeile: Knöpfe gleich hoch, Windows-Fensterknöpfe passen wieder.",
+  "version": "1.74.0",
+  "notes": "Anlässe automatisch: Weihnachten, Silvester, Fasching, Ostern, Sommer, Halloween, Geburtstag, Jubiläum und Saisonfinale mit eigener Deko. Discord-Bot und Webhooks bekommen passende Bilder. 10 neue Kopfbedeckungen. Stream einrichten kompakter.",
   "date": "2026-12-11",
-  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.73.14.exe",
+  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.74.0.exe",
   "whole": false,
   "parts": [
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.73.14.exe.part1",
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.73.14.exe.part2"
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.74.0.exe.part1",
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.74.0.exe.part2"
   ],
-  "size": 102105239,
-  "sha256": "2e4054cb27b5606f2dede6fb86a7a3d065f21ec35a8b5753ae1f4d38af1fc3b8"
+  "size": 106437404,
+  "sha256": "4aedbf9d81618f2114b756a3ae20bc720e26b756f2ee6f6439c9e9c6c9cd1ea0"
 }
