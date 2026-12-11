@@ -1,13 +1,13 @@
 {
-  "version": "1.74.7",
-  "notes": "Vitrine: Schrift bleibt lesbar, der Rest scrollt im Fenster.",
+  "version": "1.74.8",
+  "notes": "Beitreten nimmt den Avatar aus dem Profil, Spiele und Siege stimmen.",
   "date": "2026-12-11",
-  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.74.7.exe",
+  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.74.8.exe",
   "whole": false,
   "parts": [
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.74.7.exe.part1",
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.74.7.exe.part2"
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.74.8.exe.part1",
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.74.8.exe.part2"
   ],
-  "size": 106438652,
-  "sha256": "7f3a3eec3866345b6e680f74f6c1004afe693a37729d74dd05b3135ae3678af0"
+  "size": 106409910,
+  "sha256": "4fa0cb7b3e0e4bc0ce064604f63a936b8c26d852ab3057e8ab4582e3128d00cd"
 }
