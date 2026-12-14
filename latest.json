@@ -1,13 +1,13 @@
 {
-  "version": "1.74.14",
-  "notes": "Online-Beitrittsseite im Show-Design und mit Anlass-Deko.",
+  "version": "1.74.15",
+  "notes": "Anlass-Hintergründe auch im Show-Design.",
   "date": "2026-12-14",
-  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.74.14.exe",
+  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.74.15.exe",
   "whole": false,
   "parts": [
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.74.14.exe.part1",
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.74.14.exe.part2"
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.74.15.exe.part1",
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.74.15.exe.part2"
   ],
-  "size": 106669375,
-  "sha256": "8bfc1b23cbfe27a147d90bf15e09c43b7c0981650524eb326e70f639477adf23"
+  "size": 106664912,
+  "sha256": "2641028671b55af307e35f9578b570d8e2e1f4eec813a10a0c038b6411ba5354"
 }
