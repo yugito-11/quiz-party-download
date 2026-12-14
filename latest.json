@@ -1,13 +1,13 @@
 {
-  "version": "1.74.12",
-  "notes": "Anlass-Symbol bleibt auch nach Updates.",
+  "version": "1.74.13",
+  "notes": "Desktop-Symbol wechselt auch, wenn Quiz Party zu ist.",
   "date": "2026-12-14",
-  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.74.12.exe",
+  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.74.13.exe",
   "whole": false,
   "parts": [
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.74.12.exe.part1",
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.74.12.exe.part2"
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.74.13.exe.part1",
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.74.13.exe.part2"
   ],
-  "size": 106647019,
-  "sha256": "3221d6c7256c285a01820d20ee02872ea4fbb77f91d324f12ea31b19f1c5eb30"
+  "size": 106660083,
+  "sha256": "8fc643c3619527c9e5359314bcb8cee4ad32e38f3e13a94ce8efb101a90b49b3"
 }
