@@ -1,13 +1,13 @@
 {
-  "version": "1.75.0",
-  "notes": "Saison-Enddatum: Saison läuft bis zu einem Datum, endet dann automatisch; letzte geplante Quiznacht davor wird das Saisonfinale.",
+  "version": "1.75.1",
+  "notes": "Champion-Gürtel mit Stern statt rotem Stein.",
   "date": "2026-12-14",
-  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.75.0.exe",
+  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.75.1.exe",
   "whole": false,
   "parts": [
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.75.0.exe.part1",
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.75.0.exe.part2"
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.75.1.exe.part1",
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.75.1.exe.part2"
   ],
-  "size": 106648098,
-  "sha256": "ff91cfaef6a00d8c47ae1a2e2f23fe4256b5194bc87f4fa23350e2e28533b4f1"
+  "size": 106644521,
+  "sha256": "2c8c6ba5897106fb518c2a48705b9a44b6930d9678a5f165c82d272348fc1d69"
 }
