@@ -1,13 +1,13 @@
 {
-  "version": "1.75.1",
-  "notes": "Champion-Gürtel mit Stern statt rotem Stein.",
+  "version": "1.75.2",
+  "notes": "Datumsfelder (Saison-Ende, Geburtstag) lassen sich in Ruhe eintippen.",
   "date": "2026-12-14",
-  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.75.1.exe",
+  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.75.2.exe",
   "whole": false,
   "parts": [
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.75.1.exe.part1",
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.75.1.exe.part2"
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.75.2.exe.part1",
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.75.2.exe.part2"
   ],
-  "size": 106644521,
-  "sha256": "2c8c6ba5897106fb518c2a48705b9a44b6930d9678a5f165c82d272348fc1d69"
+  "size": 106669183,
+  "sha256": "b8db870af81ecdf7d4ebaefd24482764282b93548841cd22dfc88cb3da5508d4"
 }
