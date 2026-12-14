@@ -1,13 +1,13 @@
 {
-  "version": "1.74.13",
-  "notes": "Desktop-Symbol wechselt auch, wenn Quiz Party zu ist.",
+  "version": "1.74.14",
+  "notes": "Online-Beitrittsseite im Show-Design und mit Anlass-Deko.",
   "date": "2026-12-14",
-  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.74.13.exe",
+  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.74.14.exe",
   "whole": false,
   "parts": [
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.74.13.exe.part1",
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.74.13.exe.part2"
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.74.14.exe.part1",
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.74.14.exe.part2"
   ],
-  "size": 106660083,
-  "sha256": "8fc643c3619527c9e5359314bcb8cee4ad32e38f3e13a94ce8efb101a90b49b3"
+  "size": 106669375,
+  "sha256": "8bfc1b23cbfe27a147d90bf15e09c43b7c0981650524eb326e70f639477adf23"
 }

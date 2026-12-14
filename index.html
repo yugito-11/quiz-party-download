@@ -32,9 +32,32 @@
   .msg.err { color: var(--bad); }
   .prof { margin-top: 18px; background: none; color: var(--text-2); font-size: 1rem; text-decoration: underline; padding: 6px; height: auto; clip-path: none; box-shadow: none; }
   footer { margin-top: 30px; font-family: 'GameLabel', sans-serif; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--text-3); font-size: .85rem; }
+  /* Look vom PC (Adressbuch-Eintrag „profil“): Show-Design + Anlass */
+  @font-face { font-family: 'ShowDisplay'; src: url('fonts/show-display-800.woff2') format('woff2'); font-weight: 800; font-display: swap; }
+  @font-face { font-family: 'ShowText'; src: url('fonts/show-text-600.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+  html[data-design="show"] body { font-family: 'ShowText', system-ui, sans-serif; background: radial-gradient(70% 60% at 85% 10%, rgba(60,90,200,.28), transparent 60%), radial-gradient(60% 50% at 10% 100%, rgba(110,70,200,.22), transparent 60%), #0a0a1c; }
+  html[data-design="show"] h1 { font-family: 'ShowDisplay', sans-serif; font-weight: 800; font-size: 3.4rem; letter-spacing: -.01em; }
+  html[data-design="show"] h1 span { display: inline-block; width: .28em; overflow: hidden; color: transparent; vertical-align: top; }
+  html[data-design="show"] input { font-family: 'ShowDisplay', sans-serif; border-radius: 16px; background: #06060f; border-color: #24243e; letter-spacing: .2em; }
+  html[data-design="show"] input::placeholder { color: #6c6c96; }
+  html[data-design="show"] #go { clip-path: none; border-radius: 16px; height: 72px; text-transform: none; font-family: 'ShowDisplay', sans-serif; font-weight: 800; font-size: 1.6rem;
+    background: linear-gradient(#ffe27a, #f2b92c); color: #fff; box-shadow: 0 10px 30px rgba(242,185,44,.28); }
+  html[data-design="show"] .prof { font-family: 'ShowDisplay', sans-serif; text-decoration: none; text-transform: none; font-size: 1.25rem; }
+  html[data-design="show"] footer { font-family: 'ShowText', sans-serif; text-transform: none; letter-spacing: 0; }
+  main { position: relative; z-index: 2; }
+  #fx { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
+  #fx i { position: absolute; top: -12px; width: 6px; height: 6px; border-radius: 50%; background: #fff; opacity: .7; animation: fall linear infinite; }
+  #fx.conf i { width: 7px; height: 11px; border-radius: 1px; }
+  @keyframes fall { to { transform: translate(var(--dx, 20px), 105vh) rotate(var(--r, 0deg)); } }
+  #lights { position: fixed; left: 0; right: 0; top: 0; height: 18px; z-index: 1; pointer-events: none; display: none;
+    background: radial-gradient(circle at 10px 10px, #ff4f6d 0 3.5px, transparent 4.5px) 0 0/80px 18px, radial-gradient(circle at 30px 10px, #ffd23f 0 3.5px, transparent 4.5px) 0 0/80px 18px,
+      radial-gradient(circle at 50px 10px, #2ecc71 0 3.5px, transparent 4.5px) 0 0/80px 18px, radial-gradient(circle at 70px 10px, #4fb4ff 0 3.5px, transparent 4.5px) 0 0/80px 18px; }
+  html[data-occ="weihnachten"] #lights { display: block; }
+  html[data-occ="halloween"] body { background-color: #120a1c; }
 </style>
 </head>
 <body>
+<div id="fx"></div><div id="lights"></div>
 <main>
   <svg class="mark" viewBox="0 0 30 22" aria-hidden="true"><path d="M6 0h10l-6 22H0z" fill="#ffd23f"/><path d="M19 0h11l-6 22H13z" fill="#3346f0"/></svg>
   <h1>Quiz<span>/</span>Party</h1>
@@ -53,6 +76,25 @@ const NS = 'quizparty-yugito11';
 const $ = (id) => document.getElementById(id);
 const say = (t, err) => { $('msg').textContent = t; $('msg').className = 'msg' + (err ? ' err' : ''); };
 
+// Look der Quiz-Party-App (Show-Design, Weihnachten …) – kommt mit dem Adressbuch-Eintrag „profil“, Gerät merkt ihn sich
+const OCC = { weihnachten: ['#ff4f6d', '#2ecc71', 'snow'], silvester: ['#ffd23f', '#c084fc', 'conf'], fasching: ['#ff4fd8', '#2dd4bf', 'conf'], ostern: ['#fbbf24', '#86efac', 'conf'],
+  sommer: ['#fbbf24', '#38bdf8', ''], halloween: ['#fb923c', '#a855f7', ''], geburtstag: ['#f472b6', '#60a5fa', 'conf'], finale: ['#ffd23f', '#fff4c2', 'conf'], jubilaeum: ['#60a5fa', '#fbbf24', 'conf'] };
+function applyLook(l) {
+  if (!l) return; const html = document.documentElement;
+  html.dataset.design = l.d === 'show' ? 'show' : 'classic';
+  const o = OCC[l.p]; html.dataset.occ = o ? l.p : '';
+  const paths = document.querySelectorAll('.mark path'); paths[0].setAttribute('fill', o ? o[0] : l.d === 'show' ? '#ff4f6d' : '#ffd23f'); paths[1].setAttribute('fill', o ? o[1] : l.d === 'show' ? '#2ecc71' : '#3346f0');
+  const fx = $('fx'); fx.innerHTML = ''; fx.className = o && o[2] === 'conf' ? 'conf' : '';
+  if (o && o[2]) { const cols = o[2] === 'snow' ? ['#fff'] : [o[0], o[1], '#ffd23f', '#4fb4ff', '#ff4f6d'];
+    for (let i = 0; i < 40; i++) { const e = document.createElement('i'); e.style.left = Math.random() * 100 + 'vw'; e.style.background = cols[i % cols.length];
+      e.style.animationDuration = (7 + Math.random() * 9) + 's'; e.style.animationDelay = (-Math.random() * 16) + 's';
+      e.style.setProperty('--dx', (Math.random() * 80 - 40) + 'px'); e.style.setProperty('--r', (Math.random() * 720) + 'deg'); fx.appendChild(e); } }
+}
+try { applyLook(JSON.parse(localStorage.getItem('qp-look') || 'null')); } catch {}
+fetch(`${RELAY}/${NS}-profil/json?poll=1&since=12h`, { cache: 'no-store' }).then((r) => r.text()).then((t) => {
+  const msgs = t.trim().split('\n').map((x) => { try { return JSON.parse(x); } catch { return null; } }).filter((m) => m && m.event === 'message');
+  for (const m of msgs.reverse()) { try { const d = JSON.parse(m.message); if (d.look) { applyLook(d.look); try { localStorage.setItem('qp-look', JSON.stringify(d.look)); } catch {} return; } } catch {} }
+}).catch(() => {});
 async function lookup(pin) {
   const r = await fetch(`${RELAY}/${NS}-${pin}/json?poll=1&since=12h`, { cache: 'no-store' });
   if (!r.ok) throw new Error('Adressbuch nicht erreichbar – bitte gleich nochmal versuchen.');
