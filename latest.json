@@ -1,13 +1,13 @@
 {
-  "version": "1.75.2",
-  "notes": "Datumsfelder (Saison-Ende, Geburtstag) lassen sich in Ruhe eintippen.",
-  "date": "2026-12-14",
-  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.75.2.exe",
+  "version": "1.76.0",
+  "notes": "Ruhmeshalle als echte Halle mit goldenen Statuen, Siegerehrung beim Saisonfinale, über 300 neue Fragen, neue Seite Einstellungen, Was ist neu nach Updates.",
+  "date": "2026-12-15",
+  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.76.0.exe",
   "whole": false,
   "parts": [
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.75.2.exe.part1",
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.75.2.exe.part2"
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.76.0.exe.part1",
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.76.0.exe.part2"
   ],
-  "size": 106669183,
-  "sha256": "b8db870af81ecdf7d4ebaefd24482764282b93548841cd22dfc88cb3da5508d4"
+  "size": 106686131,
+  "sha256": "55b8407b73eb3c3872a472d1a4c50e003c069cdcefb3a39f14b0a623a8c61193"
 }
