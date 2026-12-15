@@ -1,13 +1,13 @@
 {
-  "version": "1.76.0",
-  "notes": "Ruhmeshalle als echte Halle mit goldenen Statuen, Siegerehrung beim Saisonfinale, über 300 neue Fragen, neue Seite Einstellungen, Was ist neu nach Updates.",
+  "version": "1.76.1",
+  "notes": "Ruhmeshalle: Statuen komplett aus Gold, Kopf direkt auf der Brust.",
   "date": "2026-12-15",
-  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.76.0.exe",
+  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.76.1.exe",
   "whole": false,
   "parts": [
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.76.0.exe.part1",
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.76.0.exe.part2"
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.76.1.exe.part1",
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.76.1.exe.part2"
   ],
-  "size": 106686131,
-  "sha256": "55b8407b73eb3c3872a472d1a4c50e003c069cdcefb3a39f14b0a623a8c61193"
+  "size": 106688517,
+  "sha256": "ed6c753a008162a6e6a52a04f025f3f6e1b417d46172721c8c0702fe14d50a35"
 }
