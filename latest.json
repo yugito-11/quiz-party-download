@@ -1,13 +1,13 @@
 {
-  "version": "1.77.10",
-  "notes": "Quiznacht zeigt jetzt auch die Shop-Sachen der Spieler.",
+  "version": "1.77.11",
+  "notes": "Punkte wieder sichtbar bei Namensfarben aus dem Shop, Leiste auf der Anzeige schneidet nichts mehr ab.",
   "date": "2026-12-22",
-  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.77.10.exe",
+  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.77.11.exe",
   "whole": false,
   "parts": [
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.77.10.exe.part1",
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.77.10.exe.part2"
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.77.11.exe.part1",
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.77.11.exe.part2"
   ],
-  "size": 106789636,
-  "sha256": "981873a2a35e01b73bac209b66662e0a51e302ffdbf13042a015405aac04abec"
+  "size": 106803470,
+  "sha256": "1d7ba4780e7e4b0c7424676adc6a764ca314c26b7d1f7435a6f8b6ac6e5c8b9a"
 }
