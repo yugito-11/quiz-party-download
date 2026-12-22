@@ -1,13 +1,13 @@
 {
-  "version": "1.77.2",
-  "notes": "Shop: 20 neue Sachen. Alte Online-Adresse leitet zur neuen weiter statt Cloudflare-Fehler.",
+  "version": "1.77.3",
+  "notes": "Shop-Knopf beim Gamemaster. Avatar-Sets im Shop: Pirat, Superheld, Astronaut, Clown.",
   "date": "2026-12-22",
-  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.77.2.exe",
+  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.77.3.exe",
   "whole": false,
   "parts": [
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.77.2.exe.part1",
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.77.2.exe.part2"
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.77.3.exe.part1",
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.77.3.exe.part2"
   ],
-  "size": 106705278,
-  "sha256": "4ed44a599c2e0cfc1b2a594af3c88485f864371dff177ff0e24c1ca5896ed979"
+  "size": 106723667,
+  "sha256": "add29db5348f5cba6d25b3b3cb7cd492ef732efebf08dc99f97951ee2daccf02"
 }
