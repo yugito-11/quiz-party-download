@@ -1,13 +1,13 @@
 {
-  "version": "1.77.5",
-  "notes": "Online-Zugang: wartet eine Cloudflare-Sperre richtig ab und zeigt die Uhrzeit des nächsten Versuchs.",
+  "version": "1.77.6",
+  "notes": "Online spielen auch wenn Cloudflare sperrt: automatischer Ersatz-Weg.",
   "date": "2026-12-22",
-  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.77.5.exe",
+  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.77.6.exe",
   "whole": false,
   "parts": [
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.77.5.exe.part1",
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.77.5.exe.part2"
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.77.6.exe.part1",
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.77.6.exe.part2"
   ],
-  "size": 106718617,
-  "sha256": "098bddb20f7d11a5ad1c86a176f653a5e05d7d7176355fe47567f8980bbca672"
+  "size": 106708257,
+  "sha256": "48f574aacdf6994951483494cf988987063217583588a45febf920849ecc9656"
 }
