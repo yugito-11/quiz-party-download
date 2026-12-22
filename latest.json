@@ -1,13 +1,13 @@
 {
-  "version": "1.77.0",
-  "notes": "Weihnachts-Paket, Quiz-Taler-Shop, Abend mit Claude bauen, Quiznacht-Infos im Stream",
+  "version": "1.77.1",
+  "notes": "Shop mit eigenen Sachen (Effekte, Rahmen, Namensfarben, Begleiter, Buzzer-Sounds). Zeichen am Avatar über dem Gürtel.",
   "date": "2026-12-22",
-  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.77.0.exe",
+  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.77.1.exe",
   "whole": false,
   "parts": [
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.77.0.exe.part1",
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.77.0.exe.part2"
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.77.1.exe.part1",
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.77.1.exe.part2"
   ],
-  "size": 106714111,
-  "sha256": "a77709ebe07d36749613b007d9fdd6fb4df886f8d6c1b6858eba66f2b323d683"
+  "size": 106697263,
+  "sha256": "2c685b7892c2ed02577ed8a8fe06822959d9c570508de281e704143f9512b1f7"
 }
