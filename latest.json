@@ -1,13 +1,13 @@
 {
-  "version": "1.77.8",
-  "notes": "Ersatz-Weg fürs Online-Spielen fest eingebaut, hängt nicht mehr am Windows-Programm.",
+  "version": "1.77.9",
+  "notes": "Ersatz-Weg fürs Online-Spielen: neue Adressen werden erkannt.",
   "date": "2026-12-22",
-  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.77.8.exe",
+  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.77.9.exe",
   "whole": false,
   "parts": [
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.77.8.exe.part1",
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.77.8.exe.part2"
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.77.9.exe.part1",
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.77.9.exe.part2"
   ],
-  "size": 106812439,
-  "sha256": "694989a01b6b807395bd8061a11db8407f7e516db5eed387abe45a3237a49f90"
+  "size": 106791233,
+  "sha256": "0e2bc612dc880adddbfe72fc20dcd381f39dc7c9e6f79fdf5631d2b0ea80c77e"
 }
