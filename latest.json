@@ -1,13 +1,13 @@
 {
-  "version": "1.77.4",
-  "notes": "Online-Zugang bleibt nicht mehr hängen, Knopf Neu verbinden. Avatar-Sets schöner, Begleiter ISS.",
+  "version": "1.77.5",
+  "notes": "Online-Zugang: wartet eine Cloudflare-Sperre richtig ab und zeigt die Uhrzeit des nächsten Versuchs.",
   "date": "2026-12-22",
-  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.77.4.exe",
+  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.77.5.exe",
   "whole": false,
   "parts": [
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.77.4.exe.part1",
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.77.4.exe.part2"
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.77.5.exe.part1",
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.77.5.exe.part2"
   ],
-  "size": 106683825,
-  "sha256": "77dfb8e29f8e7e716d96f1434c327dd9c44e362767371147b5f403d78f54ddf1"
+  "size": 106718617,
+  "sha256": "098bddb20f7d11a5ad1c86a176f653a5e05d7d7176355fe47567f8980bbca672"
 }
