@@ -1,13 +1,13 @@
 {
-  "version": "1.77.9",
-  "notes": "Ersatz-Weg fürs Online-Spielen: neue Adressen werden erkannt.",
+  "version": "1.77.10",
+  "notes": "Quiznacht zeigt jetzt auch die Shop-Sachen der Spieler.",
   "date": "2026-12-22",
-  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.77.9.exe",
+  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.77.10.exe",
   "whole": false,
   "parts": [
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.77.9.exe.part1",
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.77.9.exe.part2"
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.77.10.exe.part1",
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.77.10.exe.part2"
   ],
-  "size": 106791233,
-  "sha256": "0e2bc612dc880adddbfe72fc20dcd381f39dc7c9e6f79fdf5631d2b0ea80c77e"
+  "size": 106789636,
+  "sha256": "981873a2a35e01b73bac209b66662e0a51e302ffdbf13042a015405aac04abec"
 }
