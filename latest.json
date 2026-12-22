@@ -1,13 +1,13 @@
 {
-  "version": "1.77.1",
-  "notes": "Shop mit eigenen Sachen (Effekte, Rahmen, Namensfarben, Begleiter, Buzzer-Sounds). Zeichen am Avatar über dem Gürtel.",
+  "version": "1.77.2",
+  "notes": "Shop: 20 neue Sachen. Alte Online-Adresse leitet zur neuen weiter statt Cloudflare-Fehler.",
   "date": "2026-12-22",
-  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.77.1.exe",
+  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.77.2.exe",
   "whole": false,
   "parts": [
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.77.1.exe.part1",
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.77.1.exe.part2"
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.77.2.exe.part1",
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.77.2.exe.part2"
   ],
-  "size": 106697263,
-  "sha256": "2c685b7892c2ed02577ed8a8fe06822959d9c570508de281e704143f9512b1f7"
+  "size": 106705278,
+  "sha256": "4ed44a599c2e0cfc1b2a594af3c88485f864371dff177ff0e24c1ca5896ed979"
 }
