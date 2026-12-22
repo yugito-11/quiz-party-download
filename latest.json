@@ -1,13 +1,13 @@
 {
-  "version": "1.76.1",
-  "notes": "Ruhmeshalle: Statuen komplett aus Gold, Kopf direkt auf der Brust.",
-  "date": "2026-12-15",
-  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.76.1.exe",
+  "version": "1.77.0",
+  "notes": "Weihnachts-Paket, Quiz-Taler-Shop, Abend mit Claude bauen, Quiznacht-Infos im Stream",
+  "date": "2026-12-22",
+  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.77.0.exe",
   "whole": false,
   "parts": [
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.76.1.exe.part1",
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.76.1.exe.part2"
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.77.0.exe.part1",
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.77.0.exe.part2"
   ],
-  "size": 106688517,
-  "sha256": "ed6c753a008162a6e6a52a04f025f3f6e1b417d46172721c8c0702fe14d50a35"
+  "size": 106714111,
+  "sha256": "a77709ebe07d36749613b007d9fdd6fb4df886f8d6c1b6858eba66f2b323d683"
 }
