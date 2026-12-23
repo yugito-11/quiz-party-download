@@ -1,0 +1,1496 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Quiz Party</title>
+<link rel="stylesheet" href="app/style.css?v=1.80.0">
+<link rel="stylesheet" href="app/theme-show.css?v=1.80.0">
+<link rel="icon" href="app/icon.svg?v=1.80.0" type="image/svg+xml">
+<style>
+  body { display: flex; flex-direction: column; }
+  header { display: flex; align-items: center; gap: 12px; padding: 12px 18px; background: #0c0a22; border-bottom: 3px solid var(--c, #24205a); }
+  header .who { display: flex; flex-direction: column; line-height: 1.1; }
+  header .who b { font-family: var(--font-display); font-weight: 900; font-size: 1.5rem; text-transform: uppercase; }
+  header .who small { color: var(--text-3); font-size: .82rem; font-weight: 600; }
+  header .pts { margin-left: auto; font-family: var(--font-display); font-weight: 900; font-size: 2rem; color: var(--accent); font-variant-numeric: tabular-nums; }
+  main { flex: 0 0 auto; margin: auto 0; align-self: center; width: 100%; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px 18px 34px; text-align: center; gap: 18px; }
+  .hero { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-bottom: 6px; }
+  .hero .mark { width: 60px; height: 44px; }
+  .hero h1 { margin: 0; font-size: 2.8rem; }
+  .form { width: 100%; max-width: 380px; display: flex; flex-direction: column; gap: 10px; text-align: left; }
+  .form input { height: 56px; font-size: 1.25rem; text-align: center; }
+  .form input#pin, .form input#w { font-family: var(--font-display); font-weight: 900; font-size: 2.4rem; letter-spacing: .2em; }
+  .form button { height: 56px; font-size: 1.5rem; --slant: 12px; }
+  .form label { margin: 8px 0 0; }
+  .teampick { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .teampick button { height: auto; flex-direction: column; gap: 6px; padding: 14px 10px 16px; background: var(--surface); text-transform: none; letter-spacing: 0; }
+  .teampick button span { font-family: var(--font-display); font-weight: 900; font-size: 1.3rem; text-transform: uppercase; }
+  .teampick button small { font-family: var(--font-ui); color: var(--text-3); font-weight: 600; font-size: .85rem; }
+  .teampick button.sel { background: var(--c) !important; box-shadow: inset 0 -4px 0 rgba(0,0,0,.3); }
+  .teampick button.sel small { color: rgba(255,255,255,.8); }
+  .pchat { width: min(560px, 100%); margin: 18px auto 24px; padding: 0 16px; display: flex; flex-direction: column; gap: 6px; }
+  .pchat .clist { display: flex; flex-direction: column; justify-content: flex-end; gap: 5px; max-height: 17vh; overflow: hidden; } /* nichts scrollt: ältere Nachrichten verschwinden oben */
+  .pchat .clist > * { flex: none; }
+  .pchat .cform input { height: 46px; font-size: 1.05rem; }
+  /* Wer gebuzzert hat: Eingabefeld fest am unteren Rand, damit man nicht scrollen muss */
+  #cslot.dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; padding: 10px 16px calc(12px + env(safe-area-inset-bottom)); background: #0c0a22; border-top: 3px solid var(--accent); animation: rise .25s; }
+  #cslot.dock > * { max-width: 560px; margin-left: auto !important; margin-right: auto !important; }
+  body.chat-dock #buzzer { display: none; } /* wer schreiben darf, braucht den Buzzer nicht mehr */
+  body.chat-dock .pchat .clist { display: none; }
+  .tchat { margin: 8px auto 12px; gap: 5px; }
+  #cfree { display: flex; gap: 6px; } #cfree input { height: 40px; font-size: 1rem; flex: 1; } #cfree button { height: 40px; }
+  .cpause { font-size: .85rem; color: var(--text-3); text-align: center; padding: 4px; }
+  .popt .stv { margin-left: auto; font-family: var(--font-display); font-weight: 900; color: var(--text-3); }
+  .swin { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; } .swin button { display: inline-flex; align-items: center; gap: 6px; box-shadow: inset 4px 0 0 var(--c); }
+  .swin button.sel { background: var(--c); color: #fff; } .swin button small { opacity: .7; } .swin .avatar { width: 24px; height: 24px; }
+  .sbest { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; } .sbest span { padding: 3px 10px; background: rgba(0,0,0,.25); } .sbest em { font-style: normal; color: var(--accent); font-weight: 800; }
+  .tchat .eyebrow { display: flex; align-items: center; gap: 6px; color: var(--c); } .tchat .eyebrow .ico { width: 14px; height: 14px; }
+  .tchat .eyebrow small { margin-left: auto; font-family: var(--font-ui); text-transform: none; letter-spacing: 0; font-weight: 600; color: var(--text-3); }
+  .tchat .clist { max-height: none; overflow: hidden; gap: 3px; }
+  .tchat .cmsg { flex-direction: row; align-items: baseline; gap: 8px; padding: 4px 10px; }
+  .tchat .cmsg b { font-size: .85rem; flex: none; }
+  .tchat .none { font-size: .85rem; color: var(--text-3); }
+  .tchat .cform { display: flex; gap: 6px; } .tchat .cform input { height: 40px; font-size: 1rem; flex: 1; } .tchat .cform button { height: 40px; }
+  .r-mini { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; width: 100%; max-width: 640px; margin: 6px 0 10px; }
+  .r-mini > div { display: grid; place-items: center; height: clamp(96px, 20vh, 170px); padding: 4px; background: var(--stage); clip-path: polygon(5px 0, 100% 0, calc(100% - 5px) 100%, 0 100%); overflow: hidden; }
+  .r-mini > div.closed { background: var(--surface); color: var(--text-3); font-family: var(--font-display); font-weight: 900; font-size: 1.3rem; }
+  .r-mini img { max-width: 100%; max-height: 100%; } .r-mini .r-ht { font-family: var(--font-ui); font-weight: 600; font-size: clamp(.85rem, 2.8vw, 1.3rem); text-align: center; line-height: 1.15; text-wrap: balance; }
+  .r-mini > div { container-type: inline-size; } .r-mini .r-ht { overflow-wrap: anywhere; } /* lange Hinweise: fitHintText verkleinert je Kachel */
+  .r-minipic { position: relative; width: 100%; max-width: 680px; height: clamp(170px, 40vh, 440px); margin: 6px 0 12px; background: #000; overflow: hidden; display: grid; place-items: center;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px)); }
+  #buzzer:has(.bzp) { flex-direction: column; gap: 0; }
+  /* Quiznacht */
+  #hFly { margin-left: 10px; width: 38px; height: 38px; padding: 0; color: var(--text-2); } #hFly .ico { width: 22px; height: 22px; } #hFly.off { opacity: .45; }
+  #hProf { margin-left: 10px; width: 38px; height: 38px; padding: 0; color: var(--text-2); } #hProf .ico { width: 22px; height: 22px; }
+  .accbox:empty { display: none; } .accbox { margin-top: -2px; }
+  .accbox .accmk { font-size: .82rem; padding: 6px 10px; } .accbox .accmk .ico, .accin .ico, .acclog small .ico { width: 15px; height: 15px; }
+  .accin { display: flex; align-items: center; gap: 8px; font-size: .9rem; color: var(--ok); } .accin b { color: var(--text); } .accin button { margin-left: auto; }
+  .acclog { display: flex; flex-direction: column; gap: 6px; } .acclog small { display: flex; gap: 6px; align-items: flex-start; color: var(--text-2); font-size: .82rem; line-height: 1.3; } .acclog input { letter-spacing: .4em; font-size: 1.2rem; text-align: center; max-width: 220px; }
+  .psugg button .ico { width: 13px; height: 13px; color: var(--accent); }
+  #hHelp { margin-left: 4px; width: 38px; height: 38px; padding: 0; color: var(--text-2); } #hHelp .ico { width: 22px; height: 22px; }
+  .mybig { font-family: var(--font-display); font-weight: 900; font-size: 1.5rem; text-transform: uppercase; } .mybig b { color: var(--accent); font-size: 1.3em; }
+  .npick { width: 100%; max-width: 460px; }
+  @media (min-width: 900px) { .npick { max-width: 820px; } .npick .ntypes, .njk .ntypes { grid-template-columns: repeat(5, minmax(0, 1fr)); } } /* am PC breiter statt höher – sonst passt die Lobby nicht */
+  .njk { width: 100%; max-width: 460px; padding: 10px; background: rgba(0,0,0,.2); }
+  .njk.on { display: flex; flex-direction: column; align-items: center; gap: 6px; } .njk.on b { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-display); font-weight: 900; font-size: 1.2rem; text-transform: uppercase; color: var(--accent); }
+  .njrow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; } .njrow .pjk b { font-size: .78rem; }
+  .njtargets { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+  .njtargets button { display: inline-flex; align-items: center; gap: 6px; height: auto; padding: 6px 12px; background: var(--surface-2); color: var(--text); text-transform: none; }
+  .hsub { display: block; font-size: .7rem; color: var(--text-3); text-align: right; line-height: 1; }
+  #hScore:has(.hsub) { line-height: 1; }
+  /* Avatar-Baukasten */
+  .avpick { display: flex; align-items: center; gap: 12px; margin: 0 auto 6px; padding: 8px 18px 8px 10px; background: var(--surface); color: var(--text); text-transform: none; height: auto; }
+  .avpick .avatar.face .av-svg { width: 100%; height: 100%; } /* Hüte nicht abschneiden */
+  .avpick > span:not(.avatar) { font-family: var(--font-display); font-weight: 900; font-size: 1.1rem; text-transform: uppercase; }
+  .avpick.big { flex-direction: column; gap: 6px; background: transparent; box-shadow: none; padding: 0; }
+  .avpick.big { padding: 0 12px; } .avpick.big > span:not(.avatar) { font-size: .9rem; color: var(--text-3); white-space: nowrap; }
+  .aved { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; max-width: 380px; margin: 0 auto; }
+  .aved-prev { width: 150px; height: 150px; } .aved-prev svg { width: 100%; height: 100%; filter: drop-shadow(0 4px 0 rgba(0,0,0,.35)); }
+  .aved-rows { display: flex; flex-direction: column; gap: 6px; width: 100%; }
+  .aved-row { display: grid; grid-template-columns: 52px auto 1fr auto; align-items: center; gap: 6px; background: var(--surface); padding: 4px 6px; }
+  .aved-row small { font-family: var(--font-label); font-weight: 700; text-transform: uppercase; font-size: .72rem; color: var(--text-3); text-align: left; }
+  .aved-row b { font-family: var(--font-display); font-weight: 900; text-transform: uppercase; font-size: 1.05rem; }
+  .aved-row [data-d="1"] .ico { transform: scaleX(-1); }
+  .aved-cols { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin: 4px 0; }
+  .aved-cols button { height: 30px; padding: 0; box-shadow: none; --slant: 4px; }
+  .aved-cols button.on { outline: 3px solid #fff; outline-offset: -3px; }
+  /* Wer wird Millionär */
+  .t-me { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; color: var(--text-2); font-weight: 600; } .t-me b { color: var(--accent); }
+  .plist { display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 520px; }
+  .plist .popt small { flex: none; font-size: .72rem; font-weight: 700; text-transform: uppercase; opacity: .8; }
+  .plist .popt .lby { text-transform: none; font-weight: 600; }
+  .plist .popt:disabled:not(.sel) { opacity: .45; }
+  .popts { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; width: 100%; max-width: 640px; }
+  .popt { display: flex; align-items: center; gap: 10px; min-height: 64px; padding: 10px 14px; text-align: left; justify-content: flex-start; background: var(--surface); color: var(--text); font-family: var(--font-ui); font-weight: 700; font-size: 1.05rem; text-transform: none; letter-spacing: 0; box-shadow: 0 5px 0 var(--edge); }
+  .popt b { flex: none; display: inline-grid; place-items: center; width: 34px; height: 34px; background: var(--accent); color: var(--accent-ink); font-family: var(--font-display); font-weight: 900; font-size: 1.2rem; clip-path: polygon(4px 0, 100% 0, calc(100% - 4px) 100%, 0 100%); }
+  .popt span { flex: 1; min-width: 0; overflow-wrap: anywhere; white-space: normal; } .popt { min-width: 0; }
+  .popt.sel { background: var(--accent); color: var(--accent-ink); box-shadow: 0 5px 0 var(--accent-edge); }
+  .popt.sel b { background: var(--accent-ink); color: var(--accent); }
+  .popt.gone { opacity: .2; } .popt.gone span { text-decoration: line-through; }
+  .popt:disabled { opacity: 1; cursor: default; }
+  .popt.gone:disabled { opacity: .2; }
+  .popt.right { background: var(--ok); color: var(--ok-ink); } .popt.right b { background: var(--ok-ink); color: var(--ok); }
+  .popt.bad { background: var(--bad); color: var(--bad-ink); } .popt.dim { opacity: .35; }
+  .plock { min-width: 240px; }
+  .pj { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; max-width: 460px; }
+  .pjk { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 6px 7px; background: var(--surface-2); color: var(--text); text-transform: none; height: auto; }
+  .pjk .ico { width: 22px; height: 22px; } .pjk .j50 { font-size: 1.15rem; line-height: 22px; }
+  .pjk b { font-family: var(--font-display); font-weight: 900; font-size: 1.05rem; text-transform: uppercase; }
+  .pjk small { font-size: .72rem; color: var(--text-3); font-weight: 600; min-height: 1em; }
+  .pjk.on { background: var(--accent); color: var(--accent-ink); opacity: 1; } .pjk.on small { color: rgba(27,21,0,.7); }
+  .pjk.used { opacity: .3; } .pjk.used b { text-decoration: line-through; }
+  .pjnote { font-size: .85rem; color: var(--text-3); }
+  .pspy { display: flex; gap: 8px; align-items: flex-start; padding: 8px 12px; background: rgba(0,0,0,.25); max-width: 640px; width: 100%; text-align: left; font-size: .9rem; }
+  .pspy .ico { flex: none; width: 18px; height: 18px; color: var(--accent); margin-top: 2px; }
+  .pspy span { display: flex; flex-wrap: wrap; gap: 4px 12px; } .pspy i { font-style: normal; color: var(--text-2); } .pspy b { color: var(--accent); }
+  /* 4 Hints / Wer checkt's: Bild bzw. Hinweise sind wichtiger → Buzzer kleiner */
+  @media (max-width: 560px) { .r-mini { grid-template-columns: repeat(2, 1fr); } .r-mini > div { height: clamp(84px, 15vh, 140px); } .r-mini .r-dots i { width: 26px; } .r-mini .r-cont .ico { width: 40px; } .r-mini .r-cont b { font-size: 1rem; } }
+  .r-mini ~ #buzzer, .r-minipic ~ #buzzer { width: min(40vw, 170px, 21vh); height: min(40vw, 170px, 21vh); font-size: 2.6rem; box-shadow: 0 10px 0 var(--bad-edge); }
+  .r-mini ~ #buzzer:disabled, .r-minipic ~ #buzzer:disabled { font-size: 1.6rem; box-shadow: 0 10px 0 var(--edge); }
+  #buzzer small.bzp { display: block; font-size: 1.1rem; letter-spacing: .04em; margin-top: 2px; }
+  #buzzer {
+    width: min(70vw, 280px, 32vh); height: min(70vw, 280px, 32vh); border-radius: 50%; clip-path: none; padding: 0;
+    font-family: var(--font-display); font-weight: 900; font-size: 4.2rem; letter-spacing: .02em; color: #fff;
+    background: var(--bad); box-shadow: 0 14px 0 var(--bad-edge); margin: 6px 0 16px; touch-action: manipulation; transition: transform .06s, box-shadow .06s;
+  }
+  #buzzer:active:not(:disabled) { transform: translateY(10px); box-shadow: 0 4px 0 var(--bad-edge); }
+  #buzzer:disabled { background: var(--surface-2); color: var(--text-3); font-size: 2rem; box-shadow: 0 14px 0 var(--edge); opacity: 1; }
+  #buzzer .ico { width: 54px; height: 54px; }
+  .big { font-family: var(--font-display); font-weight: 900; font-size: 2.1rem; text-transform: uppercase; line-height: 1.05; }
+  .win { color: var(--accent); }
+  .lose { color: var(--bad); }
+  .qtext { font-family: var(--font-ui); font-size: clamp(1.3rem, 3vw, 2rem); font-weight: 700; line-height: 1.2; max-width: 800px; text-wrap: balance; }
+  .media img, .media video { max-height: 28vh; }
+  .opts .opt { font-size: 1.05rem; background: var(--surface); }
+  .mc { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; max-width: 700px; }
+  .mc button { height: auto; min-height: 66px; justify-content: flex-start; gap: 12px; padding: 12px 18px 14px; font-family: var(--font-ui); font-weight: 700; font-size: 1.05rem; text-transform: none; letter-spacing: 0; text-align: left; white-space: normal; background: var(--surface); }
+  .mc button b { display: inline-grid; place-items: center; width: 34px; height: 34px; flex: none; background: var(--accent); color: var(--accent-ink); font-family: var(--font-display); font-weight: 900; font-size: 1.3rem; clip-path: polygon(4px 0, 100% 0, calc(100% - 4px) 100%, 0 100%); }
+  .mc button.sel { background: var(--accent); color: var(--accent-ink); }
+  .mc button.sel b { background: var(--accent-ink); color: var(--accent); }
+  .mini { width: 100%; max-width: 900px; }
+  .mini .board { gap: 6px; }
+  .mini .board .cell, .mini .board .cat { min-height: 40px; font-size: .9rem; }
+  .mini .board .cell { font-size: clamp(1rem, 3vw, 1.6rem); --slant: 4px; box-shadow: inset 0 -4px 0 var(--stage-lo); }
+  .timer { margin: 0 auto; }
+  .timer .num, .timer .lbl { color: var(--text-2); }
+  .timer .track { background: var(--surface-2); }
+  .statusmsg { color: var(--text-2); font-weight: 600; max-width: 360px; }
+  .r-mini ~ .statusmsg, .r-minipic ~ .statusmsg { min-height: 3.4em; }
+  .meta { color: var(--text-3); }
+  .answerbox { font-family: var(--font-display); font-weight: 900; font-size: 2rem; text-transform: uppercase; padding: 10px 26px 14px; background: var(--surface-2); box-shadow: inset 0 -5px 0 var(--edge); clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%); }
+  @media (hover: none) { .keyhint { display: none; } }
+  header .hl { display: inline-flex; gap: 2px; } header .hl .ico { width: 22px; height: 22px; color: var(--line-2); } header .hl .on .ico { color: var(--bad); } header .hl .on .ico svg { fill: var(--bad); }
+  .votes { display: grid; gap: 10px; width: 100%; max-width: 420px; }
+  .votes button { height: auto; justify-content: space-between; padding: 9px 20px 11px; font-size: 1.3rem; background: var(--surface); box-shadow: inset 0 -5px 0 var(--edge), inset 6px 0 0 var(--c); }
+  .votes .vs { display: inline-flex; gap: 12px; font-size: 1.1rem; } .votes .r { color: var(--ok); } .votes .w { color: var(--bad); }
+  .votes .ico { width: 16px; height: 16px; margin-right: 3px; }
+  .lives { margin-top: 10px; } .life { min-width: 150px; }
+.psugg:empty { display: none; }
+.psugg { display: flex; flex-direction: column; gap: 6px; margin-top: -2px; }
+.psugg small { font-size: .8rem; color: var(--text-3); font-weight: 600; }
+.psugg > div { display: flex; flex-wrap: wrap; gap: 6px; }
+.psugg button { display: inline-flex; align-items: center; gap: 7px; height: 40px; padding: 0 14px 0 6px; font-size: .95rem; background: var(--surface-2); color: var(--text); box-shadow: inset 0 -3px 0 var(--edge); --slant: 7px; }
+.psugg button .avatar.face { width: 30px; height: 30px; border-radius: 50%; overflow: hidden; flex: none; background: rgba(255, 255, 255, .1); }
+.psugg button .avatar.face .av-svg { width: 100%; height: 100%; }
+.psugg button b { font-weight: 800; max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.profhi { display: flex; align-items: center; gap: 8px; margin-top: -4px; font-size: .88rem; color: var(--text-2); } .profhi .ico { color: var(--accent); flex: none; } .profhi b { color: var(--text); }
+.hp-pair { display: grid; grid-template-columns: 1fr auto 1fr; gap: 8px; align-items: center; text-align: center; }
+  .hp-pair > div { padding: 10px 8px; background: var(--surface-2); clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%); } .hp-pair > div.b { background: color-mix(in srgb, var(--accent) 14%, var(--surface-2)); }
+  .hp-pair small { display: block; font-weight: 800; font-size: .95rem; } .hp-pair b { font-family: var(--font-display); font-style: italic; font-size: 1.6rem; color: var(--accent); } .hp-pair b small { display: inline; font-size: .55em; color: var(--text-2); }
+  .hp-pair > span .ico { width: 22px; height: 22px; color: var(--text-3); }
+  .hp-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .hp-btn { height: 120px; flex-direction: column; justify-content: center; gap: 6px; font-size: 1.5rem; --slant: 14px; }
+  .hp-btn .ico { width: 40px; height: 40px; } .hp-btn.up { background: color-mix(in srgb, var(--ok) 70%, #000); color: #fff; } .hp-btn.down { background: color-mix(in srgb, var(--bad) 75%, #000); color: #fff; }
+  .hp-btn.sel { outline: 3px solid var(--accent); outline-offset: -3px; } .hp-btn.dim { opacity: .3; } .hp-btn.right { background: var(--ok); color: var(--ok-ink); } .hp-btn.bad { background: var(--bad); }
+  .hp-btn:disabled { cursor: default; }
+  /* Stadt-Land-Fluss */
+  .fp-head { display: flex; align-items: center; gap: 14px; }
+  .fp-letter { width: 74px; height: 74px; flex: none; display: grid; place-items: center; background: var(--accent); color: var(--accent-ink); font-family: var(--font-display); font-style: italic; font-weight: 900; font-size: 3.6rem; line-height: 1; padding-bottom: 4px; clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%); }
+  .fp-st { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .fp-st small { color: var(--text-2); font-weight: 700; }
+  .fp-alarm { color: var(--bad); font-family: var(--font-display); font-style: italic; font-size: 1.35rem; text-transform: uppercase; line-height: 1.05; }
+  .fp-form { display: flex; flex-direction: column; gap: 6px; }
+  .fp-row { display: grid; grid-template-columns: 34% 1fr; align-items: center; gap: 8px; margin: 0; }
+  .fp-row span { font-family: var(--font-display); font-style: italic; font-weight: 800; text-transform: uppercase; font-size: 1.05rem; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .fp-row input { height: 42px; font-size: 1.05rem; }
+  .fp-stop { width: 100%; }
+  .fp-spin { display: flex; flex-direction: column; align-items: center; gap: 18px; margin-top: 10px; }
+  .fp-spin .fp-letter { width: 150px; height: 150px; font-size: 7rem; clip-path: polygon(16px 0, 100% 0, calc(100% - 16px) 100%, 0 100%); }
+  .fp-letter.spin { animation: f-shake .18s linear infinite; }
+  .fp-spinb { width: 100%; height: 90px; font-size: 2.2rem; }
+  .fp-list { display: flex; flex-direction: column; gap: 10px; }
+  .fp-cat { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+  .fp-cat .eyebrow { width: 100%; margin: 0; }
+  .fp-a { height: auto; min-height: 38px; padding: 4px 12px 5px; flex-direction: column; align-items: flex-start; gap: 0; font-size: .95rem; text-transform: none; font-family: var(--font-ui); font-style: normal; --slant: 6px; background: rgba(61, 220, 132, .18); box-shadow: none; position: relative; }
+  .fp-a small { font-size: .72rem; color: var(--text-2); display: inline-flex; align-items: center; gap: 3px; } .fp-a small .ico { width: 11px; height: 11px; }
+  .fp-a.bad { background: rgba(255, 79, 109, .18); } .fp-a.bad span { text-decoration: line-through; }
+  .fp-a.mine { background: rgba(255, 210, 63, .18); }
+  .fp-a.chal { background: rgba(255, 210, 63, .3); } .fp-a.chal small { color: var(--accent); }
+  .fp-a b { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); font-family: var(--font-display); color: var(--accent); }
+  .fp-a:has(b) { padding-right: 34px; }
+  .fp-a:disabled { opacity: 1; }
+  /* Neues Design: Knöpfe mit Tiefe wie auf der Anzeige */
+  .popts .popt { --hx: 16px; clip-path: polygon(var(--hx) 0, calc(100% - var(--hx)) 0, 100% 50%, calc(100% - var(--hx)) 100%, var(--hx) 100%, 0 50%); padding-left: calc(var(--hx) + 6px); padding-right: calc(var(--hx) + 6px); background: linear-gradient(180deg, #2a2580, #1a1655); box-shadow: none; }
+  .popts .popt b { background: none; color: var(--accent); width: auto; font-size: 1.3rem; }
+  .popts .popt.sel { background: linear-gradient(180deg, var(--accent-hi), var(--accent)); color: var(--accent-ink); } .popts .popt.sel b { background: none; color: var(--accent-ink); }
+  .popts .popt.right { background: linear-gradient(180deg, #5ef0a0, var(--ok)); } .popts .popt.right b { background: none; color: var(--ok-ink); }
+  .hp-btn.up { background: linear-gradient(180deg, #5ef0a0, var(--ok)); color: var(--ok-ink); box-shadow: inset 0 -7px 0 var(--ok-edge); }
+  .hp-btn.down { background: linear-gradient(180deg, #ff6f88, var(--bad)); color: #fff; box-shadow: inset 0 -7px 0 var(--bad-edge); }
+  .hp-btn.sel { outline: none; box-shadow: inset 0 0 0 4px #fff, 0 0 24px rgba(255, 255, 255, .4); }
+  @media (max-width: 560px) { .popts { grid-template-columns: 1fr; gap: 8px; } .popts .popt { min-height: 56px; } }
+  #hdr .avatar.face { border-radius: 50%; background: radial-gradient(circle at 50% 36%, rgba(255,255,255,.25), rgba(0,0,0,.25)); }
+  .hero h1[style] { font-size: min(2.8rem, calc((100vw - 36px) / var(--w) / .82)); overflow-wrap: break-word; }
+  @media (max-width: 600px) { /* Handy: Quiznacht-Lobby kompakter (statt alles kleiner), Endstand ohne Namens-Umbruch */
+    .avpick.big { flex-direction: row; gap: 10px; padding: 0 14px 0 8px; } .avpick.big .avatar { width: 44px; height: 44px; }
+    .nlp-l .njk { padding: 8px 6px; max-width: none; } .njrow { gap: 4px; } .njrow .pjk { padding: 6px 2px; min-width: 0; } .njrow .pjk b { font-size: .62rem; letter-spacing: 0; text-transform: none; }
+    .nlp-acts { flex-wrap: nowrap; } .nlp-acts > button.ghost { flex: 1; min-width: 0; padding: 6px 8px; font-size: .84rem; line-height: 1.15; white-space: normal; background: rgba(255, 255, 255, .06); }
+    .nlp-r .ntable.compact:not(.teams):not(.many) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; }
+    .nlp-r .ntable.compact:not(.teams):not(.many) .nrow { grid-template-columns: auto 28px minmax(0, 1fr) auto; gap: 6px; padding: 4px 8px; }
+    .nlp-r .ntable.compact:not(.teams) .nname b { font-size: .88rem; } .nlp-r .ntable.compact .avatar.lg { width: 28px; height: 28px; }
+    .rank-row { grid-template-columns: 28px auto minmax(0, 1fr) auto; gap: 10px; padding: 10px 14px; } .rank-row .trophy { width: 28px; } .rank-row .trophy .ico { width: 26px; height: 26px; }
+    .rank-name b { font-size: 1.15rem; }
+  }
+</style>
+</head>
+<body>
+<header id="hdr" class="hidden"><span id="hAv"></span><span class="who" id="hName"></span><span class="pts" id="hScore">0</span><button class="ghost icon hidden" id="hFly" title="Fliegen verscheuchen"></button><button class="ghost icon" id="hProf" title="Mein Profil: Statistik, Erfolge, Saison"></button><button class="ghost icon" id="hHelp" title="Spielregeln"></button></header>
+<main id="main"></main>
+<section id="ptchat" class="pchat tchat hidden"><div class="eyebrow" id="tcHead"></div><div class="clist" id="tclist"></div><form class="cform" id="tcform"><input id="tcIn" maxlength="200" placeholder="Nur dein Team liest mit …" autocomplete="off"><button class="primary" id="tcSend" title="Senden"></button></form></section>
+<section id="pchat" class="pchat hidden"><div class="eyebrow">Chat</div><div class="clist" id="clist"></div><div id="cslot"></div></section>
+<div id="toast" class="hidden"></div>
+
+<script src="app/profil.js?v=1.80.0"></script>
+<script src="app/common.js?v=1.80.0"></script>
+<script>
+const socket = io();
+const main = document.getElementById('main');
+const SKEY = 'qp-player';
+let session = load(SKEY);
+let draft = ''; // Freitext-Antwort nicht bei Updates verlieren
+
+function showJoin(err) {
+  document.getElementById('pchat')?.classList.add('hidden'); // kein Chat bei der Code-Eingabe
+  pSeen.clear();
+  document.getElementById('hdr').classList.add('hidden');
+  const pin = new URLSearchParams(location.search).get('pin') || '';
+  main.innerHTML = `<div class="hero">${LOGO}<h1>Quiz Party</h1><p class="muted" style="margin:0">Gib die PIN ein, die der Gamemaster zeigt.</p></div>
+    <form class="form" id="pf"><input id="pin" inputmode="numeric" maxlength="4" placeholder="0000" value="${esc(pin)}" autocomplete="off" required>
+    <button class="primary">Weiter${icon('arrow-right')}</button>
+    <button type="button" class="ghost" id="myProf">${icon('star')}Mein Profil ansehen</button></form>`;
+  if (err) toast(err);
+  document.getElementById('myProf').onclick = showProfileHome;
+  document.getElementById('pf').onsubmit = (e) => { e.preventDefault(); lookup(document.getElementById('pin').value); };
+  if (pin && !err) lookup(pin);
+}
+
+// ---------- Avatar-Baukasten ----------
+let myAv = (() => { const a = load('qp-av'); if (a && typeof a === 'object') return a; const r = avRandom(); save('qp-av', r); return r; })();
+let avOpen = false, avFreeX = null; // freigeschaltete Teile, wenn man ohne Spiel im Profil bastelt
+const AV_LABEL = { s: 'Form', e: 'Augen', m: 'Mund', h: 'Kopf' };
+function avEditorHtml() {
+  return `<div class="aved">
+    <div class="aved-prev">${avatarSvg(myAv)}</div>
+    <div class="aved-rows">${Object.keys(AV_LABEL).map((k) => `<div class="aved-row"><small>${AV_LABEL[k]}</small>
+      <button type="button" class="ghost icon sm" data-av="${k}" data-d="-1">${icon('chevron-left')}</button><b>${AV_PARTS[k][myAv[k]]}${(() => { const sc = AV_SECRET.find(([x, n]) => x === k && n === myAv[k]); return sc && !(avFreeX || lastS?.me?.pvl?.x || []).includes(sc[2]) ? `<small class="avlock">${icon('lock')}gesperrt · ${esc(AV_LOCK_HOW[sc[2]] || '')}</small>` : ''; })()}</b>
+      <button type="button" class="ghost icon sm" data-av="${k}" data-d="1">${icon('chevron-left')}</button></div>`).join('')}
+      <div class="aved-cols">${AV_COLORS.map((c, i) => `<button type="button" data-avc="${i}" class="${myAv.c === i ? 'on' : ''}" style="background:${c}"></button>`).join('')}</div>
+      <div class="row" style="justify-content:center;gap:8px"><button type="button" class="ghost sm" id="avRnd">${icon('shuffle')}Zufall</button><button type="button" class="ghost sm" data-avparts>${icon('sparkles')}Alle Teile</button><button type="button" class="primary sm" id="avDone">${icon('check')}Fertig</button></div>
+    </div></div>`;
+}
+function bindAvEditor(root, onChange) {
+  const n = { s: AV_PARTS.s.length, e: AV_PARTS.e.length, m: AV_PARTS.m.length, h: AV_PARTS.h.length };
+  const set = (av) => { myAv = av; save('qp-av', myAv); save('qp-av-set', true); onChange(); };
+  root.querySelectorAll('[data-av]').forEach((b) => (b.onclick = () => { const k = b.dataset.av; set({ ...myAv, [k]: (myAv[k] + Number(b.dataset.d) + n[k]) % n[k] }); }));
+  root.querySelectorAll('[data-avc]').forEach((b) => (b.onclick = () => set({ ...myAv, c: Number(b.dataset.avc) })));
+  root.querySelector('#avRnd')?.addEventListener('click', () => set(avRandom()));
+  root.querySelector('#avDone')?.addEventListener('click', () => { avOpen = false; onChange(); });
+}
+
+// Geräte-Gedächtnis für Online-Spieler: Die Online-Adresse ändert sich bei jedem Start von Quiz Party (Browser-Speicher leer).
+// Die Beitrittsseite (feste Adresse) gibt eine Geräte-Kennung mit (#dev=…), der PC merkt sich dazu Name, Avatar und Anmeldung.
+(() => {
+  const m = /(?:^#|&)dev=([a-f0-9]{32})/.exec(location.hash);
+  const ms = /(?:^#|&)s=(\d+)\.([A-Za-z0-9_-]+)/.exec(location.hash);
+  if (ms) save('qp-player', (session = { pin: ms[1], playerId: ms[2] })); // Umzug auf neue Online-Adresse: Platz behalten
+  if (m || ms) history.replaceState(null, '', location.pathname + location.search);
+  if (window.QP_OFF) return; // Profil-Seite ohne App: die Kennung gehört der Beitrittsseite (gleiche Adresse), nicht überschreiben
+  if (m) save('qp-dev', m[1]);
+  else if (!load('qp-dev')) save('qp-dev', [...crypto.getRandomValues(new Uint8Array(16))].map((x) => x.toString(16).padStart(2, '0')).join(''));
+})();
+const sameName = (a, b) => String(a || '').trim().toLowerCase() === String(b || '').trim().toLowerCase();
+async function devRestore(pin) { // nur ergänzen, was auf diesem Gerät (unter dieser Adresse) fehlt
+  try {
+    const d = await (await fetch(`/api/device?dev=${load('qp-dev')}&pin=${encodeURIComponent(pin)}`)).json();
+    if (!d?.name) return;
+    if (!load('qp-name')) save('qp-name', d.name);
+    if (d.acc && !load('qp-acc')) save('qp-acc', d.acc);
+    if (d.av && !load('qp-av-set')) { myAv = d.av; save('qp-av', myAv); save('qp-av-set', true); }
+  } catch {}
+}
+function devSync(pin, name) {
+  if (!pin || !name) return;
+  const A = load('qp-acc');
+  fetch('/api/device', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ dev: load('qp-dev'), pin, name, av: myAv, token: A && sameName(A.name, name) ? A.token : null }) }).catch(() => {});
+}
+function lookup(pin) {
+  socket.emit('player:lookup', pin, async (r) => {
+    if (r.error) return toast(r.error);
+    if (r.test) return showTest(pin);
+    await devRestore(pin);
+    let teamId = null;
+    main.innerHTML = `<div class="hero"><div class="eyebrow">Beitreten</div><h1 style="--w:${Math.max(...String(r.title || '').split(/\s+/).map((x) => x.length), 6)}">${esc(r.title)}</h1></div>
+      <form class="form" id="jf">
+        <div id="avSlot"></div>
+        <label>Dein Name</label><input id="name" maxlength="20" value="${esc(load('qp-name') || '')}" required autocomplete="off">
+        <div class="accbox" id="accBox"></div>
+        <div class="psugg" id="psugg"></div>
+        ${r.solo ? '' : `<label>Team</label><div class="teampick">${r.teams.map((t) =>
+          `<button type="button" data-t="${t.id}" style="--c:${t.color}">${avatar(t, 'lg')}<span>${esc(t.name)}</span><small>${t.count} ${t.count === 1 ? 'Spieler' : 'Spieler'}</small></button>`).join('')}</div>`}
+        <label class="check consent ${r.consent === false ? 'hidden' : ''}"><input type="checkbox" id="consent" ${load('qp-consent') || r.consent === false ? 'checked' : ''}> Dieser Abend wird aufgenommen (Ton und Bild, z. B. für Clips und den Rückblick) – ich bin einverstanden.</label>
+        <button class="primary" style="margin-top:6px">Beitreten</button>
+        <button type="button" class="ghost" id="watchB" title="Mitschauen und mittippen, ohne in die Wertung zu kommen">${icon('eye')}Nur zuschauen</button></form>`;
+    main.querySelectorAll('[data-t]').forEach((b) => (b.onclick = () => {
+      teamId = b.dataset.t; main.querySelectorAll('[data-t]').forEach((x) => x.classList.toggle('sel', x === b));
+    }));
+    const avSlot = document.getElementById('avSlot');
+    // Profil: gleicher Name wie bei früheren Abenden → „Willkommen zurück“ + Avatar von damals (wenn hier noch keiner gebaut wurde)
+    const nameIn = document.getElementById('name');
+    // Account (freiwillig): Name + 4-stelliger Code; angemeldet bleibt das Gerät (qp-acc = {name, token})
+    let accMode = 'guest'; // guest | login | create | in
+    const accBox = document.getElementById('accBox');
+    const same = (a, b) => String(a || '').trim().toLowerCase() === String(b || '').trim().toLowerCase();
+    const drawAcc = () => {
+      const nm = nameIn.value.trim(), A = load('qp-acc');
+      if (A && same(A.name, nm)) accMode = 'in';
+      if (accMode === 'in') accBox.innerHTML = `<div class="accin">${icon('lock')}<span>Angemeldet als <b>${esc(A?.name || nm)}</b></span><button type="button" class="ghost sm" id="accOut">Abmelden</button></div>`;
+      else if (accMode === 'login') accBox.innerHTML = `<div class="acclog"><small>${icon('lock')}Dieser Name gehört zu einem Account – gib deinen Code ein (oder nimm einen anderen Namen als Gast)</small><input id="accCode" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="4-stelliger Code" autocomplete="off"></div>`;
+      else if (accMode === 'create') accBox.innerHTML = `<div class="acclog"><small>${icon('lock')}Account anlegen: Dein Name ist dann geschützt und deine Statistik, Erfolge und Saison-Punkte gehören dir. Merk dir den Code!</small><input id="accCode" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="Neuer Code (4 Ziffern)" autocomplete="off"><button type="button" class="ghost sm" id="accNo">Doch als Gast</button></div>`;
+      else accBox.innerHTML = `<button type="button" class="ghost sm accmk" id="accMk" ${nm.length >= 2 ? '' : 'style="visibility:hidden" tabindex="-1"'}>${icon('lock')}Account anlegen (freiwillig)</button>`; // Platz immer frei halten – sonst rutscht das Formular beim Tippen
+      document.getElementById('accOut')?.addEventListener('click', () => { const A2 = load('qp-acc'); if (A2) fetch('/api/account/logout', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(A2) }).catch(() => {}); save('qp-acc', null); accMode = 'guest'; devSync(pin, nameIn.value.trim()); profCheck(); });
+      document.getElementById('accMk')?.addEventListener('click', () => { accMode = 'create'; drawAcc(); document.getElementById('accCode')?.focus(); });
+      document.getElementById('accNo')?.addEventListener('click', () => { accMode = 'guest'; drawAcc(); });
+    };
+    const profCheck = async () => {
+      const nm = nameIn.value.trim(); let p = null;
+      if (nm.length >= 2) try { p = await (await fetch('/api/profile?name=' + encodeURIComponent(nm))).json(); } catch {}
+      document.getElementById('profHi')?.remove();
+      if (nameIn.value.trim() !== nm) return;
+      const A = load('qp-acc');
+      accMode = A && same(A.name, nm) ? 'in' : p?.acc ? 'login' : accMode === 'create' ? 'create' : 'guest';
+      drawAcc();
+      if (!p) return;
+      if (p.av && (!load('qp-av-set') || accMode === 'in') && JSON.stringify(p.av) !== JSON.stringify(myAv)) { myAv = p.av; save('qp-av', myAv); if (!avOpen) drawAv(); } // mit Account gilt immer der Avatar aus dem Profil (z. B. auch nach Änderung am Gamemaster-PC)
+      nameIn.insertAdjacentHTML('afterend', `<div class="profhi" id="profHi">${icon('crown')}<span>Willkommen zurück, <b>${esc(p.name)}</b>! ${p.games} Spiel${p.games === 1 ? '' : 'e'} · ${p.wins} Sieg${p.wins === 1 ? '' : 'e'}${p.nightWins ? ` · ${p.nightWins}× Quiznacht-Sieger` : ''}${p.awards ? ` · ${p.awards} Awards` : ''}</span></div>`);
+    };
+    // „Schon mal dabei?“ – frühere Spieler zum Antippen (Name + Avatar von damals)
+    const sugg = document.getElementById('psugg');
+    const suggest = async () => {
+      const q = nameIn.value.trim(); let list = [];
+      try { list = await (await fetch(`/api/profile-suggest?pin=${encodeURIComponent(pin)}&q=${encodeURIComponent(q)}`)).json(); } catch {}
+      if (nameIn.value.trim() !== q) return;
+      list = list.filter((p) => p.name.toLowerCase() !== q.toLowerCase()); // schon genau so getippt → nichts mehr vorschlagen
+      sugg.innerHTML = list.length ? `<small>${q ? 'Bist du das?' : 'Schon mal dabei gewesen? Tipp dich an:'}</small><div>${list.map((p, i) => `<button type="button" data-ps="${i}">${p.av ? `<span class="avatar face">${avatarSvg(p.av)}</span>` : ''}<b>${esc(p.name)}</b>${p.acc ? icon('lock') : ''}</button>`).join('')}</div>` : '';
+      sugg.querySelectorAll('[data-ps]').forEach((b) => (b.onclick = () => {
+        const p = list[Number(b.dataset.ps)];
+        nameIn.value = p.name; if (p.av) { myAv = p.av; save('qp-av', myAv); save('qp-av-set', true); avOpen = false; drawAv(); }
+        sugg.innerHTML = ''; profCheck();
+      }));
+    };
+    let profT = null, suggT = null;
+    nameIn.addEventListener('input', () => { clearTimeout(profT); profT = setTimeout(profCheck, 450); clearTimeout(suggT); suggT = setTimeout(suggest, 200); });
+    const drawAv = () => {
+      avSlot.innerHTML = avOpen ? avEditorHtml() : `<button type="button" class="avpick" id="avOpen"><span class="avatar xl face">${avatarSvg(myAv)}</span><span>Avatar anpassen</span>${icon('square-pen')}</button>`;
+      document.getElementById('avOpen')?.addEventListener('click', () => { avOpen = true; drawAv(); });
+      bindAvEditor(avSlot, drawAv);
+    };
+    drawAcc(); setTimeout(profCheck, 0); setTimeout(suggest, 0);
+    drawAv();
+    document.getElementById('name').focus();
+    document.getElementById('watchB').onclick = () => {
+      const name = document.getElementById('name').value.trim() || 'Zuschauer';
+      save('qp-name', name); session = null; save(SKEY, null);
+      spectJoin({ pin, name, id: load('qp-spect')?.pin === pin ? load('qp-spect').id : null });
+    };
+    document.getElementById('jf').onsubmit = async (e) => {
+      e.preventDefault();
+      if (r.consent) { if (!document.getElementById('consent')?.checked) return toast('Bitte zuerst das Einverständnis zur Aufnahme anhaken'); save('qp-consent', Date.now()); }
+      if (!r.solo && !teamId) return toast('Bitte wähle ein Team');
+      const name = document.getElementById('name').value.trim();
+      // Account: anmelden bzw. anlegen, bevor beigetreten wird
+      if (accMode === 'login' || accMode === 'create') {
+        const code = document.getElementById('accCode')?.value.trim() || '';
+        if (!/^\d{4}$/.test(code)) return toast('Der Code hat 4 Ziffern');
+        let res2 = null; try { const rr = await fetch(`/api/account/${accMode === 'login' ? 'login' : 'create'}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ pin, name, code, av: myAv }) }); res2 = await rr.json(); } catch { res2 = { error: 'Keine Verbindung' }; }
+        if (res2.error) return toast(res2.error);
+        const made = accMode === 'create';
+        save('qp-acc', { name: res2.name, token: res2.token }); accMode = 'in';
+        if (res2.av) { myAv = res2.av; save('qp-av', myAv); } // nach dem Anmelden: Avatar aus dem Profil
+        toast(made ? `Account „${res2.name}“ angelegt – merk dir deinen Code!` : `Angemeldet als ${res2.name}`, true);
+      }
+      save('qp-name', name);
+      avOpen = false;
+      const A = load('qp-acc'), token = A && same(A.name, name) ? A.token : undefined;
+      socket.emit('player:join', { pin, name, teamId, av: myAv, token }, (res) => {
+        if (res.error) { if (res.needLogin) { save('qp-acc', null); accMode = 'login'; drawAcc(); } return toast(res.error); }
+        session = { pin: res.pin, playerId: res.playerId };
+        save(SKEY, session); devSync(res.pin, name);
+      });
+    };
+  });
+}
+
+// ---------- Testlauf: Verbindung + Buzzer ausprobieren, ohne dass ein Spiel läuft ----------
+let testTimer = null;
+function showTest(pin) {
+  document.getElementById('pchat')?.classList.add('hidden');
+  main.innerHTML = `<div class="hero"><div class="eyebrow">Testlauf</div><h1>Verbindung testen</h1><p class="muted" style="margin:0">Der Gamemaster prüft, ob alles klappt. Es läuft noch kein Spiel.</p></div>
+    <form class="form" id="tf"><label>Dein Name</label><input id="name" maxlength="20" value="${esc(load('qp-name') || '')}" required>
+    <button class="primary">Verbinden${icon('arrow-right')}</button></form>`;
+  document.getElementById('name').focus();
+  document.getElementById('tf').onsubmit = (e) => {
+    e.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    save('qp-name', name);
+    socket.emit('test:join', { pin, name }, (res) => {
+      if (res.error) return toast(res.error);
+      main.innerHTML = `<div class="center" style="text-align:center">
+        <div class="eyebrow" style="margin-top:8px">Testlauf</div>
+        <div class="big win" style="margin:6px 0 4px">${icon('check')} Verbunden</div>
+        <p class="muted" id="rtt" style="margin:0 0 14px">Messe Verbindung …</p>
+        <button id="buzzer">BUZZ</button>
+        <p class="muted" style="margin:0">Drück den Buzzer – der Gamemaster sieht es sofort.</p></div>`;
+      document.getElementById('buzzer').onclick = () => { socket.emit('test:buzz'); sounds.buzz(); navigator.vibrate?.(60); };
+      const ping = () => {
+        const t0 = performance.now();
+        socket.emit('test:ping', null, () => {
+          const ms = Math.round(performance.now() - t0);
+          socket.emit('test:rtt', ms);
+          const el = document.getElementById('rtt');
+          if (el) el.textContent = `Reaktionszeit ${ms} ms – ${ms < 120 ? 'super' : ms < 300 ? 'gut' : 'etwas langsam'}`;
+        });
+      };
+      clearInterval(testTimer); ping(); testTimer = setInterval(ping, 3000);
+    });
+  };
+}
+socket.on('test:signal', () => {
+  sounds.open(); navigator.vibrate?.([80, 60, 80]);
+  document.body.animate([{ background: 'var(--accent)' }, { background: '' }], { duration: 600 });
+});
+socket.on('test:end', () => { clearInterval(testTimer); showJoin('Der Testlauf ist vorbei.'); });
+
+// ---------- Zuschauer ----------
+let spect = load('qp-spect');
+{ // Link/PIN für ein anderes Spiel → alte Sitzung nicht wieder aufnehmen (sonst landet man im vorigen Spiel)
+  const up = new URLSearchParams(location.search).get('pin');
+  if (up && session && session.pin !== up) { session = null; save(SKEY, null); }
+  if (up && spect && spect.pin !== up) { spect = null; save('qp-spect', null); }
+}
+function spectJoin(x) {
+  socket.emit('spect:join', x, (r) => {
+    if (r.error) { spect = null; save('qp-spect', null); return showJoin(r.error); }
+    spect = { pin: x.pin, id: r.id, name: x.name }; save('qp-spect', spect);
+  });
+}
+function renderSpect(s) {
+  const me = s.spectMe, w = s.watch || {};
+  document.getElementById('hdr').classList.remove('hidden');
+  document.getElementById('hAv').innerHTML = `<span class="avatar face">${avatarSvg(myAv)}</span>`;
+  document.getElementById('hName').innerHTML = `${esc(me.name)}<small class="hsub">Zuschauer</small>`;
+  document.getElementById('hScore').innerHTML = `${me.pts}<small class="hsub">Tipp-Punkte</small>`;
+  document.getElementById('pchat')?.classList.add('hidden'); document.getElementById('ptchat')?.classList.add('hidden');
+  const mode = s.settings?.mode, live = !['lobby', 'end'].includes(s.state) && !isNight(s);
+  let h = `<div class="eyebrow">Du schaust zu · zählt nicht zur Wertung</div>`;
+  if (w.kind === 'abcd' && s.m?.options) {
+    h += `<div class="qtext">${esc(s.m.question || '')}</div><div class="popts">${s.m.options.map((o, i) => `<button class="popt ${me.tip === i ? 'sel' : ''}" data-st="${i}"><b>${LETTERS[i]}</b><span>${esc(o)}</span>${me.tip != null ? `<small class="stv">${me.dist[i] || 0}</small>` : ''}</button>`).join('')}</div>
+      <p class="muted" style="margin:6px 0 0">${me.tip == null ? 'Tipp ab – richtig = 1 Tipp-Punkt.' : `Dein Tipp: <b>${LETTERS[me.tip]}</b> · ${w.tipped} Zuschauer haben getippt`}</p>`;
+  } else if (w.kind === 'wlam' && s.l?.list) {
+    h += `<div class="qtext">${esc(s.l.question || '')}</div><div class="popts">${s.l.list.map((e) => `<button class="popt ${me.tip === e.id ? 'sel' : ''}" data-st="${e.id}"><span>${esc(e.text)}</span>${me.tip != null ? `<small class="stv">${me.dist[e.id] || 0}</small>` : ''}</button>`).join('')}</div>
+      <p class="muted" style="margin:6px 0 0">Welche Antwort ist die echte? Richtig = 1 Tipp-Punkt.</p>`;
+  } else if (s.state === 'lobby' || s.state === 'nlobby') h += `<div class="big">Gleich geht's los</div><p class="muted">Du kannst mittippen: bei „Wer wird Millionär?“ die Antwort, bei WLAM die echte Antwort – und wer gewinnt.</p>`;
+  else if (s.state === 'end' || s.state === 'nfinal') h += `<div class="big">Spiel vorbei</div>`;
+  else h += `<div class="big">${esc(MODE_LABEL[mode] || s.title || 'Spiel läuft')}</div><p class="muted">Schau auf die Anzeige – getippt wird, sobald es etwas zu tippen gibt.</p>`;
+  if (live && s.teams?.length > 1) h += `<div class="eyebrow" style="margin-top:16px">Wer gewinnt? <small class="muted">(+3 wenn richtig)</small></div>
+    <div class="swin">${s.teams.map((t) => `<button class="${me.win === t.id ? 'sel' : ''}" data-sw="${t.id}" style="--c:${t.color}">${avatar(t)}<span>${esc(t.name)}</span>${w.win?.[t.id] ? `<small>${w.win[t.id]}</small>` : ''}</button>`).join('')}</div>`;
+  if (w.best?.length) h += `<div class="eyebrow" style="margin-top:16px">Beste Zuschauer</div><div class="sbest">${w.best.map((b, i) => `<span><b>${i + 1}.</b> ${esc(b.name)} <em>${b.pts}</em></span>`).join('')}</div>`;
+  main.innerHTML = h;
+  main.querySelectorAll('[data-st]').forEach((b) => (b.onclick = () => { navigator.vibrate?.(30); socket.emit('spect:tip', { key: w.key, v: w.kind === 'abcd' ? Number(b.dataset.st) : b.dataset.st }); }));
+  main.querySelectorAll('[data-sw]').forEach((b) => (b.onclick = () => socket.emit('spect:tip', { key: 'win', v: b.dataset.sw })));
+}
+const MODE_LABEL = { classic: 'Spielbrett', buzzer: 'Spielbrett', all: 'Spielbrett', duemmste: 'Der Dümmste fliegt', werbinich: 'Wer bin ich?', hints: '4 Hints', speed: 'Wer checkt\'s am schnellsten?', puzzle: 'Bilder-Puzzle', blitz: 'Blitzrunde', turnier: 'Turnier', wwm: 'Wer wird Millionär?', wlam: 'WLAM', top100: 'Top 100', song: 'Song erraten' };
+
+socket.on('connect', () => {
+  if (new URLSearchParams(location.search).get('profil')) { if (!document.getElementById('prf')) showProfileHome(); return; } // Profil ohne Spiel
+  if (!session && spect) return spectJoin(spect);
+  if (session) socket.emit('player:resume', session, (r) => { if (r.error) { session = null; save(SKEY, null); showJoin(); } });
+  else showJoin();
+});
+// Verbindung weg (PC schläft, Internet weg, neue Online-Adresse): Hinweis statt stillem Einfrieren
+let offT = null, offT2 = null;
+function offBar(html) { let b = document.getElementById('offBar'); if (!html) { b?.remove(); return; } if (!b) { b = document.createElement('div'); b.id = 'offBar'; document.body.appendChild(b); } b.innerHTML = html; }
+socket.on('disconnect', () => {
+  clearTimeout(offT); clearTimeout(offT2);
+  offT = setTimeout(() => offBar('Verbindung zum Gamemaster weg – verbinde neu …'), 3000);
+  const pin = session?.pin || spect?.pin;
+  if (/(trycloudflare\.com|lhr\.(life|rocks))$/.test(location.hostname) && pin) {
+    offT2 = setTimeout(() => offBar(`Keine Verbindung mehr. <a href="https://yugito-11.github.io/quiz-party-download/?pin=${encodeURIComponent(pin)}">Neu beitreten (PIN ${pin})</a>`), 40000);
+    moveWatch(pin);
+  }
+});
+socket.on('connect', () => { clearTimeout(offT); clearTimeout(offT2); offBar(null); });
+// Cloudflare hat dem PC eine neue Online-Adresse gegeben (PC kurz weg, Tunnel neu) → im Adressbuch nachsehen und mitsamt Platz umziehen
+let moving = false;
+// Online: Rettungsanker registrieren – lädt jemand später die tote alte Adresse neu, geht es zur Beitrittsseite statt Cloudflare-Fehler 1033
+if (/\.(trycloudflare\.com|lhr\.(life|rocks))$/.test(location.hostname) && 'serviceWorker' in navigator) { try { navigator.serviceWorker.register('/qp-sw.js', { scope: '/' }).catch(() => {}); } catch {} }
+async function moveWatch(pin) {
+  if (moving) return; moving = true;
+  for (let i = 0; i < 60 && !socket.connected; i++) {
+    await new Promise((r) => setTimeout(r, i ? 10000 : 6000));
+    if (socket.connected) break;
+    try {
+      const r = await fetch(`https://ntfy.sh/quizparty-yugito11-${pin}/json?poll=1&since=12h`, { cache: 'no-store' });
+      const msgs = (await r.text()).trim().split('\n').map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter((m) => m && m.event === 'message').reverse();
+      let url = null; for (const m of msgs) { try { const d = JSON.parse(m.message); if (/^https:\/\//.test(d.url)) { url = d.url.replace(/\/$/, ''); break; } } catch {} }
+      if (!url || url === location.origin) continue;
+      try { await fetch(url + '/api/info', { mode: 'no-cors', cache: 'no-store', signal: AbortSignal.timeout(6000) }); } catch { continue; }
+      offBar('Neue Verbindung gefunden – wechsle …');
+      const h = ['dev=' + load('qp-dev')]; if (session?.pin === pin) h.push('s=' + session.pin + '.' + session.playerId);
+      location.href = url + '/?pin=' + pin + '#' + h.join('&'); return;
+    } catch {}
+  }
+  moving = false;
+}
+socket.on('buzzopen', () => navigator.vibrate?.([40, 40, 40]));
+socket.on('kicked', () => { session = null; save(SKEY, null); spect = null; save('qp-spect', null); showJoin('Du wurdest vom Gamemaster entfernt.'); });
+socket.on('ended', () => { session = null; save(SKEY, null); showJoin('Das Spiel wurde beendet.'); });
+
+function wagerForm(max, label) {
+  return `<form class="form" id="wf"><label>${label} (0 – ${max})</label>
+    <input id="w" type="number" inputmode="numeric" min="0" max="${max}" required><button class="primary">Einsatz setzen</button></form>`;
+}
+function bindWager() {
+  const f = document.getElementById('wf');
+  if (f) f.onsubmit = (e) => { e.preventDefault(); socket.emit('player:wager', document.getElementById('w').value); };
+}
+function answerForm(Q, mine) {
+  if (mine) {
+    const val = mine.choice != null ? `${LETTERS[mine.choice]}: ${esc(Q.options[mine.choice])}` : esc(mine.text);
+    return `<div class="eyebrow">Antwort abgegeben</div><div class="answerbox">${val}</div>${mine.by ? `<p class="subtle">von ${esc(mine.by)}</p>` : ''}`;
+  }
+  if (Q.options) return `<div class="mc">${Q.options.map((o, i) => `<button data-c="${i}"><b>${LETTERS[i]}</b>${esc(o)}</button>`).join('')}</div>`;
+  return `<form class="form" id="af"><input id="atext" placeholder="Eure Antwort" maxlength="200" autocomplete="off" value="${esc(draft)}"><button class="primary">Abschicken</button></form>`;
+}
+function bindAnswer() {
+  main.querySelectorAll('[data-c]').forEach((b) => (b.onclick = () => {
+    b.classList.add('sel'); socket.emit('player:answer', { choice: Number(b.dataset.c) });
+  }));
+  const f = document.getElementById('af');
+  if (f) {
+    const i = document.getElementById('atext');
+    i.oninput = () => (draft = i.value);
+    if (!['atext', 'tcIn', 'chatFree'].includes(document.activeElement?.id)) i.focus();
+    f.onsubmit = (e) => { e.preventDefault(); socket.emit('player:answer', { text: i.value }); draft = ''; };
+  }
+}
+
+// ---------- Chat: Nachrichten lesen; wer zuerst gebuzzert hat, darf EINE schreiben ----------
+const pSeen = new Set();
+function renderPChat(s) {
+  const box = document.getElementById('pchat');
+  const list = s.chat || [];
+  const free = s.chatState === 'free', paused = s.chatState === 'paused';
+  box.classList.toggle('hidden', s.state === 'end' || (!list.length && !s.canChat && !paused));
+  const fresh = new Set(list.filter((m) => !pSeen.has(m.id)).map((m) => m.id));
+  const first = !pSeen.size; list.forEach((m) => pSeen.add(m.id));
+  const cl = document.getElementById('clist');
+  cl.innerHTML = chatLines(s, list.slice(-3), { fresh: first ? new Set() : fresh });
+  cl.scrollTop = cl.scrollHeight;
+  const slot = document.getElementById('cslot');
+  // freier Chat (alle Spielarten): Eingabefeld bleibt stehen, Entwurf und Fokus bleiben beim Neuzeichnen erhalten
+  if (free && s.canChat) {
+    slot.classList.remove('dock'); document.body.classList.remove('chat-dock');
+    if (!document.getElementById('cfree')) {
+      slot.innerHTML = `<form class="cform" id="cfree"><input id="chatFree" maxlength="200" placeholder="Nachricht an alle …" autocomplete="off"><button class="primary" title="Senden">${icon('send')}</button></form>`;
+      document.getElementById('cfree').onsubmit = (e) => { e.preventDefault(); const i = document.getElementById('chatFree'), v = i.value.trim(); if (v) { socket.emit('player:chat', v); i.value = ''; } };
+    }
+    return;
+  }
+  if (paused && !s.canChat) { slot.classList.remove('dock'); document.body.classList.remove('chat-dock'); slot.innerHTML = '<div class="cpause">Chat pausiert, solange geantwortet wird</div>'; return; }
+  if (document.getElementById('cfree') || slot.querySelector('.cpause')) slot.innerHTML = '';
+  const form = document.getElementById('cform');
+  slot.classList.toggle('dock', !!s.canChat); document.body.classList.toggle('chat-dock', !!s.canChat);
+  if (s.canChat && !form) {
+    const ans = s.ansChat;
+    slot.innerHTML = `<div class="callow" style="margin:0 0 6px">${ans ? (s.state === 'wplay' ? 'Du bist dran – schreib deine Frage oder deinen Tipp' : 'Du bist dran – schreib deine Antwort') : 'Du darfst EINE Nachricht schreiben'}</div>
+      <form class="cform" id="cform"><input id="chatIn" maxlength="200" placeholder="${ans ? 'Deine Antwort …' : 'Deine Nachricht …'}" autocomplete="off"><button class="primary">${icon('send')}</button></form>`;
+    document.getElementById('cform').onsubmit = (e) => {
+      e.preventDefault();
+      const v = document.getElementById('chatIn').value.trim();
+      if (!v) return;
+      socket.emit('player:chat', v); slot.innerHTML = ''; slot.classList.remove('dock'); document.body.classList.remove('chat-dock');
+    };
+  } else if (!s.canChat && form) slot.innerHTML = '';
+}
+
+// ---------- Team-Chat: nur fürs eigene Team (+ Gamemaster liest mit) ----------
+const tcSeen = new Set();
+function renderPTChat(s) {
+  const box = document.getElementById('ptchat'), on = !!s.tchat?.on && s.state !== 'end';
+  box.classList.toggle('hidden', !on);
+  if (!on) return;
+  const t = teamById(s, s.me.teamId);
+  box.style.setProperty('--c', t?.color || 'var(--accent)');
+  document.getElementById('tcHead').innerHTML = `${icon('users')}Team-Chat · ${esc(t?.name || '')}<small>nur euer Team + Gamemaster</small>`;
+  const list = s.tchat.list;
+  const fresh = new Set(list.filter((m) => !tcSeen.has(m.id) && m.pid !== s.me.id).map((m) => m.id));
+  const first = !tcSeen.size; list.forEach((m) => tcSeen.add(m.id));
+  if (fresh.size && !first) navigator.vibrate?.(30);
+  document.getElementById('tclist').innerHTML = list.length ? list.slice(-3).map((m) => `<div class="cmsg player ${fresh.has(m.id) && !first ? 'new' : ''}" style="--c:${t?.color || 'var(--accent)'}"><b>${m.pid === s.me.id ? 'Du' : esc(m.name)}</b><span>${esc(m.text)}</span></div>`).join('') : '<div class="none">Sprecht euch hier ab – die anderen Teams sehen nichts.</div>';
+}
+document.getElementById('tcSend').innerHTML = icon('send');
+document.getElementById('tcform').onsubmit = (e) => {
+  e.preventDefault();
+  const i = document.getElementById('tcIn'), v = i.value.trim();
+  if (v) { socket.emit('player:tchat', v); i.value = ''; }
+};
+
+// ---------- 4 Hints / Wer checkt's am schnellsten: Buzzer am Handy ----------
+function renderR(s) {
+  const r = s.r, me = s.me.id;
+  if (s.state === 'end') { main.innerHTML = `<div class="banner"><small>${r?.kind === 'hints' ? '4 Hints' : s.r?.kind === 'puzzle' ? 'Bilder-Puzzle' : 'Wer checkt\'s am schnellsten?'}</small>Endstand</div>${renderPodium(s)}`; return; }
+  const out = r.locked.includes(me), w = r.winner, qpos = r.queue.findIndex((q) => q.playerId === me);
+  const can = s.state === 'rrun' && !out && w?.playerId !== me && qpos < 0;
+  let status = '';
+  if (s.state === 'rready') status = 'Gleich geht es los – pass auf!';
+  else if (s.state === 'rshow') status = r.solved ? `<b>${esc(r.solved.name)}</b> hatte es: <b>${esc(r.answer || '')}</b> (+${r.solved.pts})` : `Lösung: <b>${esc(r.answer || '')}</b>`;
+  else if (w?.playerId === me) status = `<span class="big win">Du bist dran – ${s.ansChat ? 'schreib' : 'sag'} die Antwort! (${w.pts} Pkt)</span>${bzTimer(w)}`;
+  else if (qpos >= 0) status = `Du bist <b>Nummer ${qpos + 2}</b> in der Schlange (${r.queue[qpos].pts} Pkt).`;
+  else if (out) status = 'Falsch – du bist für diese Runde raus.';
+  else if (w) status = `<b>${esc(w.name)}</b> antwortet – du kannst dich anstellen. ${bzTimer(w)}`;
+  const look = r.kind === 'hints'
+    ? `<div class="r-mini">${[0, 1, 2, 3].map((i) => `<div class="${i < r.shown ? '' : 'closed'}">${i < r.shown ? hintHtml(r.hints[i]).replace('class="r-ht"', `class="r-ht ${String(r.hints[i]?.text ?? r.hints[i] ?? '').length > 40 ? 'xlong' : String(r.hints[i]?.text ?? r.hints[i] ?? '').length > 18 ? 'long' : ''}"`) : `<span>${4 - i}</span>`}</div>`).join('')}</div>`
+    : `${rPicHtml(s, 'player', 'r-minipic')}</div>`;
+  main.innerHTML = `<div class="meta">${esc(r.topic || (r.kind === 'hints' ? '4 Hints' : r.kind === 'puzzle' ? 'Bilder-Puzzle' : 'Wer checkt\'s?'))}<span class="pts">Runde ${r.idx + 1}/${r.total}</span></div>${look}
+    <button id="buzzer" ${can ? '' : 'disabled'}>${can ? `BUZZ<small class="bzp"><b data-rpts>${r.points}</b> Pkt</small>` : out ? icon('lock') : qpos >= 0 ? 'Nr. ' + (qpos + 2) : w ? icon('bell') : 'Warten'}</button>
+    <div class="statusmsg">${status}</div>`;
+  const b = document.getElementById('buzzer');
+  const fire = (e) => { e.preventDefault(); if (b.disabled) return; b.disabled = true; navigator.vibrate?.(80); socket.emit('player:buzz'); };
+  b.addEventListener('touchstart', fire, { passive: false }); b.addEventListener('mousedown', fire);
+}
+
+// „?“ im Kopf: Spielregeln zum Nachlesen (nur für dich)
+document.getElementById('hHelp').innerHTML = icon('circle-help');
+document.getElementById('hProf').innerHTML = icon('star');
+document.getElementById('hFly').innerHTML = icon('hand');
+document.getElementById('hFly').onclick = () => socket.emit('player:flies', { on: !lastS?.me?.flies });
+document.getElementById('hProf').onclick = () => openStats(lastS?.me?.name || load('qp-name'));
+window.shopHook = (name, k, use) => new Promise((r) => { if (window.QP_OFF) return r(QP_OFF.shop(k, use)); if (!lastS?.me) { toast(use ? 'Umschalten geht nur im Spiel' : 'Kaufen geht nur im Spiel'); return r(null); } socket.emit(use ? 'player:shopUse' : 'player:shopBuy', k, (x) => { if (x?.error) { toast(x.error); return r(null); } if (!use) toast(`Gekauft: ${x.name}`, true); r(x); }); });
+socket.on('taler', (t) => { if (t?.plus > 0) toast(`+${t.plus} Quiz-Taler – du hast jetzt ${nfmt(t.bal)}`, true); });
+window.pvHook = { // Vitrine-Extras: im Spiel wählbar (wie die Titel)
+  tune: (name, k) => new Promise((r) => { if (!lastS?.me) { toast('Auswählen geht nur im Spiel'); return r(null); } socket.emit('player:winTune', k, async (x) => { if (x?.error) { toast(x.error); return r(null); } toast(k ? 'Deine Siegesmusik ist eingestellt' : 'Wieder die normale Siegesmusik', true); r(await (await fetch('/api/vitrine?name=' + encodeURIComponent(name))).json()); }); }),
+  prestige: (name) => new Promise((r) => { if (!lastS?.me) { toast('Prestige geht nur im Spiel'); return r(null); } socket.emit('player:prestige', null, async (x) => { if (x?.error) { toast(x.error); return r(null); } r(await (await fetch('/api/vitrine?name=' + encodeURIComponent(name))).json()); }); }),
+};
+async function openStats(nm, { solo } = {}) {
+  if (!nm) return;
+  let st = null; if (window.QP_OFF) await QP_OFF.ready; try { st = await (await fetch('/api/profile/stats?name=' + encodeURIComponent(nm))).json(); } catch {}
+  const ov = document.createElement('div'); ov.className = 'rulesov'; ov.innerHTML = statsHtml(st, { close: true, guest: true });
+  ov.onclick = (e) => { if (e.target === ov || e.target.closest('[data-rclose]')) ov.remove(); };
+  const setT = async (d, cb) => { // im Spiel über die Verbindung, sonst übers Profil (gleiche Prüfung wie beim Avatar)
+    if (!solo) return socket.emit('player:titleToggle', d, cb);
+    let r = await profCall(nm, { title: d });
+    if (r.need === 'code') r = await askCode(nm, (code) => profCall(nm, { title: d, code }));
+    if (r?.token) save('qp-acc', { name: r.name, token: r.token });
+    cb(r?.ok ? r : { error: r?.error || 'Nicht geändert' });
+  };
+  ov.addEventListener('change', (e) => { const c = e.target.closest('[data-tt]'); if (!c) return; // eigenen Titel ein-/ausschalten
+    setT({ title: c.dataset.tt, on: c.checked }, (r) => { if (r?.error) { toast(r.error); c.checked = !c.checked; return; } c.closest('.mytt-row')?.classList.toggle('on', c.checked); }); });
+  ov.addEventListener('click', (e) => { const b = e.target.closest('[data-tmain]'); if (!b) return; e.preventDefault(); e.stopPropagation();
+    const main = !b.classList.contains('on');
+    setT({ title: b.dataset.tmain, main }, (r) => { if (r?.error) return toast(r.error); ov.querySelector('.st-mytt .mytt')?.replaceWith(Object.assign(document.createElement('div'), { innerHTML: myTitlesHtml(r.titles) }).firstElementChild); toast(main ? `„${b.dataset.tmain}“ steht jetzt neben deinem Namen` : 'Wieder automatisch', true); }); }, true);
+  if (!st) { ov.querySelector('.rulescard, .card')?.insertAdjacentHTML('afterbegin', `<p class="muted">Zu „${esc(nm)}“ gibt es noch kein Profil – es entsteht beim ersten Spiel.</p>`); }
+  if (solo && st) { const h = ov.querySelector('.rules-head [data-rclose]'); h?.insertAdjacentHTML('beforebegin', `<button class="ghost sm" id="stAv">${icon('square-pen')}Avatar ändern</button>`); ov.querySelector('#stAv')?.addEventListener('click', () => { ov.remove(); profAvatar(st.name, () => openStats(st.name, { solo: true })); }); }
+  document.body.appendChild(ov);
+}
+// Eigenes Profil ändern, ohne dass ein Spiel läuft (Avatar, Titel)
+async function profCall(nm, x = {}) { const A = load('qp-acc'); try { const r = await fetch('/api/profile/avatar', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name: nm, dev: load('qp-dev'), token: A && sameName(A.name, nm) ? A.token : null, ...x }) }); return await r.json(); } catch { return { error: 'PC nicht erreichbar' }; } }
+const CODE_FORM = () => `<form class="form" id="pavF"><p class="muted" style="margin:0">Dieser Name gehört zu einem Account. Gib deinen 4-stelligen Code ein.</p><input id="pavC" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="Code"><button class="primary">${icon('check')}Weiter</button></form>`;
+function askCode(nm, tryIt) { // fragt den Code ab, bis er stimmt; Schließen = null
+  return new Promise((done) => {
+    const ov = document.createElement('div'); ov.className = 'rulesov'; ov.id = 'codeOv'; const end = (r) => { ov.remove(); done(r); };
+    ov.innerHTML = `<div class="rulescard"><div class="rules-head"><span class="r-mk">${icon('lock')}</span><div><small>${esc(nm)}</small><b>Anmelden</b></div><button class="ghost icon" id="pavX" title="Schließen">${icon('x')}</button></div>${CODE_FORM()}</div>`;
+    ov.onclick = (e) => { if (e.target === ov || e.target.closest('#pavX')) end(null); };
+    ov.querySelector('#pavF').onsubmit = async (e) => { e.preventDefault(); const r = await tryIt(ov.querySelector('#pavC').value.trim()); if (r.ok) end(r); else toast(r.error || 'Falscher Code'); };
+    document.body.appendChild(ov); ov.querySelector('#pavC').focus();
+  });
+}
+async function profAvatar(nm, back) {
+  const call = (x) => profCall(nm, x);
+  const ov = document.createElement('div'); ov.className = 'rulesov'; ov.id = 'pavOv';
+  const old = myAv, close = (saved) => { if (!saved) { myAv = old; save('qp-av', old); } avOpen = false; avFreeX = null; ov.remove(); back?.(); };
+  const frame = (body) => { ov.innerHTML = `<div class="rulescard"><div class="rules-head"><span class="r-mk">${icon('square-pen')}</span><div><small>${esc(nm)}</small><b>Avatar ändern</b></div><button class="ghost icon" id="pavX" title="Schließen">${icon('x')}</button></div>${body}</div>`; ov.querySelector('#pavX').onclick = () => close(); };
+  const edit = (r) => {
+    if (r.token) save('qp-acc', { name: r.name, token: r.token });
+    save('qp-name', r.name); avFreeX = r.x || []; avOpen = true; if (r.av) myAv = r.av;
+    const draw = async () => {
+      if (!avOpen) { const s = await call({ av: myAv }); if (s.error || !s.ok) { avOpen = true; draw(); return toast(s.error || 'Das hat nicht geklappt'); } myAv = s.av; save('qp-av', myAv); save('qp-av-set', true); toast('Avatar gespeichert', true); return close(true); }
+      frame(`${r.img ? '<p class="muted">Du hast ein eigenes Profilbild vom Gamemaster. Das bleibt zu sehen, bis es entfernt wird.</p>' : ''}${avEditorHtml()}`); bindAvEditor(ov, draw); };
+    draw();
+  };
+  const r = await call();
+  if (r.ok) edit(r);
+  else if (r.need === 'code') {
+    frame(CODE_FORM());
+    ov.querySelector('#pavF').onsubmit = async (e) => { e.preventDefault(); const q = await call({ code: ov.querySelector('#pavC').value.trim() }); if (q.ok) edit(q); else toast(q.error || 'Falscher Code'); };
+  } else return toast(r.error || 'Das hat nicht geklappt'), back?.();
+  ov.onclick = (e) => { if (e.target === ov) close(); };
+  document.body.appendChild(ov); ov.querySelector('#pavC')?.focus();
+}
+// Profil ohne Spiel-PIN (Knopf bei der PIN-Eingabe bzw. ?profil=1 von der Beitrittsseite)
+async function showProfileHome() {
+  if (window.QP_OFF) return QP_OFF.home();
+  const q = new URLSearchParams(location.search);
+  if (!load('qp-name') && load('qp-dev')) { try { const d = await (await fetch(`/api/device?profil=1&dev=${load('qp-dev')}`)).json(); if (d?.name) save('qp-name', d.name); } catch {} }
+  main.innerHTML = `<div class="hero">${LOGO}<h1>Mein Profil</h1><p class="muted" style="margin:0">Statistik, Pokal-Vitrine und Titel – auch ohne laufendes Spiel.</p></div>
+    <form class="form" id="prf"><label>Dein Name</label><input id="prn" maxlength="20" value="${esc(load('qp-name') || '')}" required autocomplete="off">
+    <button class="primary">${icon('star')}Profil ansehen</button>
+    <button type="button" class="ghost" id="pra">${icon('square-pen')}Avatar ändern</button>
+    <button type="button" class="ghost" id="prv">${icon('trophy')}Pokal-Vitrine</button>
+    <button type="button" class="ghost" id="prb">${icon('arrow-right')}Zum Spiel (PIN eingeben)</button></form>`;
+  const nm = () => document.getElementById('prn').value.trim();
+  document.getElementById('prf').onsubmit = (e) => { e.preventDefault(); if (nm()) openStats(nm(), { solo: true }); };
+  document.getElementById('prv').onclick = () => { if (nm()) pvShow(nm()); };
+  document.getElementById('pra').onclick = () => { if (nm()) profAvatar(nm()); };
+  document.getElementById('prb').onclick = () => { if (q.get('profil')) history.replaceState(null, '', location.pathname); showJoin(); };
+  if (q.get('profil') && load('qp-name')) openStats(load('qp-name'), { solo: true });
+}
+// Aufnahme: Datenschutz-Fenster + einmalige Zustimmung, wenn der Gamemaster die Aufnahme einschaltet (auch mitten im Spiel)
+setTimeout(() => socket.on('state', (s) => { // als letzter Empfänger anhängen – renderLobbyAgain ruft den ersten auf
+  const ask = document.getElementById('recAsk');
+  if (!s?.recAsk || load('qp-consent') || sessionStorage.getItem('qp-recno') === String(s.pin)) { ask?.remove(); return; }
+  if (ask) return;
+  const ov = document.createElement('div'); ov.className = 'rulesov'; ov.id = 'recAsk';
+  ov.innerHTML = `<div class="rulescard"><div class="rules-head"><span class="r-mk">${icon('radio')}</span><div><small>Kurze Ansage</small><b>Dieser Abend wird aufgenommen</b></div></div>
+    <p class="muted">Der Gamemaster nimmt auf (Ton und Bild am Gamemaster-PC) – für Clips und den Rückblick. Dein Gerät nimmt nichts auf.</p>
+    <div class="row" style="gap:8px;flex-wrap:wrap"><button class="primary" id="recYes">${icon('check')}Einverstanden</button><button class="ghost" id="recNo">${icon('x')}Lieber nicht</button></div></div>`;
+  document.body.appendChild(ov);
+  ov.querySelector('#recYes').onclick = () => { save('qp-consent', Date.now()); ov.remove(); };
+  ov.querySelector('#recNo').onclick = () => { sessionStorage.setItem('qp-recno', String(s.pin)); socket.emit('player:recNo'); ov.remove(); toast('Der Gamemaster weiß Bescheid', true); };
+}), 0);
+socket.on('achv', (list) => { achvToast(list || []); navigator.vibrate?.([30, 60, 30]); });
+// ---- Easter Eggs ----
+const eggSend = (k, extra = {}, cb) => socket.emit('player:egg', { k, ...extra }, (r) => cb?.(r || {}));
+socket.on('eggFx', (d) => eggFxShow(d));
+{ // Konami-Code
+  const K = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a']; let i = 0;
+  document.addEventListener('keydown', (e) => { const k = e.key.length === 1 ? e.key.toLowerCase() : e.key; i = k === K[i] ? i + 1 : k === K[0] ? 1 : 0; if (i === K.length) { i = 0; eggSend('konami'); } });
+}
+{ // 10× auf den eigenen Avatar → Retro-Modus
+  let n = 0, last = 0;
+  document.getElementById('hAv').addEventListener('click', () => { const t = Date.now(); n = t - last < 700 ? n + 1 : 1; last = t;
+    if (n >= 10) { n = 0; const on = document.documentElement.dataset.retro !== '1'; document.documentElement.dataset.retro = on ? '1' : ''; if (on) eggSend('logo'); } });
+}
+{ // Buzzer 5 s gedrückt halten
+  let t = null; const stop = () => { clearTimeout(t); t = null; document.getElementById('buzzer')?.classList.remove('egg-charge'); };
+  document.addEventListener('pointerdown', (e) => { const b = e.target.closest?.('#buzzer'); if (!b || b.disabled) return; stop(); b.classList.add('egg-charge'); t = setTimeout(() => { stop(); eggSend('hold'); }, 5000); });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach((ev) => document.addEventListener(ev, (e) => { if (ev !== 'pointerleave' || e.target.closest?.('#buzzer')) stop(); }, true));
+}
+// Goldener Stern / Gespenst: kurz antippen
+socket.on('eggPop', (d) => {
+  if (!d?.id || document.querySelector('.eggpop')) return;
+  const b = document.createElement('button'); b.className = 'eggpop eggpop-' + d.kind; b.type = 'button'; b.dataset.id = d.id;
+  b.style.left = (d.x ?? 50) + '%'; b.style.top = (d.y ?? 50) + '%'; b.innerHTML = icon(d.kind === 'ghost' ? 'ghost' : 'star');
+  b.onclick = () => { b.disabled = true; eggSend(d.kind, { id: d.id }, (r) => { b.classList.add(r.ok ? 'got' : 'miss'); if (r.error) toast(r.error); setTimeout(() => b.remove(), 600); }); };
+  document.body.appendChild(b); setTimeout(() => b.remove(), d.ms || 6000);
+});
+socket.on('eggPopEnd', (d) => { const b = document.querySelector(`.eggpop[data-id="${d?.id}"]`); if (b && !b.disabled) { b.disabled = true; b.classList.add('miss'); setTimeout(() => b.remove(), 600); } });
+document.getElementById('hHelp').onclick = () => {
+  if (!lastS) return;
+  const ov = document.createElement('div'); ov.className = 'rulesov'; ov.innerHTML = rulesHtml(lastS, { close: true });
+  ov.onclick = (e) => { if (e.target === ov || e.target.closest('[data-rclose]')) ov.remove(); };
+  document.body.appendChild(ov);
+};
+let lastS = null;
+const renderLobbyAgain = () => lastS && socket.listeners('state')[0](lastS);
+socket.on('nightFx', (d) => { nightFx(d); setTimeout(() => navigator.vibrate?.([60, 40, 120]), 750); });
+fetch('/api/info').then((r) => r.json()).then((i) => applyDesign({ design: i.design, theme: i.theme })).catch(() => {});
+socket.on('state', (s) => { applyDesign(s); pauseLayer(s, 'player'); countLayer(s, 'player'); document.documentElement.dataset.bz = s.me?.pvl?.bz || ''; /* Buzzer-Aussehen (Sammler-Rang/Pokale) */
+  lastS = s;
+  if (s.spectMe) return renderSpect(s);
+  if (!s.me) return;
+  renderPChat(s);
+  renderPTChat(s);
+  syncTimer(s);
+  roundOverlay(s);
+  // Laufendes Tippen nicht durch Updates unterbrechen
+  if (document.activeElement?.id === 'atext' && ['question', 'finalQuestion'].includes(s.state) && !s.myAnswer && !s.answersLocked && !s.final?.answersLocked) return;
+  if (document.activeElement?.id === 'w' && ['wager', 'finalWager'].includes(s.state)) return;
+
+  const team = teamById(s, s.me.teamId);
+  const hdr = document.getElementById('hdr');
+  hdr.classList.remove('hidden');
+  hdr.style.setProperty('--c', team?.color);
+  document.getElementById('hAv').innerHTML = avatar(s.me.av ? { ...team, av: s.me.av, pvl: s.me.pvl } : team);
+  { const f = document.getElementById('hFly'); f.classList.toggle('hidden', s.me.flies === undefined); f.classList.toggle('off', s.me.flies === false); f.title = s.me.flies ? 'Fliegen verscheuchen (nur dieses Spiel)' : 'Fliegen zurückholen'; }
+  document.getElementById('hName').innerHTML = `<b>${esc(s.me.name)}</b>${s.settings.solo ? '' : `<small>${esc(team?.name)}</small>`}`;
+  document.getElementById('hScore').textContent = team?.score ?? 0;
+  if (isD(s)) {
+    const d = s.d, me = s.me.teamId, lives = d ? d.lives[me] ?? 0 : s.settings.lives;
+    document.getElementById('hScore').innerHTML = `<span class="hl">${Array.from({ length: s.settings.lives }, (_, i) => `<span class="${i < lives ? 'on' : ''}">${icon('heart')}</span>`).join('')}</span>`;
+    if (s.state !== 'lobby') return renderD(s);
+  }
+  if (s.night) { const me = s.night.standings.find((x) => x.pid === s.me.id); document.getElementById('hScore').innerHTML = isNight(s) ? `${me?.pts ?? 0}<small class="hsub">Gesamt</small>` : document.getElementById('hScore').innerHTML; }
+  if (isNight(s)) return renderNightP(s);
+  if (isR(s) && s.state !== 'lobby') { rSync(s); return renderR(s); }
+  if (isM(s) && s.state !== 'lobby') return renderM(s);
+  if (isL(s) && s.state !== 'lobby') return renderL(s);
+  if (isK(s) && s.state !== 'lobby') { kSync(s); return renderK(s); }
+  if (isI(s) && s.state !== 'lobby') return renderI(s);
+  if (isB(s) && s.state !== 'lobby') return renderB(s);
+  if (isH(s) && s.state !== 'lobby') return renderH(s);
+  if (isF(s) && s.state !== 'lobby') return renderF(s);
+  if (isT(s) && s.state !== 'lobby') return renderT(s);
+  if (isS(s) && s.state !== 'lobby') return renderS(s);
+  if (isW(s) && s.state !== 'lobby') {
+    document.getElementById('hScore').textContent = '';
+    main.innerHTML = s.state === 'end' ? renderWStage(s, { role: 'player' })
+      : `${renderWStage(s, { role: 'player' })}<div class="eyebrow" style="margin-top:14px">Die anderen sind …</div>${renderWCards(s, { role: 'player' })}`;
+    return;
+  }
+  const myTurn = s.turn === s.me.teamId;
+  const teamsBar = renderTeams(s, { meTeam: s.me.teamId });
+  const T = s.settings.solo ? 'Du' : 'Euer Team';
+
+  if (s.state === 'lobby') {
+    main.innerHTML = avOpen ? `<div class="eyebrow">Dein Avatar</div>${avEditorHtml()}`
+      : `<div class="eyebrow">Lobby</div><button type="button" class="avpick big" id="avOpen">${avatar({ av: myAv, pvl: s.me?.pvl, color: 'var(--accent)' }, 'xxl')}<span>Avatar ändern</span></button><div class="big">Du bist dabei.</div><p class="muted">Das Spiel startet, sobald der Gamemaster bereit ist.</p>${teamsBar}`;
+    document.getElementById('avOpen')?.addEventListener('click', () => { avOpen = true; renderLobbyAgain(); });
+    bindAvEditor(main, () => { socket.emit('player:avatar', myAv); devSync(session?.pin, lastS?.me?.name); renderLobbyAgain(); });
+  } else if (s.state === 'board') {
+    main.innerHTML = `<div class="eyebrow">Spielbrett</div>${turnBanner(s, 'player')}${myTurn ? `<p class="muted">Sag dem Gamemaster, welches Feld ${s.settings.solo ? 'du willst' : 'ihr wollt'}.</p>` : '<p class="muted">Gleich kommt die nächste Frage.</p>'}`;
+    if (s.settings.deviceView === 'board') {
+      const wrap = document.createElement('div'); wrap.className = 'mini';
+      wrap.appendChild(renderBoard(s.board)); main.appendChild(wrap);
+    }
+    main.insertAdjacentHTML('beforeend', teamsBar);
+  } else if (s.state === 'wager') {
+    main.innerHTML = `<div class="banner"><small>${esc(s.current.category)}</small>Daily Double</div>` +
+      (s.dd.teamId === s.me.teamId ? wagerForm(s.dd.max, 'Euer Einsatz') : `<p>${teamChip(teamById(s, s.dd.teamId))} setzt Punkte …</p>`);
+    bindWager();
+  } else if (s.state === 'question') {
+    const Q = s.current;
+    const showQ = s.settings.deviceView !== 'buzzer' || s.settings.mode === 'all' || s.dd;
+    let h = `<div class="meta">${esc(Q.category)}<span class="pts">${Q.points}</span></div>` + (showQ ? `${s.settings.mode === 'all' ? mediaHtml(Q.media) : ''}<div class="qtext">${esc(Q.question)}</div>` : '');
+    if (s.dd) {
+      h += s.dd.teamId === s.me.teamId ? `<div class="big win">${s.settings.solo ? 'Du bist' : 'Ihr seid'} dran – laut antworten.</div>` : `<p class="statusmsg">${esc(teamById(s, s.dd.teamId)?.name)} beantwortet das Daily Double.</p>`;
+      if (Q.options) h += `<div class="opts">${Q.options.map((o, i) => `<div class="opt"><b>${LETTERS[i]}</b> ${esc(o)}</div>`).join('')}</div>`;
+    } else if (s.settings.mode === 'all') {
+      h += s.answersLocked && !s.myAnswer ? '<div class="big">Zeit abgelaufen</div>' : answerForm(Q, s.myAnswer);
+    } else {
+      if (Q.options && showQ) h += `<div class="opts">${Q.options.map((o, i) => `<div class="opt"><b>${LETTERS[i]}</b> ${esc(o)}</div>`).join('')}</div>`;
+      const locked = s.buzz.locked.includes(s.me.teamId);
+      const w = s.buzz.winner;
+      const qpos = s.buzz.queue.findIndex((b) => b.teamId === s.me.teamId);
+      const can = s.buzz.open && !locked && w?.teamId !== s.me.teamId && qpos < 0;
+      let status = '';
+      if (w?.playerId === s.me.id) status = '<span class="big win">Du warst am schnellsten. Antworte jetzt.</span>';
+      else if (w?.teamId === s.me.teamId) status = `<span class="big win">${esc(w.name)} antwortet für euch.</span>`;
+      else if (qpos >= 0) status = `Du bist <b>Nummer ${qpos + 2}</b> – falls ${esc(w?.name)} falsch liegt, bist du dran.`;
+      else if (w) status = `<b>${esc(w.name)}</b> hat gebuzzert.${can ? ' Du kannst dich noch anstellen.' : ''}`;
+      else if (locked) status = `${T} ${s.settings.solo ? 'bist' : 'ist'} bei dieser Frage raus.`;
+      else if (!s.buzz.open) status = s.timerKind === 'read' ? 'Lesezeit – der Buzzer öffnet gleich.' : 'Der Buzzer öffnet gleich.';
+      h += `<button id="buzzer" ${can ? '' : 'disabled'}>${can ? 'BUZZ' : locked ? icon('lock') : qpos >= 0 ? 'Nr. ' + (qpos + 2) : w ? icon('bell') : 'Warten'}</button>
+        <div class="statusmsg">${status}</div><p class="subtle keyhint" style="font-size:.82rem">Am PC buzzerst du mit der <kbd>Leertaste</kbd>.</p>`;
+    }
+    main.innerHTML = h + timerHtml();
+    bindAnswer();
+    const b = document.getElementById('buzzer');
+    if (b) {
+      // Reaktionszeit messen (ab dem Moment, in dem der Buzzer hier frei wurde) – der Server wertet danach, nicht nach Ankunft (sonst gewinnt immer, wer die kürzere Leitung hat)
+      const bk = `${s.round}|${s.current?.category ?? ''}|${s.current?.points ?? ''}|${s.buzz?.winner?.playerId || ''}`;
+      if (!b.disabled && bk !== window.bzKey) { window.bzKey = bk; window.bzT0 = performance.now(); }
+      const fire = (e) => { e.preventDefault(); if (b.disabled) return; b.disabled = true; navigator.vibrate?.(80); socket.emit('player:buzz', { rt: Math.round(performance.now() - (window.bzT0 || performance.now())) }); };
+      b.addEventListener('touchstart', fire, { passive: false });
+      b.addEventListener('mousedown', fire);
+    }
+  } else if (s.state === 'answer') {
+    const aw = s.awards?.[s.me.teamId];
+    main.innerHTML = `${aw ? (aw.val > 0 ? `<div class="big win">Richtig ${aw.delta ? '· +' + aw.delta : ''}</div>` : `<div class="big lose">Falsch ${aw.delta ? '· ' + aw.delta : ''}</div>`) : ''}
+      <div class="eyebrow">Richtige Antwort</div><div class="answerbox">${esc(s.current.answer)}</div>${teamsBar}`;
+  } else if (s.state === 'finalWager') {
+    const max = Math.max(team?.score ?? 0, 0);
+    main.innerHTML = `<div class="banner"><small>${esc(s.final.category)}</small>Finale</div>` +
+      (s.myWager != null ? `<div class="eyebrow">Euer Einsatz</div><div class="answerbox">${s.myWager}</div><p class="muted">Warten auf die anderen Teams.</p>` : wagerForm(max, 'Euer Einsatz'));
+    bindWager();
+  } else if (s.state === 'finalQuestion') {
+    const Q = s.final;
+    main.innerHTML = `<div class="meta">Finale · ${esc(Q.category)}</div>${mediaHtml(Q.media)}<div class="qtext">${esc(Q.question)}</div>` +
+      (Q.answersLocked && !s.myAnswer ? '<div class="big">Zeit abgelaufen</div>' : answerForm(Q, s.myAnswer)) + timerHtml();
+    bindAnswer();
+  } else if (s.state === 'finalAnswer') {
+    const aw = s.awards?.[s.me.teamId];
+    main.innerHTML = `${aw ? `<div class="big ${aw.val > 0 ? 'win' : 'lose'}">${aw.val > 0 ? 'Richtig' : 'Falsch'} · ${aw.delta > 0 ? '+' : ''}${aw.delta}</div>` : ''}
+      <div class="eyebrow">Richtige Antwort</div><div class="answerbox">${esc(s.final.answer)}</div>${teamsBar}`;
+  } else if (s.state === 'end') {
+    const rank = [...s.teams].sort((a, b) => b.score - a.score).findIndex((t) => t.id === s.me.teamId) + 1;
+    main.innerHTML = `<div class="eyebrow">Endstand</div><div class="big ${rank === 1 ? 'win' : ''}">${rank === 1 ? 'Gewonnen.' : `Platz ${rank}`}</div>${renderPodium(s)}`;
+  }
+});
+
+// ---------- Der Dümmste fliegt ----------
+let dgPick = new Set(), dgPickKey = '';
+function renderDGP(s) { // Große Runde: tippen, falsche Antworten sehen, mehrere wählen
+  const d = s.d, me = s.me.teamId, out = (d.lives[me] ?? 0) === 0, key = `${d.round}:${d.n}`, inp = document.getElementById('dgIn');
+  if (s.state === 'dgplay' && inp && inp.dataset.k === key && !d.mine) { const c = document.getElementById('dgCnt'); if (c) c.textContent = `${d.answered.length} von ${d.alive.length} haben geantwortet`; return; } // beim Tippen nicht neu zeichnen
+  if (s.state === 'dgcheck' && inp && inp.dataset.k === key && inp.value.trim()) socket.emit('player:dAns', inp.value); // Zeit um, bevor abgeschickt wurde → zählt trotzdem
+  let h = '';
+  if (s.state === 'dgplay') h = `<div class="eyebrow">Frage ${d.n} von ${d.nq}</div>${d.question?.media && !/youtu|\.(mp3|wav|ogg|m4a)/i.test(d.question.media) ? mediaHtml(d.question.media) : ''}<div class="qtext">${esc(d.question?.text || '')}</div>${timerHtml()}
+    ${out ? '<p class="muted">Du bist raus – abstimmen darfst du nachher trotzdem.</p>' : d.mine ? `<div class="eyebrow">Deine Antwort</div><div class="answerbox">${esc(d.mine.t)}</div>`
+      : `${d.question?.options ? `<div class="dg-vote">${d.question.options.map((o) => `<button data-dgo="${esc(o)}"><div><b>${esc(o)}</b></div></button>`).join('')}</div>` : `<form class="form" id="dgF" style="max-width:460px"><input id="dgIn" data-k="${key}" maxlength="60" autocomplete="off" placeholder="Deine Antwort"><button class="primary">${icon('send')}Abschicken</button></form>`}<p class="muted">Nichts antworten zählt als falsch.</p>`}
+    <p class="muted" id="dgCnt">${d.answered.length} von ${d.alive.length} haben geantwortet</p>`;
+  else if (s.state === 'dgcheck') h = `<div class="qtext">${esc(d.question?.text || '')}</div>${d.mine && !d.mine.none ? `<div class="eyebrow">Deine Antwort</div><div class="answerbox">${esc(d.mine.t)}</div>` : ''}<p class="muted">Der Gamemaster schaut sich die Antworten an …</p>`;
+  else if (s.state === 'dgshow') h = `${d.mine ? `<div class="big ${d.mine.ok ? 'win' : 'lose'}">${d.mine.ok ? 'Richtig!' : 'Falsch'}</div>` : ''}${renderDG(s, { me: true })}`;
+  else if (s.state === 'dvote') {
+    const k = `${s.pin}:${d.round}:${d.runoff ? 's' : ''}:${s.night?.games?.length || 0}`; if (dgPickKey !== k) { dgPickKey = k; dgPick = new Set(); }
+    const can = d.cands.filter((id) => id !== me && teamById(s, id)), need = Math.min(d.need, can.length), v = d.myVote;
+    h = v ? `<div class="eyebrow">Deine Stimme${v.length > 1 ? 'n' : ''}</div>${dgWho(s, v)}<p class="muted">${d.voted.length} von ${d.voters.length} haben abgestimmt.</p>`
+      : `<div class="banner"><small>${d.runoff ? 'Gleichstand – Stichwahl' : 'Abstimmung'}${need > 1 ? ` · wähle ${need} aus` : ''}</small>Wer war am dümmsten?</div>${timerHtml()}
+        <div class="dg-vote">${can.map((id) => `<button data-dgv="${id}" class="${dgPick.has(id) ? 'on' : ''}" style="--c:${teamById(s, id).color}"><div>${avatar(teamById(s, id))}<b>${esc(teamById(s, id).name)}</b></div><p>${dgSaid(d.said?.[id])}</p></button>`).join('')}</div>
+        <button class="primary lg" id="dgGo" ${dgPick.size === need ? '' : 'disabled'}>${icon('vote')}${dgPick.size} von ${need} gewählt – abstimmen</button>`;
+  } else {
+    const L = d.losers || [];
+    h = s.state === 'dresult' && L.includes(me) ? `<div class="big lose">${out ? 'Du fliegst raus' : 'Du verlierst ein Leben'}</div>` : '';
+    h += renderDG(s, { me: true });
+    if (s.state === 'dready') h += '<p class="muted">Gleich kommt die erste Frage – alle tippen gleichzeitig.</p>';
+  }
+  main.innerHTML = h;
+  const i2 = document.getElementById('dgIn'); if (i2) i2.focus({ preventScroll: true });
+  document.getElementById('dgF')?.addEventListener('submit', (e) => { e.preventDefault(); const t = document.getElementById('dgIn').value.trim(); if (t) { navigator.vibrate?.(30); socket.emit('player:dAns', t); } });
+  main.querySelectorAll('[data-dgo]').forEach((b) => (b.onclick = () => socket.emit('player:dAns', b.dataset.dgo)));
+  main.querySelectorAll('[data-dgv]').forEach((b) => (b.onclick = () => { const id = b.dataset.dgv, need = Math.min(d.need, d.cands.filter((x) => x !== me && teamById(s, x)).length); navigator.vibrate?.(20); if (dgPick.has(id)) dgPick.delete(id); else { if (dgPick.size >= need) dgPick.delete([...dgPick][0]); dgPick.add(id); } renderDGP(lastS || s); fitPlayer(); }));
+  document.getElementById('dgGo')?.addEventListener('click', () => socket.emit('player:vote', [...dgPick]));
+}
+function renderD(s) {
+  if (s.state !== 'end' && dgOn(s) && !(s.d.fin && s.state === 'dresult')) return renderDGP(s);
+  const d = s.d, me = s.me.teamId, out = (d.lives[me] ?? 0) === 0;
+  const T = (id) => teamById(s, id);
+  let h = '';
+  if (s.state === 'dready') h = `<div class="banner"><small>Der Dümmste fliegt</small>Runde ${d.round + 1}</div><p class="muted">Gleich geht es los – pass auf, wann du dran bist.</p>`;
+  else if (s.state === 'dround') {
+    const mine = d.turn === me;
+    const tt = T(d.turn);
+    h = `${mine ? '<div class="big win">Du bist dran!</div>' : `<div class="dturn"><span class="eyebrow">Dran ist</span><div class="buzzed" style="--c:${tt?.color}">${avatar(tt)}<span>${esc(tt?.name || '')}</span></div></div>`}
+      ${d.question ? `<div class="qtext">${esc(d.question.text)}</div>` : ''}${d.overtime ? `<div class="overtime">${icon('timer-off')}Zeit um – letzte Frage, dann Abstimmung</div>` : timerHtml()}
+      ${mine ? '<p class="muted">Antworte laut – der Gamemaster bewertet.</p>' : ''}`;
+  } else if (s.state === 'dvote') {
+    if (out && !s.d.big && !d.runoff) h = '<div class="big">Du bist raus</div><p class="muted">Die anderen stimmen gerade ab.</p>';
+    else if (d.myVote) h = `<div class="eyebrow">Deine Stimme</div><div class="answerbox">${esc(T(d.myVote)?.name || '')}</div><p class="muted">${d.voted.length} von ${(d.voters || d.alive).length} haben abgestimmt.</p>`;
+    else h = `<div class="banner"><small>${d.runoff ? 'Gleichstand – Stichwahl' : 'Abstimmung'}</small>Wer war am dümmsten?</div>${d.runoff ? timerHtml() : ''}
+      <div class="votes">${(d.runoff ? d.cands : d.alive).filter((id) => T(id)).filter((id) => id !== me).map((id) => { const t = T(id), st = d.stats[id] || { right: 0, wrong: 0 };
+        return `<button data-vote="${id}" style="--c:${t?.color}"><span class="vn">${esc(t?.name)}</span><span class="vs"><span class="r">${icon('check')}${st.right}</span><span class="w">${icon('x')}${st.wrong}</span></span></button>`; }).join('')}</div>`;
+  } else if (s.state === 'dtie') h = `<div class="banner"><small>Stichwahl</small>Wieder Gleichstand</div><p class="muted">Der Gamemaster entscheidet.</p>`;
+  else if (s.state === 'dresult') {
+    const t = T(d.loser), gone = (d.lives[d.loser] ?? 0) === 0;
+    h = d.loser === me ? `<div class="big lose">${gone ? 'Du fliegst raus' : 'Du verlierst ein Leben'}</div>` : `<div class="eyebrow">${gone ? 'Raus ist' : 'Ein Leben verliert'}</div><div class="big">${esc(t?.name || '')}</div>`;
+    if (d.tally) h += `<p class="muted">${d.tally[me] ?? 0} Stimme${(d.tally[me] ?? 0) === 1 ? '' : 'n'} gegen dich</p>`;
+  } else if (s.state === 'end') h = renderDStage(s);
+  if (['dvote', 'dtie', 'dresult'].includes(s.state)) h += renderWrong(s, { compact: true });
+  main.innerHTML = h + renderLives(s, { meTeam: me });
+  main.querySelectorAll('[data-vote]').forEach((b) => (b.onclick = () => { navigator.vibrate?.(40); socket.emit('player:vote', b.dataset.vote); }));
+}
+
+// ---------- Quiznacht ----------
+let nJokerPick = null;
+let betPick = false, betStake = 1;
+let chalPick = false;
+function renderNightP(s) {
+  const n = s.night, me = n.standings.find((x) => x.pid === s.me.id);
+  if (avOpen && s.state === 'nlobby') {
+    main.innerHTML = `<div class="eyebrow">Dein Avatar</div>${avEditorHtml()}`;
+    bindAvEditor(main, () => { socket.emit('player:avatar', myAv); devSync(session?.pin, lastS?.me?.name); renderLobbyAgain(); });
+    return;
+  }
+  const head = `<div class="eyebrow">${esc(n.title)}</div>`;
+  if (s.state === 'nguess') {
+    const gq = n.guess, unit = gq.unit ? ` ${esc(gq.unit)}` : '';
+    if (document.activeElement?.id === 'gIn' && !gq.revealed) return; // beim Tippen nicht neu zeichnen
+    const win = gq.winners?.some((w) => w.pid === s.me.id);
+    main.innerHTML = `${head}<div class="eyebrow">Schätzfrage · am nächsten dran = +3</div><div class="qtext">${esc(gq.q)}</div>
+      ${gq.revealed ? `<div class="big">${fmtNum(gq.a, !gq.unit)}${unit}</div><p class="muted">Dein Tipp: <b>${gq.mine != null ? fmtNum(gq.mine, !gq.unit) + unit : '–'}</b></p>${win ? '<div class="big win">Am nächsten dran! +3</div>' : gq.winners?.length ? `<p class="muted">Am nächsten: <b>${gq.winners.map((w) => esc(w.name)).join(', ')}</b></p>` : ''}`
+        : gq.mine != null ? `<div class="eyebrow">Dein Tipp</div><div class="answerbox">${fmtNum(gq.mine, !gq.unit)}${unit}</div><p class="muted">Abgegeben – warte auf die anderen.</p>`
+        : `<form class="form" id="gF" style="max-width:340px"><input id="gIn" inputmode="decimal" autocomplete="off" placeholder="Deine Zahl${unit ? ' (' + esc(gq.unit) + ')' : ''}"><button class="primary">${icon('send')}Tipp abgeben</button></form><p class="muted">Abgegeben ist abgegeben – ändern geht nicht mehr.</p>`}`;
+    document.getElementById('gF')?.addEventListener('submit', (e) => { e.preventDefault(); const v = document.getElementById('gIn').value.trim(); if (v) { socket.emit('player:nightGuess', v); document.getElementById('gIn').blur(); } });
+    return;
+  }
+  if (s.state === 'nchal') {
+    const d = n.duel, mine = d && [d.a, d.b].includes(s.me.id);
+    main.innerHTML = `${head}${chalStageHtml(s, { role: mine ? 'duel' : 'watch', me: s.me.id })}${mine || d?.res ? '' : '<p class="muted">Du schaust zu – nur die beiden antworten.</p>'}`;
+    main.querySelectorAll('[data-chal]').forEach((b) => (b.onclick = () => { navigator.vibrate?.(40); socket.emit('player:nightChalAnswer', Number(b.dataset.chal)); }));
+    return;
+  }
+  if (s.state === 'nfinal') {
+    const m = n.mvp;
+    if (m && !m.done) { // Spieler des Abends: je Kategorie eine Stimme, nicht für sich selbst
+      const others = n.standings.filter((x) => x.pid !== s.me.id && (!x.bot || s.botTest));
+      main.innerHTML = `${head}<div class="big">Wer war's?</div><p class="muted" style="margin:0 0 8px">Je eine Stimme pro Kategorie – für dich selbst geht nicht.</p>
+        <div class="nmvpv">${m.cats.map(([k, t, ic]) => `<div class="nmvpc"><div class="eyebrow">${icon(ic)} ${esc(t)}</div>${m.mine[k] ? `<div class="answerbox">${esc(n.standings.find((x) => x.pid === m.mine[k])?.name || '')}</div>`
+          : `<div class="njtargets">${others.map((x) => `<button data-mvp="${k}" data-mt="${x.pid}">${nAv(x)}${nNm(x)}</button>`).join('')}</div>`}</div>`).join('')}</div>`;
+      main.querySelectorAll('[data-mvp]').forEach((b) => (b.onclick = () => { navigator.vibrate?.(30); socket.emit('player:nightMvp', { cat: b.dataset.mvp, target: b.dataset.mt }); }));
+      return;
+    }
+    main.innerHTML = renderNightFinal(s); return;
+  }
+  if (s.state === 'nshow') {
+    const r = n.games[n.lastShow?.game]?.rows.find((x) => x.pid === s.me.id);
+    main.innerHTML = `${head}<div class="big">Zwischenstand</div>${r ? `<p class="muted" style="margin:0">Letztes Spiel: <b>${r.place}. Platz</b> → <b class="win">+${r.pts}</b></p>` : ''}
+      <div class="mybig">Platz <b>${me?.rank ?? '–'}</b> · ${me?.pts ?? 0} Punkte</div>${n.dare ? `<div class="npanel">${dareHtml(n)}${dareAskHtml(n, s.me.id)}</div>` : ''}${renderNightTable(s, { me: s.me.id, compact: true })}`;
+    main.querySelectorAll('[data-dare]').forEach((b) => (b.onclick = () => socket.emit('player:nightDareAns', b.dataset.dare)));
+    return;
+  }
+  const picker = n.picker?.includes(s.me.id);
+  const pick = picker ? `<div class="npick"><div class="big win">${n.champPick ? 'Wunschrecht!' : 'Du darfst wählen!'}</div><p class="muted" style="margin:0 0 8px">${n.champPick ? 'Als Sieger der letzten Quiznacht suchst du die erste Spielart aus – die Fragen wählt der Gamemaster.' : 'Als Letzter suchst du die nächste Spielart aus – die Fragen wählt der Gamemaster.'}</p>
+      <div class="ntypes">${Object.entries(NIGHT_TYPES).map(([k, [name, ic]]) => `<button class="ntype ${n.wish?.type === k ? 'sel' : ''}" data-wish="${k}">${icon(ic)}<b>${name}</b></button>`).join('')}</div></div>`
+    : n.wish ? `<p class="muted"><b>${esc(n.wish.name)}</b> wünscht sich <b>${esc(NIGHT_TYPES[n.wish.type]?.[0] || '')}</b>.</p>` : '<p class="muted">Der Gamemaster wählt das nächste Spiel.</p>';
+  // Abend-Joker: einmal pro Abend, vor einem Spiel – Duell/Wette brauchen ein Ziel, Wunschspiel eine Spielart
+  let jk = '';
+  if (n.opts.jokers) {
+    const used = n.jokers?.[s.me.id] || [], mine = (n.pending || []).find((j) => j.pid === s.me.id);
+    if (nJokerPick) {
+      const [name, ic, desc] = N_JOKER[nJokerPick];
+      jk = `<div class="njk"><div class="eyebrow">${icon(ic)} ${name}</div><p class="muted" style="margin:2px 0 8px">${desc}</p>${nJokerPick === 'wish'
+        ? `<div class="ntypes">${Object.entries(NIGHT_TYPES).map(([k, [nm, ic2]]) => `<button class="ntype" data-jt="${k}">${icon(ic2)}<b>${nm}</b></button>`).join('')}</div>`
+        : `<div class="njtargets">${n.standings.filter((x) => nJokerPick === 'bet' || x.pid !== s.me.id).map((x) => `<button data-jp="${x.pid}">${nAv(x)}${nNm(x)}</button>`).join('')}</div>`}
+        <button class="ghost sm" id="njBack" style="margin-top:8px">${icon('chevron-left')}Zurück</button></div>`;
+    } else if (mine) jk = `<div class="njk on"><div class="eyebrow">Dein Joker fürs nächste Spiel</div><b>${icon(N_JOKER[mine.kind][1])} ${N_JOKER[mine.kind][0]}${mine.targetName ? ` → ${esc(mine.targetName)}` : mine.type ? ` → ${esc(NIGHT_TYPES[mine.type][0])}` : ''}</b><button class="ghost sm" id="njCancel">${icon('undo-2')}Zurücknehmen</button></div>`;
+    else jk = `<div class="njk"><div class="eyebrow">Deine Abend-Joker</div><div class="njrow">${Object.entries(N_JOKER).map(([k, [name, ic]]) => `<button class="pjk ${used.includes(k) ? 'used' : ''}" data-nj="${k}" ${used.includes(k) ? 'disabled' : ''}>${icon(ic)}<b>${name}</b></button>`).join('')}</div><p class="subtle" style="margin:6px 0 0;font-size:.78rem">Jeder einmal pro Abend · einer pro Spiel</p></div>`;
+  }
+  // Abstimmung über die nächste Spielart
+  const v = n.vote;
+  const vote = v && !v.done ? (v.mine ? `<div class="npanel"><small>${icon('vote')} Deine Stimme</small><b>${esc(NIGHT_TYPES[v.mine]?.[0] || '')}</b></div>`
+      : `<div class="npick"><div class="big win">Abstimmung!</div><p class="muted" style="margin:0 0 8px">Was spielen wir als Nächstes?</p><div class="ntypes">${v.opts.map((k) => `<button class="ntype" data-vote="${k}">${icon(NIGHT_TYPES[k]?.[1] || 'star')}<b>${esc(NIGHT_TYPES[k]?.[0] || k)}</b></button>`).join('')}</div></div>`)
+    : v?.done ? `<div class="npanel">${nightVoteHtml(n)}</div>` : '';
+  // Sieg-Wette: 1–3 Abend-Punkte auf den Sieger des nächsten Spiels
+  const myBet = (n.bets || []).find((b) => b.pid === s.me.id);
+  const bet = n.current ? '' : betPick ? `<div class="njk"><div class="eyebrow">${icon('coins')} Sieg-Wette</div><p class="muted" style="margin:2px 0 6px">Wer gewinnt das nächste Spiel? Richtig = doppelter Einsatz dazu, falsch = Einsatz weg.</p>
+        <div class="seg" id="betStake">${[1, 2, 3].map((x) => `<button class="${betStake === x ? 'sel' : ''}" data-bs="${x}">${x} Punkt${x > 1 ? 'e' : ''}</button>`).join('')}</div>
+        <div class="njtargets" style="margin-top:8px">${n.standings.filter((x) => !x.bot || s.botTest).map((x) => `<button data-bt="${x.pid}">${nAv(x)}${nNm(x)}</button>`).join('')}</div>
+        <button class="ghost sm" id="betBack" style="margin-top:8px">${icon('chevron-left')}Zurück</button></div>`
+    : myBet ? `<div class="njk on"><div class="eyebrow">Deine Sieg-Wette</div><b>${icon('coins')} ${myBet.stake} auf ${esc(myBet.targetName)}</b> <button class="ghost sm" id="betOff">${icon('x')}Zurücknehmen</button></div>`
+    : n.standings.length > 1 ? `<button class="ghost" id="betOpen">${icon('coins')}Sieg-Wette abschließen</button>` : '';
+  // geheimer Auftrag, Finalrunde, Herausforderungen, Rivale
+  const dare = n.dare ? `<div class="npanel">${dareHtml(n)}${dareAskHtml(n, s.me.id)}</div>` : '';
+  const mis = n.mission ? `<div class="nmission ${n.mission.done ? 'ok' : ''}"><small>${icon('scroll-text')} Dein geheimer Auftrag${n.mission.done ? ' · erfüllt!' : ' · nur du siehst ihn'}</small><b>${esc(n.mission.t)}</b></div>` : '';
+  const al = n.allin;
+  const allin = al?.open ? `<div class="njk on"><div class="eyebrow">${icon('flame')} Finalrunde · Alles oder nichts</div><p class="muted" style="margin:2px 0 6px">Setz verdeckt einen Teil deiner Punkte: Sieger des nächsten Spiels +Einsatz, obere Hälfte ±0, untere Hälfte −Einsatz.</p>
+      <div class="seg">${[...new Set([0, Math.floor((me?.pts || 0) / 4), Math.floor((me?.pts || 0) / 2), me?.pts || 0])].filter((x) => x >= 0).map((x) => `<button class="${(al.mine ?? 0) === x ? 'sel' : ''}" data-stake="${x}">${x === 0 ? 'Nichts' : x === (me?.pts || 0) ? `Alles (${x})` : x}</button>`).join('')}</div></div>`
+    : al?.locked && !al.done ? `<div class="npanel">${allinHtml(n)}</div>` : '';
+  const others = n.standings.filter((x) => x.pid !== s.me.id && (!x.bot || s.botTest));
+  const inChal = (n.chals || []).find((c) => c.b === s.me.id && c.ok == null), myChal = (n.chals || []).find((c) => c.a === s.me.id || (c.b === s.me.id && c.ok));
+  const chal = n.current ? '' : inChal ? `<div class="npick"><div class="big win">${esc(inChal.aName)} fordert dich heraus!</div><p class="muted" style="margin:0 0 8px">Eine Frage – wer schneller richtig antwortet, klaut dem anderen 3 Punkte.</p><div class="row" style="gap:8px"><button class="primary" data-chans="1">${icon('swords')}Annehmen</button><button class="ghost" data-chans="0">${icon('x')}Ablehnen</button></div></div>`
+    : myChal ? `<div class="njk on"><div class="eyebrow">${icon('swords')} Herausforderung</div><b>${esc(myChal.aName)} gegen ${esc(myChal.bName)}</b><p class="muted" style="margin:4px 0 0">${myChal.ok ? 'Angenommen – der Gamemaster startet das Duell.' : 'Wartet auf Antwort …'}</p>${myChal.a === s.me.id && !myChal.ok ? `<button class="ghost sm" id="chalOff">${icon('x')}Zurückziehen</button>` : ''}</div>`
+    : chalPick ? `<div class="njk"><div class="eyebrow">${icon('swords')} Wen forderst du heraus?</div><div class="njtargets">${others.map((x) => `<button data-chalt="${x.pid}">${nAv(x)}${nNm(x)}</button>`).join('')}</div><button class="ghost sm" id="chalBack" style="margin-top:8px">${icon('chevron-left')}Zurück</button></div>`
+    : others.length ? `<button class="ghost" id="chalOpen">${icon('swords')}Jemanden herausfordern</button>` : '';
+  const riv = n.rivals?.find((r) => r.pid === s.me.id);
+  const rival = riv ? `<div class="npanel"><small>${icon('swords')} Dein Rivale · wer am Ende vorne liegt: +3</small><div class="nnextv">${esc(riv.rivalName)}</div></div>` : '';
+  main.innerHTML = `${head}<button type="button" class="avpick big" id="avOpen">${avatar({ av: myAv, pvl: s.me?.pvl, color: 'var(--accent)' }, 'xl')}<span>Avatar ändern</span></button>
+    ${n.games.length ? `<div class="mybig">Platz <b>${me?.rank ?? '–'}</b> · ${me?.pts ?? 0} Punkte</div>` : '<div class="big">Du bist dabei.</div>'}${n.evNext ? `<div class="npanel"><small>Ereignis fürs nächste Spiel</small>${nightEvHtml(n)}</div>` : ''}<div class="nlp"><div class="nlp-l">${dare}${mis}${allin}${vote}${v && !v.done ? '' : pick}${chal || bet ? `<div class="nlp-acts">${chal}${bet}</div>` : ''}${jk}</div><div class="nlp-r">${rival}${renderNightTable(s, { me: s.me.id, compact: true })}</div></div>`;
+  main.querySelectorAll('[data-dare]').forEach((b) => (b.onclick = () => socket.emit('player:nightDareAns', b.dataset.dare)));
+  main.querySelectorAll('[data-stake]').forEach((b) => (b.onclick = () => socket.emit('player:nightStake', Number(b.dataset.stake))));
+  main.querySelectorAll('[data-chans]').forEach((b) => (b.onclick = () => socket.emit('player:nightChalAns', { id: inChal.id, ok: b.dataset.chans === '1' })));
+  main.querySelectorAll('[data-chalt]').forEach((b) => (b.onclick = () => { chalPick = false; socket.emit('player:nightChal', { target: b.dataset.chalt }); }));
+  document.getElementById('chalOpen')?.addEventListener('click', () => { chalPick = true; renderLobbyAgain(); });
+  document.getElementById('chalBack')?.addEventListener('click', () => { chalPick = false; renderLobbyAgain(); });
+  document.getElementById('chalOff')?.addEventListener('click', () => socket.emit('player:nightChal', { cancel: true }));
+  main.querySelectorAll('[data-nj]').forEach((b) => (b.onclick = () => { const k = b.dataset.nj; if (k === 'double' || k === 'shield') socket.emit('player:nightJoker', { kind: k }); else { nJokerPick = k; renderLobbyAgain(); } }));
+  main.querySelectorAll('[data-jp]').forEach((b) => (b.onclick = () => { socket.emit('player:nightJoker', { kind: nJokerPick, target: b.dataset.jp }); nJokerPick = null; }));
+  main.querySelectorAll('[data-jt]').forEach((b) => (b.onclick = () => { socket.emit('player:nightJoker', { kind: 'wish', type: b.dataset.jt }); nJokerPick = null; }));
+  document.getElementById('njBack')?.addEventListener('click', () => { nJokerPick = null; renderLobbyAgain(); });
+  document.getElementById('njCancel')?.addEventListener('click', () => socket.emit('player:nightJokerCancel'));
+  document.getElementById('avOpen')?.addEventListener('click', () => { avOpen = true; renderLobbyAgain(); });
+  main.querySelectorAll('[data-vote]').forEach((b) => (b.onclick = () => { navigator.vibrate?.(40); socket.emit('player:nightVote', b.dataset.vote); }));
+  document.getElementById('betOpen')?.addEventListener('click', () => { betPick = true; renderLobbyAgain(); });
+  document.getElementById('betBack')?.addEventListener('click', () => { betPick = false; renderLobbyAgain(); });
+  document.getElementById('betOff')?.addEventListener('click', () => socket.emit('player:nightBet', { target: null }));
+  main.querySelectorAll('[data-bs]').forEach((b) => (b.onclick = () => { betStake = Number(b.dataset.bs); renderLobbyAgain(); }));
+  main.querySelectorAll('[data-bt]').forEach((b) => (b.onclick = () => { socket.emit('player:nightBet', { target: b.dataset.bt, stake: betStake }); betPick = false; }));
+  main.querySelectorAll('[data-wish]').forEach((b) => (b.onclick = () => { navigator.vibrate?.(40); socket.emit('player:nightWish', b.dataset.wish); }));
+}
+
+// ---------- Top 100 ----------
+function renderT(s) {
+  const t = s.t, me = s.me.teamId, mine = teamById(s, me);
+  if (s.state === 'end' || !t) { main.innerHTML = `<div class="banner"><small>Top 100</small>Endstand</div>${renderPodium(s)}`; return; }
+  const meta = `<div class="meta">${esc(t.title)}<span class="pts">Spiel ${t.round + 1}/${t.rounds}</span></div>`;
+  const stats = `<div class="t-me"><span>${s.settings.solo ? 'Deine' : 'Eure'} Runde: <b>${t.pts[me] ?? 0}</b> Punkte</span><span>Versuche: <b>${t.left[me] ?? 0}</b>/${t.tries}</span></div>`;
+  if (s.state === 'tready') { main.innerHTML = `${meta}<div class="big">Gleich geht's los</div><p class="muted">Nennt Begriffe aus der Liste „${esc(t.title)}“. Platz 1 = 1 Punkt … Platz 100 = 100 Punkte – je weiter hinten, desto besser.</p>${stats}`; return; }
+  if (s.state === 'tresult' || s.state === 'tend') {
+    const r = t.result?.find((x) => x.tid === me);
+    main.innerHTML = `${meta}<div class="big">${s.state === 'tend' ? 'Runde vorbei' : r ? `${r.place}. Platz · +${r.award}` : 'Ergebnis'}</div>${stats}${tLastHtml(s)}`;
+    return;
+  }
+  if (t.myTurn && t.input !== 'player') {
+    main.innerHTML = `${meta}<div class="big win">${s.settings.solo ? 'Du bist' : 'Ihr seid'} dran!</div><p class="muted" style="font-size:1.1rem">Sagt eure Antwort <b>laut</b> – der Gamemaster trägt sie ein.</p>${stats}${tLastHtml(s)}`;
+    return;
+  }
+  if (t.myTurn) {
+    if (document.activeElement?.id === 'tIn') return; // beim Tippen nicht neu zeichnen
+    main.innerHTML = `${meta}<div class="big win">${s.settings.solo ? 'Du bist' : 'Ihr seid'} dran!</div>
+      <form class="form" id="tF" style="max-width:420px"><input id="tIn" maxlength="60" autocomplete="off" placeholder="Begriff eintippen …"><button class="primary">${icon('send')}Abschicken</button></form>${stats}${tLastHtml(s)}`;
+    const inp = document.getElementById('tIn'); if (!['tcIn', 'chatFree'].includes(document.activeElement?.id)) inp.focus();
+    document.getElementById('tF').onsubmit = (e) => { e.preventDefault(); const v = inp.value.trim(); if (v) { navigator.vibrate?.(50); socket.emit('player:tAnswer', v); inp.value = ''; inp.blur(); } };
+    return;
+  }
+  const turn = teamById(s, t.turn);
+  main.innerHTML = `${meta}<div class="big">${esc(turn?.name || '')} ist dran</div><p class="muted">${!s.settings.solo && mine ? `Ihr seid <b style="color:${mine.color}">${esc(mine.name)}</b> – überlegt schon mal.` : 'Überleg dir schon mal was.'}</p>${stats}${tLastHtml(s)}`;
+}
+
+// ---------- Song erraten ----------
+let sSugT = null, sSugQ = '';
+function renderS(s) {
+  const x = s.s, me = x?.mine;
+  if (s.state === 'end' || !x) { main.innerHTML = `<div class="banner"><small>Song erraten</small>Endstand</div>${renderPodium(s)}`; return; }
+  const meta = `<div class="meta">Song ${x.idx + 1}/${x.total}<span class="pts">${s.state === 'splay' ? `Stufe ${x.stage} · ${x.pts} Pkt` : 'Song erraten'}</span></div>`;
+  if (s.state === 'sready') { main.innerHTML = `${meta}<div class="big">Song kommt gleich</div><p class="muted">Hör gut hin: Erst 0,1 Sekunden, dann immer mehr. Je früher du einloggst, desto mehr Punkte – falsch kostet aber genauso viel.</p>`; return; }
+  if (s.state === 'sshow') {
+    const d = x.delta?.[s.me.id];
+    main.innerHTML = `${meta}<div class="big ${d > 0 ? 'win' : ''}">${me ? (d > 0 ? `Richtig! +${d}` : `Leider falsch ${d}`) : 'Nicht eingeloggt'}</div>
+      <div class="s-sol" style="max-width:460px">${x.answer?.cover ? `<img src="${esc(x.answer.cover)}" alt="" style="width:80px;height:80px">` : ''}<div><small>Lösung</small><b style="font-size:1.6rem">${esc(x.answer?.title || '')}</b><span style="font-size:1rem">${esc(x.answer?.artist || '')}</span></div></div>
+      ${me ? `<p class="muted" style="margin:0">Du hattest: <b>${esc(me.text)}</b> (Stufe ${me.stage})</p>` : ''}`;
+    return;
+  }
+  if (me) { main.innerHTML = `${meta}<div class="big">Eingeloggt</div><div class="s-mine">${icon('lock')} <b>${esc(me.text)}</b><br><span class="muted">Stufe ${me.stage} – bei richtig +${6 - me.stage}, bei falsch −${6 - me.stage}</span></div><p class="muted">Warte auf die Auflösung …</p>`; return; }
+  const lbl = `${icon('lock')}Einloggen (+${x.pts} Pkt)`;
+  if (document.activeElement?.id === 'sIn' || document.activeElement?.dataset?.ssug != null) { // beim Tippen nicht neu zeichnen – nur Punkte anpassen
+    const b = document.getElementById('sGo'); if (b) b.innerHTML = lbl;
+    const mt = main.querySelector('.meta'); if (mt) mt.outerHTML = meta;
+    return;
+  }
+  const keep = document.getElementById('sIn')?.value || '';
+  main.innerHTML = `${meta}<div class="big">Welcher Song?</div>
+    <form class="form" id="sF" style="max-width:460px"><input id="sIn" maxlength="120" autocomplete="off" placeholder="Titel oder Interpret tippen …" value="${esc(keep)}">
+    <div class="s-sugg" id="sSug"></div><button class="primary" id="sGo">${lbl}</button></form>
+    <p class="muted" style="margin:0">Vorschlag antippen oder selbst schreiben. Titel oder Interpret zählt. Mit beidem muss beides stimmen.</p>`;
+  const inp = document.getElementById('sIn'), sug = document.getElementById('sSug');
+  const showSug = (list) => { sug.innerHTML = list.slice(0, 5).map((r, i) => `<button type="button" class="ghost" data-ssug="${i}">${esc(r.title)}<small>${esc(r.artist)}</small></button>`).join('');
+    sug.querySelectorAll('[data-ssug]').forEach((b) => (b.onclick = () => { const r = list[Number(b.dataset.ssug)]; inp.value = `${r.title} – ${r.artist}`; sug.innerHTML = ''; })); };
+  inp.oninput = () => { clearTimeout(sSugT); const q = inp.value.trim(); if (q.length < 2) { sug.innerHTML = ''; return; }
+    sSugT = setTimeout(async () => { sSugQ = q; try { const r = await (await fetch('/api/music/search?p=1&term=' + encodeURIComponent(q))).json(); if (sSugQ === q && Array.isArray(r)) showSug(r); } catch {} }, 300); };
+  document.getElementById('sF').onsubmit = (e) => { e.preventDefault(); const v = inp.value.trim(); if (v) { navigator.vibrate?.(60); inp.blur(); socket.emit('player:sLock', v); } };
+}
+
+// ---------- WLAM ----------
+function renderL(s) {
+  const l = s.l, me = l?.mine;
+  if (s.state === 'end' || !l) { main.innerHTML = `<div class="banner"><small>WLAM</small>Endstand</div>${renderPodium(s)}`; return; }
+  const meta = `<div class="meta">Frage ${l.idx + 1}/${l.total}<span class="pts">WLAM</span></div>`;
+  if (s.state === 'lwait') { main.innerHTML = `${meta}<div class="big">Frage kommt gleich</div><p class="muted">Gleich erfindest du eine Antwort, die alle für die echte halten sollen.</p>`; return; }
+  if (s.state === 'lwrite') {
+    if (document.activeElement?.id === 'lIn') return; // beim Tippen nicht neu zeichnen
+    if (me.fake) { main.innerHTML = `${meta}<div class="qtext">${esc(l.question)}</div><div class="eyebrow">Deine erfundene Antwort</div><div class="answerbox">${esc(me.fake)}</div><p class="muted" style="margin:0">Abgegeben – warte auf die anderen. Sobald alle fertig sind, geht's weiter.</p>${timerHtml()}`; return; }
+    main.innerHTML = `${meta}<div class="qtext">${esc(l.question)}</div>
+      <form class="form" id="lF" style="max-width:460px"><label>Deine erfundene Antwort</label><input id="lIn" maxlength="80" autocomplete="off" placeholder="Klingt echt, ist aber gelogen …" value="${esc(me.fake || '')}">
+      <button class="primary">${icon('send')}Abgeben</button></form><p class="muted" style="margin:0">Abgegeben ist abgegeben – ändern geht nicht mehr.</p>${timerHtml()}`;
+    document.getElementById('lF').onsubmit = (e) => { e.preventDefault(); const v = document.getElementById('lIn').value.trim(); if (v) { navigator.vibrate?.(40); socket.emit('player:lFake', v); document.getElementById('lIn').blur(); } };
+    return;
+  }
+  const head = `${meta}<div class="qtext">${esc(l.question)}</div>${me.tooRight ? '<p class="muted" style="margin:0">Deine Antwort war zu nah an der richtigen – sie zählt diesmal nicht.</p>' : ''}`;
+  if (s.state === 'lreveal') {
+    main.innerHTML = `${head}<div class="plist">${l.list.map((e) => `<div class="popt ${e.mine ? 'sel' : ''}"><span>${esc(e.text)}</span>${e.mine ? '<small>deine</small>' : ''}</div>`).join('')}</div><p class="muted">Hör zu – gleich wird abgestimmt.</p>`;
+    return;
+  }
+  if (s.state === 'lvote') {
+    main.innerHTML = `${head}<div class="eyebrow">Welche Antwort ist die echte?</div><div class="plist">${l.list.map((e) => `<button class="popt ${me.vote === e.id ? 'sel' : ''}" data-lv="${e.id}" ${e.mine || (me.vote && me.vote !== e.id) ? 'disabled' : ''}><span>${esc(e.text)}</span>${e.mine ? '<small>deine</small>' : ''}</button>`).join('')}</div>
+      ${me.vote ? '<p class="muted" style="margin:0">Gewählt – warte auf die anderen.</p>' : ''}`;
+    if (!me.vote) main.querySelectorAll('[data-lv]').forEach((b) => (b.onclick = () => { navigator.vibrate?.(40); socket.emit('player:lVote', b.dataset.lv); }));
+    return;
+  }
+  const d = l.delta?.[s.me.id] || 0;
+  main.innerHTML = `${head}<div class="plist">${l.list.map((e) => `<div class="popt ${e.correct ? 'right' : ''} ${me.vote === e.id && e.correct === false ? 'bad' : ''}"><span>${esc(e.text)}${e.authors && !e.correct ? `<small class="lby"> – von ${e.authors.map((a) => esc(a.name)).join(', ')}</small>` : ''}</span>${me.vote === e.id ? '<small>dein Tipp</small>' : e.mine ? '<small>deine</small>' : ''}</div>`).join('')}</div>
+    ${l.delta ? `<div class="big ${d ? 'win' : ''}">${d ? `+${d} Punkt${d === 1 ? '' : 'e'}` : 'Diesmal 0 Punkte'}</div>` : '<p class="muted">Der Gamemaster deckt auf, von wem die Antworten sind …</p>'}`;
+}
+
+// ---------- Wer wird Millionär ----------
+let mSel = { key: '', choice: null }, mLast = null;
+// ---------- Stadt-Land-Fluss ----------
+// Eingabefelder bleiben stehen (sonst wäre beim Neuzeichnen das Getippte weg) – nur der Status wird aktualisiert.
+let fKey = '', fDraft = [];
+function renderF(s) {
+  const f = s.f, me = f?.mine;
+  if (s.state === 'end' || !f) { fKey = ''; main.innerHTML = `<div class="banner"><small>Stadt-Land-Fluss</small>Endstand</div>${renderPodium(s)}`; return; }
+  const meta = `<div class="meta">Runde ${f.r + 1}/${f.rounds}<span class="pts">Stadt-Land-Fluss</span></div>`;
+  if (s.state === 'fspin') {
+    fKey = ''; fSpinSync(s);
+    const mine = f.spin.by === s.me.id;
+    main.innerHTML = `${meta}<div class="fp-spin"><div class="fp-letter spin" data-fspin>${esc(f.spin.pool[0])}</div>
+      ${mine ? `<button class="primary lg fp-spinb" id="fSpinB">${icon('hand')}Stopp!</button><p class="muted" style="margin:0">Du bestimmst den Buchstaben – drück, wann du willst${matchMedia('(pointer: fine)').matches ? ' (oder Leertaste)' : ''}.</p>` : `<p class="muted" style="margin:0"><b>${esc(f.spin.byName)}</b> stoppt den Buchstaben …</p>`}</div>`;
+    document.getElementById('fSpinB')?.addEventListener('click', fSpinPress);
+    return;
+  }
+  if (s.state === 'fready') { fKey = ''; main.innerHTML = `${meta}<div class="big">Gleich wird gedreht</div><div class="f-cats">${f.cats.map((c) => `<span>${esc(c)}</span>`).join('')}</div><p class="muted">Zu jeder Kategorie ein Wort mit dem Buchstaben. Wer alles hat, drückt „Stopp“ – dann haben alle noch ${f.grace} Sekunden.</p>`; return; }
+  if (s.state === 'fplay') {
+    const key = `${s.pin}:${f.r}:${f.letter}`;
+    if (fKey !== key) {
+      fKey = key; fDraft = me.ans.slice();
+      main.innerHTML = `<div class="fp-head"><div class="fp-letter">${esc(f.letter)}</div><div class="fp-st" id="fSt"></div></div>
+        <form class="fp-form" id="fF" autocomplete="off">${f.cats.map((c, i) => `<label class="fp-row"><span>${esc(c)}</span><input data-fi="${i}" maxlength="40" value="${esc(fDraft[i] || '')}" placeholder="${esc(f.letter)} …" enterkeyhint="next" autocapitalize="sentences"></label>`).join('')}</form>
+        <button class="danger lg fp-stop" id="fStopB">${icon('hand')}Stopp!</button><div id="fTm"></div>`;
+      const send = (i) => socket.emit('player:fSet', { i, text: fDraft[i] });
+      main.querySelectorAll('[data-fi]').forEach((el) => {
+        const i = Number(el.dataset.fi);
+        el.oninput = () => { fDraft[i] = el.value; clearTimeout(el._t); el._t = setTimeout(() => send(i), 300); fStatus(lastS); };
+        el.onblur = () => send(i);
+        el.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); send(i); const nx = main.querySelector(`[data-fi="${i + 1}"]`); if (nx) nx.focus(); else el.blur(); } };
+      });
+      document.getElementById('fF').onsubmit = (e) => e.preventDefault();
+      document.getElementById('fStopB').onclick = () => { if (!f.cats.every((_, i) => (fDraft[i] || '').trim())) return; navigator.vibrate?.([60, 40, 60]); socket.emit('player:fStop', fDraft); };
+    }
+    fStatus(s);
+    return;
+  }
+  fKey = '';
+  // Prüfen / Punkte: Antworten der anderen je Kategorie, Einspruch per Tippen
+  const mineP = f.players.find((p) => p.id === s.me.id), show = s.state === 'fshow';
+  const rows = f.cats.map((c, i) => `<div class="fp-cat"><div class="eyebrow">${esc(c)}</div>${f.players.map((p) => { const a = p.ans?.[i]; if (!a?.t) return '';
+    const mine = p.id === s.me.id;
+    return `<button class="fp-a ${a.ok ? 'ok' : 'bad'} ${mine ? 'mine' : ''} ${a.chalMine ? 'chal' : ''}" ${mine || show ? 'disabled' : `data-fch="${p.id}:${i}"`}><span>${esc(a.t)}</span><small>${mine ? 'du' : esc(p.name)}${!show && a.chalMine ? ' · dein Einspruch' : !show && a.chal ? ` · ${a.chal}× Einspruch` : ''}</small>${show ? `<b>${a.pts}</b>` : ''}</button>`; }).join('')}</div>`).join('');
+  main.innerHTML = `${meta}${show ? `<div class="big ${mineP?.sum ? 'win' : ''}">+${mineP?.sum || 0} Punkte</div>` : `<p class="muted" style="margin:0">Tipp eine Antwort an, wenn sie nicht gelten sollte – der Gamemaster entscheidet.</p>`}<div class="fp-list">${rows}</div>`;
+  main.querySelectorAll('[data-fch]').forEach((b) => (b.onclick = () => { const [pid, i] = b.dataset.fch.split(':'); navigator.vibrate?.(30); socket.emit('player:fChal', { pid, i: Number(i) }); }));
+}
+function fStatus(s) {
+  const f = s?.f; if (!f || s.state !== 'fplay') return;
+  const full = f.cats.every((_, i) => (fDraft[i] || '').trim()), st = document.getElementById('fSt'), b = document.getElementById('fStopB'), tm = document.getElementById('fTm');
+  if (st) st.innerHTML = f.stopBy ? `<b class="fp-alarm">${esc(f.stopBy)} hat Stopp gerufen!</b><small>Noch ${f.grace} Sekunden</small>` : `<small>${f.players.filter((p) => p.filled >= f.cats.length).length} von ${f.players.length} fertig</small>`;
+  if (b) { b.disabled = !full || !!f.stopBy; b.style.display = f.stopBy ? 'none' : ''; }
+  if (tm) tm.innerHTML = timerHtml();
+  if (f.stopBy && fFlushed !== fKey) { fFlushed = fKey; fDraft.forEach((t, i) => socket.emit('player:fSet', { i, text: t })); } // Stopp: alles Getippte sofort schicken
+}
+let fFlushed = '';
+function fSpinPress() { navigator.vibrate?.(80); socket.emit('player:fSpin', fSpinIdx()); const b = document.getElementById('fSpinB'); if (b) b.disabled = true; }
+document.addEventListener('keydown', (e) => { const S = lastS; if (e.code !== 'Space' || !S || !isF(S) || S.state !== 'fspin' || S.f.spin?.by !== S.me?.id || e.target.tagName === 'INPUT') return; e.preventDefault(); fSpinPress(); });
+
+// ---------- Mehr oder weniger ----------
+// Blitzrunde: Frage + 2–4 große Knöpfe, sofort Rückmeldung, nächste Frage kommt direkt
+// ---------- Turnier ----------
+let kKey = null, kBusy = null;
+function renderK(s) {
+  const k = s.k, me = k?.mine || {}, m = k?.match, d = k?.duel;
+  document.getElementById('hScore').innerHTML = `${(teamById(s, s.me.teamId)?.score) ?? 0}<small class="hsub">Duelle</small>`;
+  if (s.state === 'end' || !k) { kKey = null; main.innerHTML = `<div class="banner"><small>Turnier</small>${k?.champ ? `${esc(k.champ)} gewinnt!` : 'Endstand'}</div>${renderPodium(s)}${me.tipPts ? `<p class="muted">Deine richtigen Tipps: <b>${me.tipPts}</b></p>` : ''}`; return; }
+  const meta = `<div class="meta">Turnier · ${k.cur ? kRoundName(k, k.cur.r) : 'Turnierbaum'}<span class="pts">${me.tipPts ? `${me.tipPts} Tipp${me.tipPts === 1 ? '' : 's'} richtig` : `Bis ${k.target}`}</span></div>`;
+  const opp = m && (s.me.id === m.a ? m.bn : m.an);
+  const score = m ? `<div class="kvs kvs-p">${[[m.an, m.ta, m.sa, 'l'], [m.bn, m.tb, m.sb, 'r']].map(([n, t, sc, c]) => `<div class="kv-side ${c}">${avatar(kTeam(s, t, n), 'sm')}<div><b>${esc(n)}</b>${kPips(sc, k.target)}</div></div>`).join('<div class="kv-mid"><b>' + (m ? `${m.sa}<i>:</i>${m.sb}` : '') + '</b></div>')}</div>` : '';
+  const set = (key, html, after) => { if (key && key === kKey && main.querySelector('[data-kkeep]')) return; kKey = key; main.innerHTML = html; after?.(); };
+  if (s.state === 'kbracket') {
+    const mine = k.rounds.flat().filter((x) => x.a === s.me.id || x.b === s.me.id), lastM = mine[mine.length - 1];
+    const out = lastM && lastM.w && lastM.w !== s.me.id;
+    return set(null, `${meta}<div class="big">${out ? 'Ausgeschieden' : 'Turnierbaum'}</div><p class="muted">${out ? 'Du bist raus – aber du kannst weiter tippen, wer die Duelle gewinnt.' : lastM && !lastM.w && !lastM.bye ? `Dein nächstes Duell: gegen <b>${esc(lastM.a === s.me.id ? lastM.bn : lastM.an)}</b>` : 'Warte aufs nächste Duell …'}</p>`);
+  }
+  if (!me.duelist) { // zuschauen + tippen
+    const canTip = s.state === 'kvs' || (s.state !== 'kwin' && d?.n <= 1 && !me.tip);
+    const tipB = [[m.a, m.an, m.ta], [m.b, m.bn, m.tb]].map(([id, n, t]) => `<button class="ghost ${me.tip === id ? 'sel' : ''}" data-ktip="${id}" ${canTip ? '' : 'disabled'}>${avatar(kTeam(s, t, n))}<b>${esc(n)}</b></button>`).join('');
+    const st = s.state === 'kwin' ? `<div class="big ${me.tip === m.w ? 'win' : ''}">${esc(m.w === m.a ? m.an : m.bn)} kommt weiter</div>${me.tip ? `<p class="muted">${me.tip === m.w ? 'Richtig getippt!' : 'Leider falsch getippt.'}</p>` : ''}`
+      : `<p class="muted">${me.tip ? 'Dein Tipp steht. ' : canTip ? 'Wer gewinnt das Duell? Tippe jetzt – richtig getippt = 1 Punkt für „Bester Tipper“.' : 'Tippen geht nur bis zur ersten Frage.'}</p>`;
+    set(null, `${meta}${score}${s.state === 'kq' ? timerHtml() : ''}<div class="ktipbtns">${tipB}</div>${st}`);
+    main.querySelectorAll('[data-ktip]').forEach((b) => (b.onclick = () => { socket.emit('player:kTip', b.dataset.ktip); navigator.vibrate?.(20); }));
+    return;
+  }
+  if (s.state === 'kvs') return set(null, `${meta}<div class="big">Du gegen ${esc(opp)}</div>${score}<p class="muted">Wer zuerst ${k.target} Punkte hat, kommt weiter. Mach dich bereit!</p>`);
+  if (s.state === 'kwin') return set(null, `${meta}<div class="big ${m.w === s.me.id ? 'win' : ''}">${m.w === s.me.id ? 'Weiter!' : 'Ausgeschieden'}</div>${score}`);
+  const [ic, lbl] = K_KIND[d.kind];
+  const head = `${meta}${score}${s.state === 'kq' ? timerHtml() : ''}<div class="kkind">${icon(ic)}<b>${lbl}</b></div>`;
+  if (s.state === 'kqshow') return set(null, `${head}${d.res ? `<div class="big ${d.res.pt === s.me.id ? 'win' : ''}">${d.res.pt === s.me.id ? 'Punkt für dich!' : d.res.pt ? `Punkt für ${esc(opp)}` : 'Kein Punkt'}</div><p class="muted">${esc(d.res.note)}</p>` : ''}`);
+  if (d.kind === 'blitz') {
+    const q = me.bq; if (!q) return set(null, `${head}<p class="muted">Alle Fragen beantwortet!</p>`);
+    const yn = q.options.join('|') === 'Ja|Nein';
+    return set(null, `${head}<div class="bq">${esc(q.text)}</div><div class="bopts ${yn ? 'yn' : ''}">${q.options.map((o, i) => `<button class="${yn ? (i === 0 ? 'yes' : 'no') : 'ghost'}" data-kb="${i}">${yn ? '' : `<kbd>${i + 1}</kbd>`}${esc(o)}</button>`).join('')}</div>`,
+      () => main.querySelectorAll('[data-kb]').forEach((b) => (b.onclick = () => kSend({ qi: q.qi, choice: Number(b.dataset.kb) }, q.qi))));
+  }
+  const done = me.answered != null, key = `${k.cur.r}:${k.cur.m}:${d.n}`;
+  if (d.kind === 'guess') {
+    if (done) return set(null, `${head}<div class="m-q"><b>${esc(d.text)}</b></div><div class="big">${nfmt(me.answered)} ${esc(d.unit || '')}</div><p class="muted">Eingeloggt – warte auf ${esc(opp)} …</p>`);
+    return set(key, `${head}<div class="m-q"><b>${esc(d.text)}</b>${d.unit ? `<small class="kunit">in ${esc(d.unit)}</small>` : ''}</div><div class="kguess-in" data-kkeep><input id="kgv" inputmode="decimal" autocomplete="off" placeholder="Deine Schätzung"><button class="primary" id="kgo">${icon('send')}Los</button></div><p class="muted">Wer näher dran ist, holt den Punkt.</p>`, () => {
+      const go = () => { const v = document.getElementById('kgv').value.trim(); if (v) kSend({ value: v }); };
+      document.getElementById('kgo').onclick = go; document.getElementById('kgv').onkeydown = (e) => { if (e.key === 'Enter') go(); }; document.getElementById('kgv').focus();
+    });
+  }
+  const pic = d.kind === 'pic' ? `<div class="kpic-p">${kPicHtml(d, false)}</div>` : `<div class="m-q"><b>${esc(d.text)}</b></div>`;
+  set(done ? null : key + ':o', `${head}${pic}<div class="bopts kpopts" ${done ? '' : 'data-kkeep'}>${d.options.map((o, i) => `<button class="${done && me.answered === i ? 'sel' : ''}" data-ko="${i}" ${done ? 'disabled' : ''}><kbd>${LETTERS[i]}</kbd>${esc(o)}</button>`).join('')}</div>${done ? `<p class="muted">Eingeloggt – ${d.kind === 'pic' ? 'der Schnellere mit der richtigen Antwort holt den Punkt' : 'wer schneller richtig liegt, holt den Punkt'}.</p>` : ''}`,
+    () => main.querySelectorAll('[data-ko]').forEach((b) => (b.onclick = () => kSend({ choice: Number(b.dataset.ko) }))));
+}
+function kSend(a, qi) {
+  if (qi != null) { if (kBusy === qi) return; kBusy = qi; }
+  socket.emit('player:kAnswer', a, (ok) => { if (qi != null && !ok) kBusy = null; navigator.vibrate?.(25); });
+}
+document.addEventListener('keydown', (e) => { // PC: 1–4
+  const S = lastS; if (!S || !isK(S) || S.state !== 'kq' || e.target.tagName === 'INPUT') return;
+  const n = Number(e.key) - 1, d = S.k.duel, q = S.k.mine?.bq;
+  if (d?.kind === 'blitz' && q && n >= 0 && n < q.options.length) kSend({ qi: q.qi, choice: n }, q.qi);
+  else if (d?.options && S.k.mine?.duelist && S.k.mine.answered == null && n >= 0 && n < d.options.length) kSend({ choice: n });
+});
+let bBusy = null;
+function renderB(s) {
+  const b = s.b, me = b?.mine || {};
+  if (s.state === 'end' || !b) { main.innerHTML = `<div class="banner"><small>Blitzrunde</small>Endstand</div>${renderPodium(s)}`; return; }
+  const meta = `<div class="meta">Blitzrunde · Durchgang ${b.r + 1}/${b.rounds}<span class="pts">${me.ok || 0} richtig</span></div>`;
+  if (s.state === 'bready') { main.innerHTML = `${meta}<div class="big">Gleich geht's los</div><p class="muted">${b.dur} Sekunden – beantworte so viele Fragen wie möglich. Richtig = +1, falsch = −1 und 1,5 s Pause. Am PC gehen auch die Tasten 1–4.</p>`; return; }
+  if (s.state === 'bshow') { const rank = [...b.players].sort((x, y) => (y.ok - y.bad) - (x.ok - x.bad)).findIndex((p) => p.id === s.me.id) + 1;
+    main.innerHTML = `${meta}<div class="big ${rank === 1 ? 'win' : ''}">${(me.ok || 0) - (me.bad || 0)} Punkte</div><p class="muted" style="margin:0">${me.ok || 0} richtig</p><div class="bscore"><span class="bad">${me.bad || 0} falsch</span><span>Platz ${rank} von ${b.players.length}</span></div><p class="muted">Warte auf den nächsten Durchgang …</p>`; return; }
+  if (!me.question) { main.innerHTML = `${meta}<p class="muted">Gleich …</p>`; return; }
+  const yn = me.options.length === 2 && me.options.join('|') === 'Ja|Nein';
+  main.innerHTML = `${meta}${timerHtml()}<div class="bscore"><span class="ok">${icon('check')}${me.ok}</span><span class="bad">${icon('x')}${me.bad}</span></div>
+    <div class="bq">${esc(me.question)}</div>
+    <div class="bopts ${yn ? 'yn' : ''}">${me.options.map((o, i) => `<button class="${yn ? (i === 0 ? 'yes' : 'no') : 'ghost'}" data-bo="${i}">${yn ? '' : `<kbd>${i + 1}</kbd>`}${esc(o)}</button>`).join('')}</div>`;
+  main.querySelectorAll('[data-bo]').forEach((x) => (x.onclick = () => bPick(me.qi, Number(x.dataset.bo))));
+  if (me.lock > 0) bLockShow(me.lock);
+}
+// Nach einer falschen Antwort kurz gesperrt (Server prüft das auch) – sichtbar mit Countdown
+let bLockUntil = 0;
+function bLockShow(ms) {
+  bLockUntil = Date.now() + ms;
+  const box = main.querySelector('.bopts'); if (!box) return;
+  box.classList.add('locked'); box.dataset.lock = '';
+  const tick = () => { const left = bLockUntil - Date.now(); const el = main.querySelector('.bopts.locked'); if (!el) return;
+    if (left <= 0) { el.classList.remove('locked'); return; } el.dataset.lock = `Falsch – ${(left / 1000).toFixed(1).replace('.', ',')} s Pause`; requestAnimationFrame(tick); };
+  tick();
+}
+function bPick(qi, choice) {
+  if (Date.now() < bLockUntil || bBusy === qi) return; bBusy = qi;
+  socket.emit('player:bAnswer', { qi, choice }, (r) => {
+    if (!r || r.locked) { bBusy = null; if (r?.locked) bLockShow(r.locked); return; }
+    navigator.vibrate?.(r.ok ? 30 : [40, 40, 40]);
+    const f = document.createElement('div'); f.className = 'bflash ' + (r.ok ? 'ok' : 'bad'); document.body.appendChild(f); setTimeout(() => f.remove(), 500);
+  });
+}
+document.addEventListener('keydown', (e) => { // PC: 1–4
+  const S = lastS; if (!S || !isB(S) || S.state !== 'bplay' || !S.b?.mine?.question || e.target.tagName === 'INPUT') return;
+  const n = Number(e.key); if (n >= 1 && n <= S.b.mine.options.length) bPick(S.b.mine.qi, n - 1);
+});
+// Idiotentest: A–D antippen (Tasten 1–4) oder Zahl eintippen – einmal abgegeben, endgültig
+let iKey = null;
+function renderI(s) {
+  const t = s.i, me = t?.mine;
+  if (s.state === 'end' || !t) { iKey = null; main.innerHTML = `<div class="banner"><small>Idiotentest</small>Endstand</div>${renderPodium(s)}${iIdiotHtml(t)}`; return; }
+  const meta = `<div class="meta">Fangfrage ${t.idx + 1}/${t.n}<span class="pts">${me.idiot ? `${icon('triangle-alert')} ${me.idiot}× reingefallen` : 'Genau lesen!'}</span></div>`;
+  if (s.state === 'iready') { iKey = null; main.innerHTML = `${meta}<div class="big">Gleich kommt die Frage</div><p class="muted">Nur ${t.dur} Sekunden Zeit, Antwort ist endgültig. Eine Antwort ist eine Falle – nicht reintappen!</p>`; return; }
+  const show = s.state === 'ishow', open = s.state === 'iplay' && me.pick == null;
+  const key = `${s.pin}:${t.idx}:${s.state}:${me.pick ?? ''}`;
+  if (open && t.kind === 'num' && iKey === key && main.querySelector('#ival')) return; // Eingabefeld nicht bei jedem Update neu bauen
+  iKey = key;
+  let body;
+  if (t.kind === 'num') {
+    body = open ? `<div class="kguess-in"><input id="ival" inputmode="decimal" autocomplete="off" placeholder="Zahl${t.unit ? ' (' + esc(t.unit) + ')' : ''}"><button class="primary" id="igo">${icon('send')}Los</button></div>`
+      : `<div class="hp-pair"><div><small>Dein Tipp</small><b>${me.pick != null ? iNum(me.pick) : '–'}</b></div>${show ? `<span>${icon('arrow-right')}</span><div class="b"><small>Richtig</small><b>${iNum(t.sol.value)}</b></div>` : ''}</div>`;
+  } else {
+    body = `<div class="bopts">${t.options.map((o, i) => { const mine = me.pick === i, right = show && i === t.sol.correct, trap = show && i === t.sol.trap;
+      return `<button class="iopt ${mine ? 'sel' : ''} ${right ? 'right' : ''} ${trap ? 'trapb' : ''} ${!open && !mine && !right && !trap ? 'dim' : ''}" data-ip="${i}" ${open ? '' : 'disabled'}><kbd>${i + 1}</kbd>${esc(o)}${trap ? ` <small>${icon('triangle-alert')}Falle</small>` : ''}</button>`; }).join('')}</div>`;
+  }
+  let status = '';
+  if (show) { const r = me.res; status = !r || r.ok == null ? '<p class="muted">Nicht geantwortet</p>' : r.trap ? `<div class="big lose">${icon('triangle-alert')}Reingetappt!</div><p class="muted">Ab auf die Idioten-Liste.</p>` : r.ok ? `<div class="big win">Richtig! +${r.pts}${r.fast ? ' (am schnellsten)' : r.exact ? ' (genau!)' : ''}</div>` : '<div class="big lose">Leider falsch</div>'; if (t.info) status += `<p class="muted">${esc(t.info)}</p>`; }
+  else if (me.pick != null) status = `<p class="muted">Eingeloggt – warte auf die anderen (${t.count}/${t.players.length})</p>`;
+  main.innerHTML = `${meta}<div class="m-q"><b>${esc(t.question || '')}</b></div>${body}${status}${s.state === 'iplay' ? timerHtml() : ''}`;
+  main.querySelectorAll('[data-ip]').forEach((b) => (b.onclick = () => iSend(Number(b.dataset.ip))));
+  const inp = document.getElementById('ival');
+  if (inp) { const go = () => { const v = inp.value.trim(); if (v) iSend(v); }; document.getElementById('igo').onclick = go; inp.onkeydown = (e) => { if (e.key === 'Enter') go(); }; inp.focus(); }
+}
+function iSend(a) { navigator.vibrate?.(40); socket.emit('player:iAnswer', a, (ok) => { if (!ok) toast('Das hat nicht geklappt – Zahl prüfen'); }); }
+document.addEventListener('keydown', (e) => { // PC: 1–4
+  const S = lastS; if (!S || !isI(S) || S.state !== 'iplay' || S.i?.kind === 'num' || S.i?.mine?.pick != null || e.target.tagName === 'INPUT') return;
+  const n = Number(e.key); if (n >= 1 && n <= 4) iSend(n - 1);
+});
+function renderH(s) {
+  const h = s.h, me = h?.mine;
+  if (s.state === 'end' || !h) { main.innerHTML = `<div class="banner"><small>Mehr oder weniger</small>Endstand</div>${renderPodium(s)}`; return; }
+  const meta = `<div class="meta">${esc(h.title)}<span class="pts">${Math.min(h.i, h.n)}/${h.n}${me.streak >= 2 ? ` · Serie ${me.streak}` : ''}</span></div>`;
+  if (s.state === 'hready') { main.innerHTML = `${meta}<div class="big">Gleich geht's los</div><p class="muted">Hat das Neue ${esc(h.up.toLowerCase())} oder ${esc(h.down.toLowerCase())}${h.unit ? ` (${esc(h.unit)})` : ''} als das Vorige? Schnell tippen – der Schnellste mit richtigem Tipp bekommt +1 extra.</p>`; return; }
+  const show = s.state === 'hshow', open = s.state === 'hplay' && !me.pick;
+  const pair = `<div class="hp-pair"><div><small>${esc(h.a.name)}</small><b>${hVal(h, h.a.value)}</b></div><span>${icon('arrow-up-down')}</span><div class="b"><small>${esc(h.b.name)}</small><b>${show ? hVal(h, h.b.value) : '?'}</b></div></div>`;
+  const btn = (d) => { const right = show && (h.dir === d || h.dir === 'same'), mine = me.pick === d;
+    return `<button class="hp-btn ${d} ${mine ? 'sel' : ''} ${show ? (right ? 'right' : mine ? 'bad' : 'dim') : me.pick && !mine ? 'dim' : ''}" data-hd="${d}" ${open ? '' : 'disabled'}>${icon(d === 'up' ? 'arrow-up' : 'arrow-down')}<b>${esc(d === 'up' ? h.up : h.down)}</b></button>`; };
+  let status = '';
+  if (show) { const r = me.result; status = r?.ok == null ? '<p class="muted">Nicht getippt</p>' : r.ok ? `<div class="big win">Richtig! +${r.delta}${r.fast ? ' (am schnellsten)' : ''}</div>` : '<div class="big lose">Leider falsch</div>'; }
+  else if (me.pick) status = `<p class="muted">Getippt – warte auf die anderen (${h.count}/${h.players.length})</p>`;
+  main.innerHTML = `${meta}${pair}<div class="hp-btns">${btn('up')}${btn('down')}</div>${status}${s.state === 'hplay' ? timerHtml() : ''}`;
+  main.querySelectorAll('[data-hd]').forEach((b) => (b.onclick = () => { navigator.vibrate?.(50); socket.emit('player:hLock', b.dataset.hd); }));
+}
+document.addEventListener('keydown', (e) => { // PC: Pfeiltasten
+  const S = lastS; if (!S || !isH(S) || S.state !== 'hplay' || S.h?.mine?.pick || e.target.tagName === 'INPUT') return;
+  if (e.key === 'ArrowUp') socket.emit('player:hLock', 'up'); if (e.key === 'ArrowDown') socket.emit('player:hLock', 'down');
+});
+
+function renderM(s) {
+  mLast = s;
+  const m = s.m, me = m?.mine;
+  if (s.state === 'end' || !m) { main.innerHTML = `<div class="banner"><small>Wer wird Millionär?</small>Endstand</div>${renderPodium(s)}`; return; }
+  const key = `${s.pin}:${m.idx}`;
+  if (mSel.key !== key) mSel = { key, choice: null };
+  const locked = me.pick != null, open = s.state === 'mplay' && !m.closed && !locked;
+  const j = m.joker, mineJ = j?.playerId === s.me.id;
+  const meta = `<div class="meta">Frage ${m.idx + 1}/${m.total}<span class="pts">${m.pts} Punkt${m.pts === 1 ? '' : 'e'}${mineJ && j.kind === 'risk' ? ' · Risk!' : ''}</span></div>`;
+  // Joker: antippen = beanspruchen (keine Tastenkürzel). Pro Frage nur einer – wer zuerst tippt.
+  const jokers = `<div class="pj">${Object.keys(M_JOKER).map((k) => {
+    const used = me.used.includes(k), active = mineJ && j.kind === k;
+    const can = open && !j && !used;
+    const note = active ? 'aktiv' : used ? 'benutzt' : j ? (mineJ ? '–' : 'vergeben') : s.state === 'mplay' && !locked ? 'antippen' : '';
+    return `<button class="pjk ${active ? 'on' : ''} ${used && !active ? 'used' : ''}" data-mj="${k}" ${can ? '' : 'disabled'}>${mJokerIcon(k)}<b>${M_JOKER[k].name}</b><small>${note}</small></button>`;
+  }).join('')}</div>${j && !mineJ && s.state === 'mplay' ? `<div class="pjnote">Joker in dieser Frage: <b>${esc(j.name)}</b> (${M_JOKER[j.kind].name})</div>` : ''}`;
+  if (s.state === 'mwait') {
+    main.innerHTML = `${meta}<div class="big">Frage ${m.idx + 1} kommt gleich</div><p class="muted">Sobald sie da ist: Antwort antippen und einloggen. Pro Frage bekommt nur der Schnellste einen Joker.</p>${jokers}`;
+    return;
+  }
+  const show = s.state === 'mshow';
+  const choice = locked ? me.pick : mSel.choice;
+  const opts = m.options.map((o, i) => {
+    const gone = m.removed?.includes(i);
+    const cls = show ? (i === m.correct ? 'right' : i === me.pick ? 'bad' : 'dim') : `${choice === i ? 'sel' : ''} ${gone ? 'gone' : ''}`;
+    return `<button class="popt ${cls}" data-mo="${i}" ${open && !gone ? '' : 'disabled'}><b>${LETTERS[i]}</b><span>${esc(o)}</span></button>`;
+  }).join('');
+  const spy = m.spy && !show ? `<div class="pspy">${icon('eye')}<span>${m.players.filter((p) => p.id !== s.me.id).map((p) => `<i>${esc(p.name)}: <b>${p.pick != null ? LETTERS[p.pick] : '…'}</b></i>`).join('') || 'Noch niemand eingeloggt'}</span></div>` : '';
+  let status;
+  if (show) {
+    const r = me.result;
+    status = !r || r.ok == null ? '<div class="big">Nicht eingeloggt – 0 Punkte</div>'
+      : r.ok ? `<div class="big win">Richtig! +${r.delta}</div>` : `<div class="big lose">Falsch${r.delta < 0 ? ` – ${r.delta}` : ' – 0 Punkte'}</div>`;
+  } else if (locked) status = `<div class="statusmsg">Eingeloggt: <b>${LETTERS[me.pick]}</b> – warte auf die Auflösung (${m.count} von ${m.players.length}).</div>`;
+  else if (m.closed) status = '<div class="statusmsg">Einloggen ist vorbei.</div>';
+  else status = `<button class="primary lg plock" id="mLock" ${choice == null ? 'disabled' : ''}>${icon('lock')}${choice == null ? 'Antwort wählen' : `${LETTERS[choice]} einloggen`}</button>`;
+  main.innerHTML = `${meta}<div class="qtext">${esc(m.question)}</div><div class="popts">${opts}</div>${spy}${status}${show ? '' : jokers}`;
+  main.querySelectorAll('[data-mo]').forEach((b) => (b.onclick = () => { mSel.choice = Number(b.dataset.mo); renderM(s); }));
+  document.getElementById('mLock')?.addEventListener('click', () => { if (mSel.choice != null) { navigator.vibrate?.(60); socket.emit('player:mLock', mSel.choice); } });
+  main.querySelectorAll('[data-mj]').forEach((b) => (b.onclick = () => { navigator.vibrate?.(40); socket.emit('player:mJoker', b.dataset.mj); }));
+}
+
+document.addEventListener('keydown', (e) => {
+  // WWM am PC: A–D wählen, Enter einloggen (Joker nur per Klick)
+  if (mLast && isM(mLast) && mLast.state === 'mplay' && e.target.tagName !== 'INPUT' && !e.ctrlKey && !e.metaKey) {
+    const i = 'abcd'.indexOf(e.key.toLowerCase());
+    const b = i >= 0 && main.querySelector(`[data-mo="${i}"]`);
+    if (b && !b.disabled) { mSel.choice = i; renderM(mLast); return; }
+    if (e.key === 'Enter') { document.getElementById('mLock')?.click(); return; }
+  }
+  if (e.code === 'Space' && e.target.tagName !== 'INPUT') {
+    const b = document.getElementById('buzzer');
+    if (b && !b.disabled) { e.preventDefault(); b.dispatchEvent(new MouseEvent('mousedown')); }
+  }
+});
+// Kein Scrollen: Hauptbereich einpassen (Platz für Chat und Eingabeleiste lassen)
+function fitPlayer() {
+  const pc = document.getElementById('pchat'), dock = document.querySelector('#cslot.dock');
+  let reserve = 14;
+  const mg = (el) => { const cs = getComputedStyle(el); return (parseFloat(cs.marginTop) || 0) + (parseFloat(cs.marginBottom) || 0); }; // echte Abstände statt geschätzter (sonst bleiben ein paar Pixel Scrollen)
+  if (pc && !pc.classList.contains('hidden')) reserve += pc.getBoundingClientRect().height + Math.max(24, mg(pc));
+  const tc = document.getElementById('ptchat');
+  if (tc && !tc.classList.contains('hidden')) reserve += tc.getBoundingClientRect().height + Math.max(24, mg(tc)) + 8; // + Puffer gegen Rundungen (sonst 1–3 px Scrollen)
+  if (dock) reserve += dock.getBoundingClientRect().height; // fest am unteren Rand
+  // In einem Schritt auf die passende Größe – ohne vorher zurückzusetzen (sonst springt die Seite bei jedem Update).
+  // Kleiner, wenn es nicht passt; am großen Bildschirm bis 1,6× größer.
+  const fit = (pass) => {
+    const z0 = parseFloat(main.style.zoom) || 1;
+    const top = document.querySelector('header')?.getBoundingClientRect().bottom || 0;
+    const availH = window.innerHeight - top - reserve;
+    const h = main.getBoundingClientRect().height / z0;
+    // Breite passt immer (main ist dann 100/z % breit); vergrößert wird nur auf breiten Bildschirmen
+    const dg = dgFitKey(lastPState), maxZ = lastPState && dgOn(lastPState) && window.innerWidth >= 900 ? 1.25 : window.innerWidth >= 900 ? 1.6 : window.innerWidth >= 600 ? 1.25 : 1;
+    let z = Math.max(0.5, Math.min(maxZ, availH / h));
+    // Innerhalb derselben Phase/Runde nur kleiner werden, nie wieder größer → kein Pumpen, wenn z. B. eine Statuszeile dazukommt
+    const key = dg ? dg + (window.innerWidth < 600 && lastPState.state === 'dgshow' ? ':a' : '') : lastPState ? `${lastPState.pin}:${lastPState.state}:${lastPState.round}:${lastPState.r?.idx ?? ''}:${lastPState.m?.idx ?? ''}:${lastPState.i?.idx ?? ''}:${lastPState.b?.r ?? ''}:${lastPState.h?.i ?? ''}:${lastPState.qSerial ?? ''}` : '';
+    if (key !== fitPlayer.key) { fitPlayer.key = key; fitPlayer.z = (dg && fitPlayer.memo?.[key]) || Infinity; }
+    if (key && z > fitPlayer.z) z = fitPlayer.z;
+    if (key) fitPlayer.z = z; if (dg) fitPlayer.memo = { ...(fitPlayer.memo || {}), [key]: z }; // ab jetzt in dieser Phase nur noch kleiner (sonst pendelt es zwischen zwei Größen, weil sich die Umbrüche mit der Breite ändern)
+    if (z > z0 + 0.03 || z < z0 - 0.001 || (pass === 0 && Math.abs(z - z0) > 0.03)) { // kleiner immer (sonst bleiben ein paar Pixel Scrollen), größer erst ab 3 % (sonst schaukelt es sich hoch)
+      const zs = z >= 1 && z - 1 < 0.015 ? '' : z.toFixed(3), ws = z > 1.015 ? (100 / z).toFixed(2) + '%' : '';
+      if (main.style.zoom !== zs || main.style.width !== ws) { main.style.zoom = zs; main.style.width = ws; fitPlayer.own = Date.now(); }
+    }
+    // Umbrüche ändern sich mit der Breite → einmal nachmessen
+    if (pass < 2) requestAnimationFrame(() => fit(pass + 1));
+  };
+  fit(0);
+}
+let lastPState = null;
+socket.on('state', (s) => { lastPState = s; requestAnimationFrame(fitPlayer); });
+document.fonts?.addEventListener?.('loadingdone', () => requestAnimationFrame(fitPlayer)); // andere Schrift (Show-Design) → neu einpassen
+window.addEventListener('resize', fitPlayer);
+// Inhalt wächst nachträglich (Listen, Bilder, Statuszeilen) → neu einpassen, sonst bleibt der alte Zoom und die Seite scrollt
+if (window.ResizeObserver) { let rq = 0; let rt = 0; const ro = new ResizeObserver(() => { const wait = 400 - (Date.now() - (fitPlayer.own || 0)); clearTimeout(rt); cancelAnimationFrame(rq); if (wait > 0) { rt = setTimeout(fitPlayer, wait); return; } rq = requestAnimationFrame(fitPlayer); }); /* direkt nach eigener Zoom-Änderung erst kurz warten (sonst schaukelt es sich hoch), dann nachprüfen */ ro.observe(main); const hd = document.getElementById('hdr'); if (hd) ro.observe(hd); }
+</script>
+</body>
+</html>

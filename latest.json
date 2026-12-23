@@ -1,13 +1,13 @@
 {
-  "version": "1.79.0",
-  "notes": "Nie mehr abgleichen: PC und Laptop holen sich alles von selbst über ein privates GitHub-Repo.",
+  "version": "1.80.0",
+  "notes": "Profil immer erreichbar: ansehen und ändern, auch wenn Quiz Party gerade nicht läuft.",
   "date": "2026-12-23",
-  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.79.0.exe",
+  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.80.0.exe",
   "whole": false,
   "parts": [
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.79.0.exe.part1",
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.79.0.exe.part2"
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.80.0.exe.part1",
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.80.0.exe.part2"
   ],
-  "size": 106824221,
-  "sha256": "5849249286fea995160a6ad018f14322960c1ae526ceb7514aac66db8dad62d5"
+  "size": 106831051,
+  "sha256": "fc85de3d8bc83267911208602d10510a2e8d25fd2b674cdfc1f23225e2d11122"
 }

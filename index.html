@@ -116,10 +116,8 @@ function devId() {
 async function profile() {
   $('prof').disabled = true; say('Suche die Quiz-Party-App …');
   try {
-    let url = await lookup('profil');
-    if (!url || !(await reachable(url))) { await new Promise((r) => setTimeout(r, 2500)); url = (await lookup('profil')) || url; }
-    if (!url || !(await reachable(url))) return say('Die Quiz-Party-App ist gerade nicht online. Der Gamemaster muss die App offen und „Online spielen“ eingeschaltet haben.', true);
-    const dev = devId();
+    const url = await lookup('profil').catch(() => null), dev = devId();
+    if (!url || !(await reachable(url))) { location.href = 'profil.html?profil=1' + (local ? '&' + params : ''); return; } // PC aus → gespeicherte Kopie
     location.href = url.replace(/\/$/, '') + '/?profil=1' + (dev ? '#dev=' + dev : '');
   } catch (e) { say(e.message || 'Etwas ist schiefgelaufen.', true); }
   finally { $('prof').disabled = false; }
@@ -145,6 +143,12 @@ async function join(pin) {
   finally { $('go').disabled = false; }
 }
 $('f').onsubmit = (e) => { e.preventDefault(); join($('pin').value); };
+// Profil-Änderungen, die der PC noch nicht hat, nochmal schicken (das Adressbuch vergisst sie nach 12 Stunden)
+try {
+  const L = JSON.parse(localStorage.getItem('qp-post') || '[]').filter((x) => Date.now() - x.t < 30 * 864e5), now = Date.now();
+  for (const x of L) if (now - (x.sent || 0) > 30 * 60000) { x.sent = now; fetch(`${RELAY}/${NS}-post`, { method: 'POST', body: x.msg }).catch(() => {}); }
+  localStorage.setItem('qp-post', JSON.stringify(L));
+} catch {}
 const p = params.get('pin');
 if (p) { $('pin').value = p; join(p); } else if (params.get('profil')) profile(); else $('pin').focus();
 </script>
