@@ -2514,3 +2514,6 @@ html.ovlock .side, html.ovlock #app { overscroll-behavior: none; }
 .ghform { display: grid; gap: 8px; } .ghform label { display: grid; gap: 4px; font-size: .85rem; color: var(--text-2); }
 /* Profil-Seite ohne laufende App (join/profil.js) */
 .poff { display: flex; align-items: center; gap: 12px; width: 100%; max-width: 380px; box-sizing: border-box; padding: 10px 14px; margin: 10px 0 12px; background: rgba(255, 255, 255, .07); border-radius: 10px; text-align: left; } .poff .ico { flex: none; width: 22px; height: 22px; } .poff b, .poff small { display: block; } .poff small { color: var(--text-2); }
+
+/* Profil-Seite: wer wird beim Beitreten vorgeschlagen */
+.sugbox { margin-bottom: 14px; display: grid; gap: 6px; } .sugbox > b { display: flex; align-items: center; gap: 8px; } .sugl { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0; } .sugl button { display: inline-flex; align-items: center; gap: 6px; background: rgba(255, 255, 255, .08); } .sugl .ico { width: 14px; height: 14px; flex: none; } .sugl.off button { opacity: .6; }

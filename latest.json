@@ -1,13 +1,13 @@
 {
-  "version": "1.80.0",
-  "notes": "Profil immer erreichbar: ansehen und ändern, auch wenn Quiz Party gerade nicht läuft.",
+  "version": "1.80.1",
+  "notes": "Gesperrte Avatar-Teile sind wirklich gesperrt, Vorschläge beim Beitreten verwalten.",
   "date": "2026-12-23",
-  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.80.0.exe",
+  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.80.1.exe",
   "whole": false,
   "parts": [
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.80.0.exe.part1",
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.80.0.exe.part2"
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.80.1.exe.part1",
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.80.1.exe.part2"
   ],
-  "size": 106831051,
-  "sha256": "fc85de3d8bc83267911208602d10510a2e8d25fd2b674cdfc1f23225e2d11122"
+  "size": 106821426,
+  "sha256": "ca1245e8ae9fc06aae2cbe63042e3ae4a85fa86f916588fe7931d6844414fd8f"
 }

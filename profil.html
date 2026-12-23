@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Quiz Party</title>
-<link rel="stylesheet" href="app/style.css?v=1.80.0">
-<link rel="stylesheet" href="app/theme-show.css?v=1.80.0">
-<link rel="icon" href="app/icon.svg?v=1.80.0" type="image/svg+xml">
+<link rel="stylesheet" href="app/style.css?v=1.80.1">
+<link rel="stylesheet" href="app/theme-show.css?v=1.80.1">
+<link rel="icon" href="app/icon.svg?v=1.80.1" type="image/svg+xml">
 <style>
   body { display: flex; flex-direction: column; }
   header { display: flex; align-items: center; gap: 12px; padding: 12px 18px; background: #0c0a22; border-bottom: 3px solid var(--c, #24205a); }
@@ -240,8 +240,8 @@
 <section id="pchat" class="pchat hidden"><div class="eyebrow">Chat</div><div class="clist" id="clist"></div><div id="cslot"></div></section>
 <div id="toast" class="hidden"></div>
 
-<script src="app/profil.js?v=1.80.0"></script>
-<script src="app/common.js?v=1.80.0"></script>
+<script src="app/profil.js?v=1.80.1"></script>
+<script src="app/common.js?v=1.80.1"></script>
 <script>
 const socket = io();
 const main = document.getElementById('main');
@@ -267,21 +267,28 @@ function showJoin(err) {
 // ---------- Avatar-Baukasten ----------
 let myAv = (() => { const a = load('qp-av'); if (a && typeof a === 'object') return a; const r = avRandom(); save('qp-av', r); return r; })();
 let avOpen = false, avFreeX = null; // freigeschaltete Teile, wenn man ohne Spiel im Profil bastelt
+let avNameX = { name: '', x: [] }; // freigeschaltete Teile zum eingetippten Namen (Beitreten)
+const avHave = () => { const n = lastS?.me?.name; return avFreeX || (n ? [...(lastS.me.pvl?.x || []), ...(sameName(n, avNameX.name) ? avNameX.x : [])] : avNameX.x); };
+const avBlocked = (k, i) => { const q = AV_SECRET.find(([x, n]) => x === k && n === i); return !!q && !avHave().includes(q[2]); };
+const avSan = (av) => { const o = { ...av }; for (const k of ['e', 'm', 'h']) if (avBlocked(k, o[k])) o[k] = 0; return o; }; // Gesperrtes ausziehen
 const AV_LABEL = { s: 'Form', e: 'Augen', m: 'Mund', h: 'Kopf' };
 function avEditorHtml() {
+  myAv = avSan(myAv);
+  const locked = AV_SECRET.filter(([k, i]) => avBlocked(k, i)).length;
   return `<div class="aved">
     <div class="aved-prev">${avatarSvg(myAv)}</div>
     <div class="aved-rows">${Object.keys(AV_LABEL).map((k) => `<div class="aved-row"><small>${AV_LABEL[k]}</small>
-      <button type="button" class="ghost icon sm" data-av="${k}" data-d="-1">${icon('chevron-left')}</button><b>${AV_PARTS[k][myAv[k]]}${(() => { const sc = AV_SECRET.find(([x, n]) => x === k && n === myAv[k]); return sc && !(avFreeX || lastS?.me?.pvl?.x || []).includes(sc[2]) ? `<small class="avlock">${icon('lock')}gesperrt · ${esc(AV_LOCK_HOW[sc[2]] || '')}</small>` : ''; })()}</b>
+      <button type="button" class="ghost icon sm" data-av="${k}" data-d="-1">${icon('chevron-left')}</button><b>${AV_PARTS[k][myAv[k]]}</b>
       <button type="button" class="ghost icon sm" data-av="${k}" data-d="1">${icon('chevron-left')}</button></div>`).join('')}
       <div class="aved-cols">${AV_COLORS.map((c, i) => `<button type="button" data-avc="${i}" class="${myAv.c === i ? 'on' : ''}" style="background:${c}"></button>`).join('')}</div>
       <div class="row" style="justify-content:center;gap:8px"><button type="button" class="ghost sm" id="avRnd">${icon('shuffle')}Zufall</button><button type="button" class="ghost sm" data-avparts>${icon('sparkles')}Alle Teile</button><button type="button" class="primary sm" id="avDone">${icon('check')}Fertig</button></div>
+      ${locked ? `<small class="avlock">${icon('lock')}${locked} Teile sind noch gesperrt – welche und wie du sie bekommst, steht unter „Alle Teile“</small>` : ''}
     </div></div>`;
 }
 function bindAvEditor(root, onChange) {
   const n = { s: AV_PARTS.s.length, e: AV_PARTS.e.length, m: AV_PARTS.m.length, h: AV_PARTS.h.length };
   const set = (av) => { myAv = av; save('qp-av', myAv); save('qp-av-set', true); onChange(); };
-  root.querySelectorAll('[data-av]').forEach((b) => (b.onclick = () => { const k = b.dataset.av; set({ ...myAv, [k]: (myAv[k] + Number(b.dataset.d) + n[k]) % n[k] }); }));
+  root.querySelectorAll('[data-av]').forEach((b) => (b.onclick = () => { const k = b.dataset.av; let i = myAv[k]; do i = (i + Number(b.dataset.d) + n[k]) % n[k]; while (avBlocked(k, i)); set({ ...myAv, [k]: i }); })); // Gesperrtes überspringen
   root.querySelectorAll('[data-avc]').forEach((b) => (b.onclick = () => set({ ...myAv, c: Number(b.dataset.avc) })));
   root.querySelector('#avRnd')?.addEventListener('click', () => set(avRandom()));
   root.querySelector('#avDone')?.addEventListener('click', () => { avOpen = false; onChange(); });
@@ -356,9 +363,12 @@ function lookup(pin) {
       if (nm.length >= 2) try { p = await (await fetch('/api/profile?name=' + encodeURIComponent(nm))).json(); } catch {}
       document.getElementById('profHi')?.remove();
       if (nameIn.value.trim() !== nm) return;
+      avNameX = { name: nm, x: p?.x || [] }; // auch bei unbekanntem Namen: nichts freigeschaltet
       const A = load('qp-acc');
       accMode = A && same(A.name, nm) ? 'in' : p?.acc ? 'login' : accMode === 'create' ? 'create' : 'guest';
       drawAcc();
+      if (accMode === 'login') avNameX.x = []; // fremder Account: erst nach dem Anmelden
+      if (JSON.stringify(avSan(myAv)) !== JSON.stringify(myAv)) { myAv = avSan(myAv); save('qp-av', myAv); drawAv(); }
       if (!p) return;
       if (p.av && (!load('qp-av-set') || accMode === 'in') && JSON.stringify(p.av) !== JSON.stringify(myAv)) { myAv = p.av; save('qp-av', myAv); if (!avOpen) drawAv(); } // mit Account gilt immer der Avatar aus dem Profil (z. B. auch nach Änderung am Gamemaster-PC)
       nameIn.insertAdjacentHTML('afterend', `<div class="profhi" id="profHi">${icon('crown')}<span>Willkommen zurück, <b>${esc(p.name)}</b>! ${p.games} Spiel${p.games === 1 ? '' : 'e'} · ${p.wins} Sieg${p.wins === 1 ? '' : 'e'}${p.nightWins ? ` · ${p.nightWins}× Quiznacht-Sieger` : ''}${p.awards ? ` · ${p.awards} Awards` : ''}</span></div>`);
