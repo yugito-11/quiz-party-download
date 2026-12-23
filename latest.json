@@ -1,13 +1,13 @@
 {
-  "version": "1.78.5",
-  "notes": "Große Runde: Der Gamemaster sieht die Lösung durchgehend.",
+  "version": "1.78.6",
+  "notes": "Rückblick startet nicht mehr von vorne, Titel auch ohne Spiel ändern, Retro-Design bei allen Looks.",
   "date": "2026-12-23",
-  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.78.5.exe",
+  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.78.6.exe",
   "whole": false,
   "parts": [
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.78.5.exe.part1",
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.78.5.exe.part2"
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.78.6.exe.part1",
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.78.6.exe.part2"
   ],
-  "size": 106808335,
-  "sha256": "10dddc9ba97fdac787ca8620c97402a2d17fa893d86b88909aed2792e148dc16"
+  "size": 106816514,
+  "sha256": "5dcca652051dfb4e4b39d0d32e7970162f3041c02ea89cbe55b2d695f8d17b33"
 }
