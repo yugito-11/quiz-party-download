@@ -1,13 +1,13 @@
 {
-  "version": "1.77.15",
-  "notes": "Spieler jederzeit entfernen, gelöschte Chat-Nachrichten ansehen, Chat bleibt unten, Handy-Steuerung bleibt nicht mehr leer.",
+  "version": "1.78.0",
+  "notes": "Der Dümmste fliegt: Große Runde für viele Spieler. Quiznacht und Endstand passen auch mit 24 Leuten auf den Bildschirm.",
   "date": "2026-12-23",
-  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.77.15.exe",
+  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.78.0.exe",
   "whole": false,
   "parts": [
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.77.15.exe.part1",
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.77.15.exe.part2"
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.78.0.exe.part1",
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.78.0.exe.part2"
   ],
-  "size": 106805487,
-  "sha256": "c95cca6964d52223cf36ab4f84984e4d7384a0782d71f795cd19f3c1bc498322"
+  "size": 106828103,
+  "sha256": "53c2d43d9e77ad1393968a04237c2cdcf07e1ecf2a8811223b2f1d3c085b8c2f"
 }
