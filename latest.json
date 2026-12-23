@@ -1,13 +1,13 @@
 {
-  "version": "1.77.12",
-  "notes": "20-Sekunden-Timer für alle, Song-Vorschläge ohne Doppelte, ISS ruckelfrei, Titel zählt Quiznacht-Siege mit.",
-  "date": "2026-12-22",
-  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.77.12.exe",
+  "version": "1.77.13",
+  "notes": "Klick auf einen Namen in Hall of Fame, Saison oder Pokalen öffnet das Profil.",
+  "date": "2026-12-23",
+  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.77.13.exe",
   "whole": false,
   "parts": [
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.77.12.exe.part1",
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.77.12.exe.part2"
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.77.13.exe.part1",
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.77.13.exe.part2"
   ],
-  "size": 106782792,
-  "sha256": "cdae70116af88d1d0a479f7a155ed4e08ae2087523062e6706c58846b920827c"
+  "size": 106794412,
+  "sha256": "c7397b28fa2c5ee630f60b9c1ab74cc839ecb9d12041c188b50c6a7aafc823a8"
 }
