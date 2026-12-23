@@ -1,13 +1,13 @@
 {
-  "version": "1.78.6",
-  "notes": "Rückblick startet nicht mehr von vorne, Titel auch ohne Spiel ändern, Retro-Design bei allen Looks.",
+  "version": "1.79.0",
+  "notes": "Nie mehr abgleichen: PC und Laptop holen sich alles von selbst über ein privates GitHub-Repo.",
   "date": "2026-12-23",
-  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.78.6.exe",
+  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.79.0.exe",
   "whole": false,
   "parts": [
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.78.6.exe.part1",
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.78.6.exe.part2"
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.79.0.exe.part1",
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.79.0.exe.part2"
   ],
-  "size": 106816514,
-  "sha256": "5dcca652051dfb4e4b39d0d32e7970162f3041c02ea89cbe55b2d695f8d17b33"
+  "size": 106824221,
+  "sha256": "5849249286fea995160a6ad018f14322960c1ae526ceb7514aac66db8dad62d5"
 }
