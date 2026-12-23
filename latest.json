@@ -1,13 +1,13 @@
 {
-  "version": "1.78.4",
-  "notes": "Der Dümmste fliegt: richtige Antworten wie „Niki Lauda“ zählen jetzt richtig, Stichwahl für alle bei Gleichstand, keine Anführungszeichen mehr.",
+  "version": "1.78.5",
+  "notes": "Große Runde: Der Gamemaster sieht die Lösung durchgehend.",
   "date": "2026-12-23",
-  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.78.4.exe",
+  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.78.5.exe",
   "whole": false,
   "parts": [
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.78.4.exe.part1",
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.78.4.exe.part2"
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.78.5.exe.part1",
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.78.5.exe.part2"
   ],
-  "size": 106812238,
-  "sha256": "5500bde1be0f61501aca26f29c1192d389507b6ae46e1d6085c1ede3fdd49738"
+  "size": 106808335,
+  "sha256": "10dddc9ba97fdac787ca8620c97402a2d17fa893d86b88909aed2792e148dc16"
 }
