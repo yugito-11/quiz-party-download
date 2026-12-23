@@ -1,13 +1,13 @@
 {
-  "version": "1.78.1",
-  "notes": "Große Runde: Bildschirmgröße bleibt ruhig. Steuerpult auf dem Handy geht jetzt auch über mobile Daten (neue Android-App 1.5).",
+  "version": "1.78.2",
+  "notes": "Avatar im Profil auch ohne laufendes Spiel ändern.",
   "date": "2026-12-23",
-  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.78.1.exe",
+  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.78.2.exe",
   "whole": false,
   "parts": [
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.78.1.exe.part1",
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.78.1.exe.part2"
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.78.2.exe.part1",
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.78.2.exe.part2"
   ],
-  "size": 106867698,
-  "sha256": "0605b45cf3047141b5f7ae21498949ef65974dfcbb8aac6f46cb9db2b0ea0436"
+  "size": 106803130,
+  "sha256": "ac4d7737a979e75eddc0f6a109d595335c0f40da6b555954ee33138da7caf62a"
 }
