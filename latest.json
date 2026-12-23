@@ -1,13 +1,13 @@
 {
-  "version": "1.78.0",
-  "notes": "Der Dümmste fliegt: Große Runde für viele Spieler. Quiznacht und Endstand passen auch mit 24 Leuten auf den Bildschirm.",
+  "version": "1.78.1",
+  "notes": "Große Runde: Bildschirmgröße bleibt ruhig. Steuerpult auf dem Handy geht jetzt auch über mobile Daten (neue Android-App 1.5).",
   "date": "2026-12-23",
-  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.78.0.exe",
+  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.78.1.exe",
   "whole": false,
   "parts": [
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.78.0.exe.part1",
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.78.0.exe.part2"
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.78.1.exe.part1",
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.78.1.exe.part2"
   ],
-  "size": 106828103,
-  "sha256": "53c2d43d9e77ad1393968a04237c2cdcf07e1ecf2a8811223b2f1d3c085b8c2f"
+  "size": 106867698,
+  "sha256": "0605b45cf3047141b5f7ae21498949ef65974dfcbb8aac6f46cb9db2b0ea0436"
 }
