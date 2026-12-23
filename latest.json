@@ -1,13 +1,13 @@
 {
-  "version": "1.78.2",
-  "notes": "Avatar im Profil auch ohne laufendes Spiel ändern.",
+  "version": "1.78.3",
+  "notes": "Handy-Ansicht aufgeräumt: Steuerpult mit größerer Schrift und hochkant, Quiznacht-Lobby am Handy besser lesbar.",
   "date": "2026-12-23",
-  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.78.2.exe",
+  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.78.3.exe",
   "whole": false,
   "parts": [
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.78.2.exe.part1",
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.78.2.exe.part2"
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.78.3.exe.part1",
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.78.3.exe.part2"
   ],
-  "size": 106803130,
-  "sha256": "ac4d7737a979e75eddc0f6a109d595335c0f40da6b555954ee33138da7caf62a"
+  "size": 106801462,
+  "sha256": "3916beff9dae3cc76cecbe640b34b106074401d0f1cbcf02b4dbb024596a1e25"
 }
