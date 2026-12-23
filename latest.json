@@ -1,13 +1,13 @@
 {
-  "version": "1.77.13",
-  "notes": "Klick auf einen Namen in Hall of Fame, Saison oder Pokalen öffnet das Profil.",
+  "version": "1.77.14",
+  "notes": "Pokal-Vitrine: Das X führt vom großen Pokal zurück in die Vitrine.",
   "date": "2026-12-23",
-  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.77.13.exe",
+  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.77.14.exe",
   "whole": false,
   "parts": [
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.77.13.exe.part1",
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.77.13.exe.part2"
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.77.14.exe.part1",
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.77.14.exe.part2"
   ],
-  "size": 106794412,
-  "sha256": "c7397b28fa2c5ee630f60b9c1ab74cc839ecb9d12041c188b50c6a7aafc823a8"
+  "size": 106804622,
+  "sha256": "1fb66ab92a28be9fd7f303a0e7ef445ed6ca3af97717fbecc7b2a46ac08285e6"
 }
