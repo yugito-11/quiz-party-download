@@ -105,8 +105,9 @@ async function lookup(pin) {
   }
   return null;
 }
-async function reachable(url) {
-  try { await fetch(url + '/api/info', { mode: 'no-cors', cache: 'no-store', signal: AbortSignal.timeout(6000) }); return true; } catch { return false; }
+// Läuft die App dort wirklich? Ein Bild laden: Cloudflares Fehlerseite („Error 1033“) antwortet auch, ist aber kein Bild – ein no-cors-Aufruf merkt den Unterschied nicht
+function reachable(url) {
+  return new Promise((done) => { const i = new Image(), t = setTimeout(() => done(false), 7000), end = (ok) => { clearTimeout(t); done(ok); }; i.onload = () => end(true); i.onerror = () => end(false); i.src = url.replace(/\/$/, '') + '/icon.svg?t=' + Date.now(); });
 }
 function devId() {
   let dev = null; try { dev = localStorage.getItem('qp-dev'); if (!/^[a-f0-9]{32}$/.test(dev || '')) { dev = [...crypto.getRandomValues(new Uint8Array(16))].map((x) => x.toString(16).padStart(2, '0')).join(''); localStorage.setItem('qp-dev', dev); } } catch {}
