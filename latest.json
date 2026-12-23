@@ -1,13 +1,13 @@
 {
-  "version": "1.78.3",
-  "notes": "Handy-Ansicht aufgeräumt: Steuerpult mit größerer Schrift und hochkant, Quiznacht-Lobby am Handy besser lesbar.",
+  "version": "1.78.4",
+  "notes": "Der Dümmste fliegt: richtige Antworten wie „Niki Lauda“ zählen jetzt richtig, Stichwahl für alle bei Gleichstand, keine Anführungszeichen mehr.",
   "date": "2026-12-23",
-  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.78.3.exe",
+  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.78.4.exe",
   "whole": false,
   "parts": [
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.78.3.exe.part1",
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.78.3.exe.part2"
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.78.4.exe.part1",
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.78.4.exe.part2"
   ],
-  "size": 106801462,
-  "sha256": "3916beff9dae3cc76cecbe640b34b106074401d0f1cbcf02b4dbb024596a1e25"
+  "size": 106812238,
+  "sha256": "5500bde1be0f61501aca26f29c1192d389507b6ae46e1d6085c1ede3fdd49738"
 }
