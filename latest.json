@@ -1,13 +1,13 @@
 {
-  "version": "1.77.14",
-  "notes": "Pokal-Vitrine: Das X führt vom großen Pokal zurück in die Vitrine.",
+  "version": "1.77.15",
+  "notes": "Spieler jederzeit entfernen, gelöschte Chat-Nachrichten ansehen, Chat bleibt unten, Handy-Steuerung bleibt nicht mehr leer.",
   "date": "2026-12-23",
-  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.77.14.exe",
+  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.77.15.exe",
   "whole": false,
   "parts": [
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.77.14.exe.part1",
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.77.14.exe.part2"
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.77.15.exe.part1",
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.77.15.exe.part2"
   ],
-  "size": 106804622,
-  "sha256": "1fb66ab92a28be9fd7f303a0e7ef445ed6ca3af97717fbecc7b2a46ac08285e6"
+  "size": 106805487,
+  "sha256": "c95cca6964d52223cf36ab4f84984e4d7384a0782d71f795cd19f3c1bc498322"
 }
