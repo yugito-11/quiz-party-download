@@ -23,6 +23,7 @@
   input { width: 100%; height: 72px; text-align: center; font-family: 'GameDisplay', sans-serif; font-weight: 900; font-size: 3rem; letter-spacing: .25em; color: #fff;
     background: var(--field); border: 2px solid var(--line); border-radius: 3px; outline: none; }
   input:focus { border-color: var(--accent); }
+  #pin { -webkit-text-security: disc; } #pin:placeholder-shown { -webkit-text-security: none; } /* PIN beim Eintippen als Punkte */
   input::placeholder { color: #3a358f; }
   button { width: 100%; height: 60px; margin-top: 12px; border: 0; cursor: pointer; font-family: 'GameDisplay', sans-serif; font-weight: 900; font-size: 1.7rem; text-transform: uppercase;
     background: var(--accent); color: var(--accent-ink); box-shadow: inset 0 -5px 0 var(--accent-edge); clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%); }
@@ -41,7 +42,7 @@
   html[data-design="show"] input { font-family: 'ShowDisplay', sans-serif; border-radius: 16px; background: #06060f; border-color: #24243e; letter-spacing: .2em; }
   html[data-design="show"] input::placeholder { color: #6c6c96; }
   html[data-design="show"] #go { clip-path: none; border-radius: 16px; height: 72px; text-transform: none; font-family: 'ShowDisplay', sans-serif; font-weight: 800; font-size: 1.6rem;
-    background: linear-gradient(#ffe27a, #f2b92c); color: #fff; box-shadow: 0 10px 30px rgba(242,185,44,.28); }
+    background: linear-gradient(#ffe27a, #f2b92c); color: #17120a; box-shadow: 0 10px 30px rgba(242,185,44,.28); }
   html[data-design="show"] .prof { font-family: 'ShowDisplay', sans-serif; text-decoration: none; text-transform: none; font-size: 1.25rem; }
   html[data-design="show"] footer { font-family: 'ShowText', sans-serif; text-transform: none; letter-spacing: 0; }
   main { position: relative; z-index: 2; }

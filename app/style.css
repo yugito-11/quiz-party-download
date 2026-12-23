@@ -2517,3 +2517,6 @@ html.ovlock .side, html.ovlock #app { overscroll-behavior: none; }
 
 /* Profil-Seite: wer wird beim Beitreten vorgeschlagen */
 .sugbox { margin-bottom: 14px; display: grid; gap: 6px; } .sugbox > b { display: flex; align-items: center; gap: 8px; } .sugl { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0; } .sugl button { display: inline-flex; align-items: center; gap: 6px; background: rgba(255, 255, 255, .08); } .sugl .ico { width: 14px; height: 14px; flex: none; } .sugl.off button { opacity: .6; }
+/* PIN und Account-Code beim Eintippen als Punkte (kein type=password: sonst bietet der Browser an, ein Passwort zu speichern) */
+#pin, #accCode, #pavC { -webkit-text-security: disc; }
+#pin:placeholder-shown, #accCode:placeholder-shown, #pavC:placeholder-shown { -webkit-text-security: none; }

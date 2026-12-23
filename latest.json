@@ -1,13 +1,13 @@
 {
-  "version": "1.80.1",
-  "notes": "Gesperrte Avatar-Teile sind wirklich gesperrt, Vorschläge beim Beitreten verwalten.",
+  "version": "1.80.2",
+  "notes": "PIN und Account-Code erscheinen beim Eintippen als Punkte.",
   "date": "2026-12-23",
-  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.80.1.exe",
+  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.80.2.exe",
   "whole": false,
   "parts": [
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.80.1.exe.part1",
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.80.1.exe.part2"
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.80.2.exe.part1",
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.80.2.exe.part2"
   ],
-  "size": 106821426,
-  "sha256": "ca1245e8ae9fc06aae2cbe63042e3ae4a85fa86f916588fe7931d6844414fd8f"
+  "size": 106831209,
+  "sha256": "0062089bb2270e411461aaf726cc3a54e09ff0cae0b2d181c44515818530fc80"
 }
