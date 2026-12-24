@@ -1,13 +1,13 @@
 {
-  "version": "1.80.3",
-  "notes": "Live-Ansicht am Handy wird nicht mehr schwarz, neues Spieldesign fürs Handy.",
+  "version": "1.80.4",
+  "notes": "Blitzrunde: Richtige Antworten zählen wieder richtig.",
   "date": "2026-12-24",
-  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.80.3.exe",
+  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.80.4.exe",
   "whole": false,
   "parts": [
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.80.3.exe.part1",
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.80.3.exe.part2"
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.80.4.exe.part1",
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.80.4.exe.part2"
   ],
-  "size": 106819156,
-  "sha256": "bf54e68d36fdfed0f9290801b680c2be3131a0667ed83d2bc4ab01d01d49d255"
+  "size": 106812774,
+  "sha256": "940b46fdcf62e7e266eec85e0640e897bae930a919704534272fcf4fd87ee4ab"
 }
