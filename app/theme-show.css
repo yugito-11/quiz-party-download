@@ -261,3 +261,63 @@ html[data-retro="1"][data-retro] #main, html[data-retro="1"][data-retro] #hdr { 
 html[data-retro="1"][data-retro] body { background: #050805 !important; image-rendering: pixelated; }
 html[data-retro="1"][data-retro] :is(button, input, .card, .opt, .rank-row, .nrow, .avpick) { border-radius: 0 !important; }
 html[data-retro="1"] #qpDeco, html[data-retro="1"] #qpDecoF { filter: grayscale(.4) contrast(1.4); }
+/* ===== Mitspieler am Handy (1.80.3): runde Kacheln, größere Schrift, mehr vom Bildschirm genutzt =====
+   Nur Spieler-Seite (#hdr ~ #main); fitPlayer verkleinert, falls es einmal nicht passt. */
+@media (max-width: 600px) {
+  :root[data-design="show"] #hdr ~ #main { gap: 16px; padding: 18px 16px 22px; --card: linear-gradient(180deg, color-mix(in srgb, var(--tint) 22%, #161a40), color-mix(in srgb, var(--tint) 10%, #0e1030)); --ring: inset 0 0 0 1px color-mix(in srgb, var(--tint) 40%, rgba(255, 255, 255, .08)); }
+  :root[data-design="show"] #hdr ~ #main > * { max-width: 100%; }
+  :root[data-design="show"] #hdr ~ #main > .meta { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 4px 10px; padding: 7px 16px; border-radius: 999px; background: rgba(8, 10, 30, .55); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1); font-size: .95rem; color: var(--text-2); }
+  :root[data-design="show"] #hdr ~ #main > .big { font-size: clamp(1.8rem, 9vw, 2.6rem) !important; text-wrap: balance; }
+  :root[data-design="show"] #hdr ~ #main .qtext { font-size: 1.5rem; line-height: 1.25; }
+  :root[data-design="show"] #hdr ~ #main > p.muted { font-size: 1.08rem; line-height: 1.45; text-wrap: balance; color: var(--text-2); }
+  :root[data-design="show"] #hdr ~ #main > .eyebrow { font-size: .92rem; }
+  /* Wer bin ich: Zeile lag über der Kopfleiste */
+  :root[data-design="show"] #hdr ~ #main > .qhead { position: static; width: 100%; box-sizing: border-box; justify-content: center; padding: 8px 14px; font-size: .95rem; border-radius: 999px; background: rgba(8, 10, 30, .55) !important; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1) !important; }
+  :root[data-design="show"] #hdr ~ #main .dturn { max-width: 100%; } :root[data-design="show"] #hdr ~ #main .status-line { display: block; white-space: normal; max-width: 100%; font-size: 1.02rem; text-transform: none; line-height: 1.35; text-wrap: balance; }
+  :root[data-design="show"] #hdr ~ #main .dturn .buzzed { border-radius: 999px !important; padding: 8px 22px 8px 12px; }
+  :root[data-design="show"] #hdr ~ #main .wcard { border-radius: 16px !important; padding: 14px 12px 14px 16px; }
+  :root[data-design="show"] #hdr ~ #main .wcard .wtop { flex-wrap: wrap; } :root[data-design="show"] #hdr ~ #main .wcard .wtop b { overflow-wrap: break-word; font-size: 1rem; }
+  :root[data-design="show"] #hdr ~ #main .wcard .wfoot { font-size: .8rem; } :root[data-design="show"] #hdr ~ #main .wcard :is(.wturn, .wplace) { border-radius: 999px !important; font-size: .72rem; }
+  /* 4 Hints + Bilder */
+  :root[data-design="show"] #hdr ~ #main .r-mini { gap: 10px; }
+  :root[data-design="show"] #hdr ~ #main .r-mini > div { clip-path: none; border-radius: 18px; padding: 10px; height: clamp(84px, 16vh, 150px); background: var(--card); box-shadow: var(--ring), 0 8px 20px rgba(0, 0, 0, .25); }
+  :root[data-design="show"] #hdr ~ #main .r-mini > div.closed { background: rgba(255, 255, 255, .045); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .09); font-size: 1.8rem; }
+  :root[data-design="show"] #hdr ~ #main .r-mini .r-ht:not(.long):not(.xlong) { font-size: 1.3rem; }
+  :root[data-design="show"] #hdr ~ #main .r-minipic { border-radius: 20px; clip-path: none; background: #070818; box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--tint) 45%, transparent), 0 14px 34px rgba(0, 0, 0, .4); }
+  :root[data-design="show"] #hdr ~ #main .statusmsg { font-size: 1.12rem; }
+  /* Mehr oder weniger */
+  :root[data-design="show"] #hdr ~ #main .hp-pair { width: 100%; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: stretch; }
+  :root[data-design="show"] #hdr ~ #main .hp-pair > div { clip-path: none; border-radius: 18px; padding: 18px 10px; min-height: 118px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; background: var(--card); box-shadow: var(--ring); }
+  :root[data-design="show"] #hdr ~ #main .hp-pair > div.b { background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 30%, #161a40), color-mix(in srgb, var(--accent) 12%, #0e1030)); }
+  :root[data-design="show"] #hdr ~ #main .hp-pair > div > small { font-size: 1.12rem; } :root[data-design="show"] #hdr ~ #main .hp-pair b { font-style: normal; font-size: clamp(1.2rem, 6vw, 1.7rem); color: #fff; overflow-wrap: break-word; max-width: 100%; }
+  :root[data-design="show"] #hdr ~ #main .hp-pair b small { display: block; margin-top: 2px; font-size: .85rem; }
+  :root[data-design="show"] #hdr ~ #main .hp-pair > span { align-self: center; }
+  :root[data-design="show"] #hdr ~ #main .hp-btns { width: 100%; gap: 12px; } :root[data-design="show"] #hdr ~ #main .hp-btn { width: 100%; min-width: 0; height: clamp(110px, 20vh, 170px); font-size: 1.5rem; border-radius: 22px !important; }
+  /* Stadt-Land-Fluss */
+  :root[data-design="show"] #hdr ~ #main .fp-letter { clip-path: none; border-radius: 18px; font-style: normal; color: #fff; padding-bottom: 0; box-shadow: 0 10px 26px color-mix(in srgb, var(--accent) 35%, transparent), inset 0 1px 0 rgba(255, 255, 255, .4); }
+  :root[data-design="show"] #hdr ~ #main .fp-spin .fp-letter { clip-path: none; border-radius: 34px; width: 190px; height: 190px; }
+  :root[data-design="show"] #hdr ~ #main .f-cats { gap: 8px; } :root[data-design="show"] #hdr ~ #main .f-cats span { clip-path: none; border-radius: 999px; font-style: normal; padding: 9px 18px; background: var(--card); box-shadow: var(--ring); }
+  :root[data-design="show"] #hdr ~ #main .fp-form { width: 100%; gap: 9px; } :root[data-design="show"] #hdr ~ #main .fp-row { grid-template-columns: 30% minmax(0, 1fr); }
+  :root[data-design="show"] #hdr ~ #main .fp-row span { font-style: normal; text-align: left; font-size: 1rem; white-space: normal; overflow: visible; line-height: 1.1; } :root[data-design="show"] #hdr ~ #main .fp-row input { height: 50px; font-size: 1.15rem; }
+  :root[data-design="show"] #hdr ~ #main .fp-stop { min-height: 58px; font-size: 1.3rem; }
+  :root[data-design="show"] #hdr ~ #main .fp-list { width: 100%; gap: 8px; } :root[data-design="show"] #hdr ~ #main .fp-cat { padding: 10px 14px; border-radius: 16px; background: rgba(255, 255, 255, .045); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); text-align: left; }
+  :root[data-design="show"] #hdr ~ #main .fp-cat .eyebrow { font-size: .85rem; } :root[data-design="show"] #hdr ~ #main .fp-a { min-height: 44px; border-radius: 12px !important; font-size: 1.05rem; }
+  /* Millionär, WLAM, Joker */
+  :root[data-design="show"] #hdr ~ #main .popts { gap: 11px; } :root[data-design="show"] #hdr ~ #main .popts .popt { min-height: clamp(56px, 9vh, 74px); font-size: 1.2rem; }
+  :root[data-design="show"] #hdr ~ #main .plist { width: 100%; } :root[data-design="show"] #hdr ~ #main .plist .popt { width: 100%; box-sizing: border-box; min-height: 62px; border-radius: 18px !important; font-size: 1.15rem; padding: 14px 18px; }
+  :root[data-design="show"] #hdr ~ #main .plist .popt:not(.sel):not(.right):not(.bad) { background: var(--card) !important; box-shadow: var(--ring) !important; }
+  :root[data-design="show"] #hdr ~ #main .pjk { padding: 11px 6px 9px; } :root[data-design="show"] #hdr ~ #main .pjk small { font-size: .8rem; color: var(--text-2); } :root[data-design="show"] #hdr ~ #main .pjnote { font-size: .95rem; }
+  /* Der Dümmste fliegt: gleich breite Karten */
+  :root[data-design="show"] #hdr ~ #main .lives { width: 100%; } :root[data-design="show"] #hdr ~ #main .life { box-sizing: border-box; }
+  :root[data-design="show"] #hdr ~ #main .timer { width: 100%; } :root[data-design="show"] #hdr ~ #main .timer .track { clip-path: none; border-radius: 999px; overflow: hidden; } :root[data-design="show"] #hdr ~ #main .timer .num { white-space: nowrap; min-width: 70px; }
+  :root[data-design="show"] #hdr ~ #main .life { min-width: 0; flex: 1 1 calc(50% - 6px); max-width: calc(50% - 5px); padding-left: 16px; padding-right: 10px; } :root[data-design="show"] #hdr ~ #main .lives { gap: 10px; margin-top: 12px; }
+  /* Blitzrunde, Idiotentest: große Antwort-Knöpfe */
+  :root[data-design="show"] #hdr ~ #main .bopts { width: 100%; gap: 11px; } :root[data-design="show"] #hdr ~ #main .bopts button { width: 100%; min-width: 0; height: auto; min-height: clamp(70px, 12vh, 100px); padding: 10px 14px; font-size: 1.2rem; border-radius: 18px !important; overflow-wrap: break-word; white-space: normal; }
+  :root[data-design="show"] #hdr ~ #main .bopts button.ghost { background: var(--card) !important; box-shadow: var(--ring) !important; color: #fff !important; }
+  :root[data-design="show"] #hdr ~ #main .bopts button.iopt:not(.sel):not(.right):not(.trapb) { background: var(--card) !important; box-shadow: var(--ring) !important; }
+  :root[data-design="show"] #hdr ~ #main :is(.bq, .m-q) { width: 100%; box-sizing: border-box; border-radius: 20px !important; padding: 22px 18px; font-size: 1.4rem; text-wrap: balance; } :root[data-design="show"] #hdr ~ #main .m-q b { font-size: 1.4rem; text-wrap: balance; }
+  :root[data-design="show"] #hdr ~ #main .kguess-in { width: 100%; display: flex; gap: 10px; align-items: stretch; } :root[data-design="show"] #hdr ~ #main .kguess-in input { flex: 1; min-width: 0; height: 60px; box-sizing: border-box; } :root[data-design="show"] #hdr ~ #main .kguess-in button { height: 60px; padding: 0 22px; font-size: 1.2rem; }
+  :root[data-design="show"] #hdr ~ .pchat .eyebrow { font-size: .8rem; }
+  :root[data-design="show"] #toast { width: max-content; max-width: calc(100vw - 32px); box-sizing: border-box; border-radius: 16px; clip-path: none; text-wrap: balance; }
+}
+:root[data-design="show"] .timer .num { white-space: nowrap; }

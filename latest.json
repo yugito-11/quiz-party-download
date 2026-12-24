@@ -1,13 +1,13 @@
 {
-  "version": "1.80.2",
-  "notes": "PIN und Account-Code erscheinen beim Eintippen als Punkte.",
-  "date": "2026-12-23",
-  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.80.2.exe",
+  "version": "1.80.3",
+  "notes": "Live-Ansicht am Handy wird nicht mehr schwarz, neues Spieldesign fürs Handy.",
+  "date": "2026-12-24",
+  "download": "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.80.3.exe",
   "whole": false,
   "parts": [
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.80.2.exe.part1",
-    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.80.2.exe.part2"
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.80.3.exe.part1",
+    "https://github.com/yugito-11/quiz-party-download/raw/main/QuizParty-Setup-1.80.3.exe.part2"
   ],
-  "size": 106831209,
-  "sha256": "0062089bb2270e411461aaf726cc3a54e09ff0cae0b2d181c44515818530fc80"
+  "size": 106819156,
+  "sha256": "bf54e68d36fdfed0f9290801b680c2be3131a0667ed83d2bc4ab01d01d49d255"
 }
